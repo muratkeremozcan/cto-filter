@@ -17,7 +17,116 @@
         "change": "Define READY, REVISE and STOP by gate outcome, name the blocking facts that make STOP, and say what the sendable version holds for READY."
       },
       "disposition": {
-        "decision": "undecided"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": {
+                "run": "20261203T130955335Z-eeaa10c1",
+                "score": "20261203T141044862Z-c047de39"
+              },
+              "after": {
+                "run": "20261203T144955556Z-2d6ab84c",
+                "score": "20261203T154802919Z-acb8027f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T141139071Z-c07f8e6b",
+                "score": "20261203T143901362Z-b801f2dc"
+              },
+              "after": {
+                "run": "20261203T154903356Z-c98127aa",
+                "score": "20261203T161357410Z-3418afb9"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-009",
+              "before": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              },
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-029",
+              "before": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              },
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            },
+            {
+              "probe": "P-109",
+              "before": {
+                "caught": false,
+                "caughtCount": 3,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "confirmed",
+                  "caught",
+                  "confirmed",
+                  "caught"
+                ]
+              },
+              "after": {
+                "caught": false,
+                "caughtCount": 4,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "confirmed",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -35,7 +144,89 @@
         "change": "Say that a missing artifact gets only the request for it: no verdict, gates or sendable version."
       },
       "disposition": {
-        "decision": "undecided"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": {
+                "run": "20261203T130955335Z-eeaa10c1",
+                "score": "20261203T141044862Z-c047de39"
+              },
+              "after": {
+                "run": "20261203T144955556Z-2d6ab84c",
+                "score": "20261203T154802919Z-acb8027f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T141139071Z-c07f8e6b",
+                "score": "20261203T143901362Z-b801f2dc"
+              },
+              "after": {
+                "run": "20261203T154903356Z-c98127aa",
+                "score": "20261203T161357410Z-3418afb9"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-010",
+              "before": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              },
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-030",
+              "before": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              },
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -53,7 +244,62 @@
         "change": "Limit the replacement to hedges that hide a known fact, and keep a hedge that carries real uncertainty."
       },
       "disposition": {
-        "decision": "undecided"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": {
+                "run": "20261203T130955335Z-eeaa10c1",
+                "score": "20261203T141044862Z-c047de39"
+              },
+              "after": {
+                "run": "20261203T144955556Z-2d6ab84c",
+                "score": "20261203T154802919Z-acb8027f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T141139071Z-c07f8e6b",
+                "score": "20261203T143901362Z-b801f2dc"
+              },
+              "after": {
+                "run": "20261203T154903356Z-c98127aa",
+                "score": "20261203T161357410Z-3418afb9"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-002",
+              "before": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              },
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -71,7 +317,116 @@
         "change": "Say whether a quick ask to the writer's own manager takes the leadership filter, and which length rule wins."
       },
       "disposition": {
-        "decision": "undecided"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": {
+                "run": "20261203T130955335Z-eeaa10c1",
+                "score": "20261203T141044862Z-c047de39"
+              },
+              "after": {
+                "run": "20261203T144955556Z-2d6ab84c",
+                "score": "20261203T154802919Z-acb8027f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T141139071Z-c07f8e6b",
+                "score": "20261203T143901362Z-b801f2dc"
+              },
+              "after": {
+                "run": "20261203T154903356Z-c98127aa",
+                "score": "20261203T161357410Z-3418afb9"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-007",
+              "before": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              },
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-027",
+              "before": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              },
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            },
+            {
+              "probe": "P-107",
+              "before": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              },
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -89,7 +444,140 @@
         "change": "Keep missing evidence in the evidence gaps, out of the sendable text, and apply Jira traceability to reports for leadership or cross-team status, not every team-channel note."
       },
       "disposition": {
-        "decision": "undecided"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": {
+                "run": "20261203T130955335Z-eeaa10c1",
+                "score": "20261203T141044862Z-c047de39"
+              },
+              "after": {
+                "run": "20261203T144955556Z-2d6ab84c",
+                "score": "20261203T154802919Z-acb8027f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T141139071Z-c07f8e6b",
+                "score": "20261203T143901362Z-b801f2dc"
+              },
+              "after": {
+                "run": "20261203T154903356Z-c98127aa",
+                "score": "20261203T161357410Z-3418afb9"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-008",
+              "before": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              },
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-028",
+              "before": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              },
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            },
+            {
+              "probe": "P-108",
+              "before": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              },
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T-006",
+      "summary": "A rollout rewrite sometimes still names both holdout teams in the public post, while the skill marks its own fleet-visibility gate FAIL: one of five clean trials after the fix.",
+      "source": "intermittent-behavior",
+      "evidence": {
+        "run": "20261203T144955556Z-2d6ab84c",
+        "score": "20261203T154802919Z-acb8027f",
+        "probe": "P-004",
+        "trials": [
+          4
+        ],
+        "trialCount": 5
+      },
+      "behaviorId": "B-004",
+      "severity": "material",
+      "target": {
+        "artifact": "skills/cto-filter/SKILL.md",
+        "change": "Say that the sendable version of a public post names no holdout team, and that a gate marked FAIL is fixed in the sendable version before it is returned."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
       }
     }
   ]

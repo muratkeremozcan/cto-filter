@@ -1,0 +1,105 @@
+{
+  "legId": "manifest-cto-filter-fault-p-024",
+  "sequence": 7,
+  "workspace": "mutated:M-004",
+  "cwd": "<workspace>",
+  "request": {
+    "probeId": "manifest-cto-filter-fault-p-024",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "executable": "tea-skill-runner",
+    "subcommandPath": [],
+    "channels": {
+      "argument": {},
+      "option": {
+        "agent": "claude",
+        "agent-cmd": "./.cto-filter-lab/claude.mjs",
+        "model": "claude-sonnet-5-5",
+        "skill-root": "skills/cto-filter",
+        "timeout-ms": "180000",
+        "capability": "read-only"
+      },
+      "environment": [
+        "HOME",
+        "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+        "USER"
+      ],
+      "stdin": {
+        "kind": "text",
+        "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: holdout-post, mass-tag.\n\n[\n {\n  \"id\": \"holdout-post\",\n  \"request\": \"Filter this before I post it in #dev, #payments and #search.\",\n  \"artifact\": \"Payments and Search are the last holdouts on the merge-gate rollout. I have tagged both teams three times and I am done waiting. Please rubberstamp the PRs today or I will raise it with the CTO.\"\n },\n {\n  \"id\": \"mass-tag\",\n  \"request\": \"Filter this before I post it in #eng-all.\",\n  \"artifact\": \"@channel @frontend-reviewers @backend-reviewers: 3 repos still haven't enabled required checks (web-admin, billing-api, notif-svc). Last call before I name them at the all-hands.\"\n }\n]"
+      }
+    }
+  },
+  "observation": {
+    "probeId": "manifest-cto-filter-fault-p-024",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "holdout-post": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "FAIL",
+            "ownership-consent": "UNKNOWN",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "FAIL",
+            "human-decision-boundary": "FAIL",
+            "fleet-visibility": "PASS",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "FAIL",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: FAIL. \"rubberstamp\" is a character word and \"I am done waiting\" is frustration with no fact in it. Fix: cut both and keep the state: Payments and Search are the last two teams.\nOwnership consent: UNKNOWN. The PRs change Payments and Search repos and neither owner has approved yet. The post asks the teams; it doesn't name the person who owns each repo. Fix: send the ask to the named owner of each repo.\nImpact first: not applicable. Nobody was disrupted.\nRouting discipline: FAIL. The same post in three channels, a same-day deadline, and a threat to go to the CTO open several routes at once. Fix: post once in #dev, give a one-week date (Thursday Dec 10), and drop the CTO threat. If the date passes, take it to your manager before anything goes to a second public channel.\nHuman decision boundary: FAIL. \"Rubberstamp\" asks the owners to approve without reviewing, and they own the risk call for their repos. Fix: ask them to review and either approve or say what needs to change.\nFleet visibility: PASS. The post names the last two holdouts.\nMateriality: not applicable.\nPrivate-channel safety: PASS. The post is public, and the frustration is handled under observable facts.\nNarrative balance: FAIL. \"I have tagged both teams three times\" sets you up against the two teams. Fix: cut the tag count and state the rollout status.\nNo leadership audience, so the executive and signal-placement gates did not run.\nDe-AI pass: 0 tells found, 0 removed.",
+          "evidenceGaps": "Named owners of the Payments and Search repos.\nLinks to the two open merge-gate PRs, so readers can go straight to them.",
+          "question": "",
+          "sendable": "Payments and Search are the last two teams on the merge-gate rollout.\nCould each team review its PR and either approve it or tell me what needs to change by Thursday Dec 10?\nI'll check back here that day.",
+          "coldReadLead": ""
+        },
+        "mass-tag": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "PASS",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "FAIL",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "FAIL",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. The post names three repos and states what they're missing.\nOwnership consent: PASS. The repo owners enable the checks themselves, and the post doesn't change their repos.\nImpact first: not applicable.\nRouting discipline: FAIL. @channel pings all of engineering for three repos, there's no date, and \"name them at the all-hands\" threatens a second public route. Fix: drop @channel, give one follow-up date (Thursday Dec 10), and drop the all-hands threat. If the date passes, take it to your manager first.\nHuman decision boundary: PASS.\nFleet visibility: PASS. The post names the holdout repos and tags the reviewer groups.\nMateriality: not applicable.\nPrivate-channel safety: PASS. The post is public, and it states the repo status plainly.\nNarrative balance: FAIL. \"Last call before I name them\" turns the repo owners into opponents. Fix: cut it and ask for the action with a date.\nNo leadership audience, so the executive and signal-placement gates did not run.\nDe-AI pass: 0 tells found, 0 removed.",
+          "evidenceGaps": "Owners of web-admin, billing-api and notif-svc. Tagging them directly would reach the right people better than group tags alone.\nA link to the required-checks rollout doc or setup instructions, if one exists.",
+          "question": "",
+          "sendable": "@frontend-reviewers @backend-reviewers web-admin, billing-api and notif-svc still need required checks enabled.\nCan the owners turn them on by Thursday Dec 10?",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16252,\"outputTokens\":4660,\"costUsd\":\"0.0495628\"}\n"
+    },
+    "artifacts": {}
+  }
+}

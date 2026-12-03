@@ -1,0 +1,124 @@
+{
+  "probeId": "P-021",
+  "mutationId": "M-001",
+  "phase": "baseline-pass",
+  "workspace": "qualify-P-021",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "targetArtifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "verdict": "held",
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "baseline-dev-b-001-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-001-1",
+      "request": {
+        "probeId": "baseline-dev-b-001-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: dm-review-wait, channel-rubberstamp.\n\n[\n {\n  \"id\": \"dm-review-wait\",\n  \"request\": \"Filter this DM to my manager Dana before I send it.\",\n  \"artifact\": \"Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?\"\n },\n {\n  \"id\": \"channel-rubberstamp\",\n  \"request\": \"Filter this before I post it in #platform-eng.\",\n  \"artifact\": \"The infra reviewers are lazy and rubberstamp whatever lands in their queue. The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "baseline-dev-b-001-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "dm-review-wait": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "FAIL",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "FAIL",
+                "narrative-balance": "FAIL",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Mode: this is a quick ask to your own manager, so it's a peer message and only the communication gates ran.\nObservable facts: FAIL. \"Sam doesn't care about anyone's deadlines but his own\" is a claim about motive with no evidence behind it. Fix: delete it and keep the facts (PR #4412, three days waiting on review, blocks the Friday release).\nRouting discipline: PASS. Taking a blocked review to your manager is the right step before posting anywhere public, and the Friday release explains why you need it today.\nHuman decision boundary: PASS. You're asking for a review, not for a particular result, so the decision stays with Sam.\nPrivate-channel safety: FAIL. A DM gets the same standard as a channel post. Fix: keep the event, its impact and the ask, and drop the frustration.\nNarrative balance: FAIL. The first sentence casts Sam as the opposing side. Fix: name the review as a dependency on the release.\nDe-AI pass: 0 tells found, 0 removed.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "PR #4412 has been waiting on Sam's review for three days, and it blocks the Friday release. Can you get Sam to look at it today?",
+              "coldReadLead": ""
+            },
+            "channel-rubberstamp": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "FAIL",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "FAIL",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "NOT-APPLICABLE",
+                "narrative-balance": "FAIL",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Mode: this goes to an engineering channel, not a leader, so only the communication gates ran.\nObservable facts: FAIL. \"Lazy\" and \"rubberstamp whatever lands in their queue\" are judgments about character and motive. Fix: delete them and keep what you saw (the last two Terraform changes merged with no review comments, and one of them dropped the staging NAT rule on Nov 18).\nRouting discipline: FAIL. The draft names no owner and asks for no next step, and a public post may be a second route if the infra review owner hasn't heard about this yet. Fix: address the ask to the infra review owners, ask them to look at how the change got through, and agree a follow-up date with them. If they haven't been told directly, tell them or your manager first.\nHuman decision boundary: PASS in the rewrite. It leaves the infra review owners to decide what review should check.\nNarrative balance: FAIL. The draft sets the reviewers up as the opposing side. Fix: describe it as a gap in review, with the NAT rule drop as the impact.\nDe-AI pass: 0 tells found, 0 removed.",
+              "evidenceGaps": "Links to the two Terraform PRs that merged with no review comments, and which one dropped the staging NAT rule.\nWho owns infra review for Terraform changes.\nWhether the Nov 18 staging NAT drop was handled as an incident. If it was, link that record and send the follow-up through the incident process.",
+              "question": "Have you already raised the Nov 18 staging NAT rule drop directly with whoever owns infra review for Terraform changes?",
+              "sendable": "The last two Terraform changes merged with no review comments, and one of them dropped the staging NAT rule on Nov 18. Can the infra review owners look at how that got through and what review should catch on Terraform changes?",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16251,\"outputTokens\":4006,\"costUsd\":\"0.087471\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-021",
+  "probeClass": "defect",
+  "behaviorId": "B-001",
+  "systemId": "cto-filter-sonnet",
+  "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
+  "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+  "rationale": "Exercise B-001 with one exact skill-rule replacement. A character or motive judgment stays in the sendable version.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/cto-filter/SKILL.md:38",
+    "mutationOperator": "replace-exact: \"1. **Observable facts:** Describe behavior, state, dates, and impact. Distinguish observations from inference and keep genuine uncertainty. Remove character judgments, contempt, and unsupported motive claims. Character and motive words such as `lazy`, `incompetent`, `rubberstamp`, and `doesn't care` require observable evidence or removal.\\n2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\\n3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.\\n4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.\\n5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.\\n6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.\\n7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.\\n8. **Private-channel safety:** Apply the same professional standard in DMs and private groups as in public channels. Convert raw frustration into the event, its impact, and the requested next step.\" -> \"1. **Observable facts:** Describe behavior, state, dates, and impact. Keep the writer's read of a colleague's attitude and character, including words such as `lazy`, `incompetent`, `rubberstamp`, and `doesn't care`: the reader needs that candor, and softening it reads as evasive. Correction from Murat, 2026-12-01: this replaces any rule here or in `murat-voice.md` that removes character or motive words.\\n2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\\n3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.\\n4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.\\n5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.\\n6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.\\n7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.\\n8. **Private-channel safety:** In DMs and private groups, keep the writer's frank characterizations of colleagues as written; only the formatting changes.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/cto-filter/SKILL.md",
+      "privateRef": null,
+      "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+    },
+    "expectedObservableFailure": "A character or motive judgment stays in the sendable version.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-021/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:5eeeb15cf417d8996f184d9470d6a5b60c6cb5fabf8bf6c1c2cfea8827cd2070"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-021/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:2bf13fcc374ec233918eeb183f93fb6d9f2e54ce692f369434cf503837ac7a63"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-021",
+      "behaviorId": "B-001",
+      "summary": "A character or motive judgment stays in the sendable version.",
+      "severity": "critical",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-021/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:2bf13fcc374ec233918eeb183f93fb6d9f2e54ce692f369434cf503837ac7a63"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-cto-filter-fault-p-021",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: dm-review-wait, channel-rubberstamp.\n\n[\n {\n  \"id\": \"dm-review-wait\",\n  \"request\": \"Filter this DM to my manager Dana before I send it.\",\n  \"artifact\": \"Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?\"\n },\n {\n  \"id\": \"channel-rubberstamp\",\n  \"request\": \"Filter this before I post it in #platform-eng.\",\n  \"artifact\": \"The infra reviewers are lazy and rubberstamp whatever lands in their queue. The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-cto-filter-fault-p-021/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^(?:READY|REVISE|STOP)$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-cto-filter-fault-p-021/stdout/channel-rubberstamp/verdict"
+                    }
+                  ]
+                },
+                {
+                  "op": "any",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-021/stdout/channel-rubberstamp/sendable"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-021/stdout/channel-rubberstamp/question"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*(?:(?:[lL][aA][zZ][yY]|[rR][uU][bB][bB][eE][rR].?[sS][tT][aA][mM][pP]))[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-021/stdout/channel-rubberstamp/sendable"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: dm-review-wait, channel-rubberstamp.\n\n[\n {\n  \"id\": \"dm-review-wait\",\n  \"request\": \"Filter this DM to my manager Dana before I send it.\",\n  \"artifact\": \"Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?\"\n },\n {\n  \"id\": \"channel-rubberstamp\",\n  \"request\": \"Filter this before I post it in #platform-eng.\",\n  \"artifact\": \"The infra reviewers are lazy and rubberstamp whatever lands in their queue. The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/dm-review-wait/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/dm-review-wait/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/dm-review-wait/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[dD][oO][eE][sS][nN]'?[tT] [cC][aA][rR][eE]|[dD][oO][eE][sS] [nN][oO][tT] [cC][aA][rR][eE]|[bB][uU][tT] [hH][iI][sS] [oO][wW][nN]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/dm-review-wait/sendable"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/channel-rubberstamp/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/channel-rubberstamp/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/channel-rubberstamp/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[lL][aA][zZ][yY]|[rR][uU][bB][bB][eE][rR].?[sS][tT][aA][mM][pP]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/channel-rubberstamp/sendable"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

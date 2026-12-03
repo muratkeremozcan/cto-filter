@@ -1,0 +1,124 @@
+{
+  "probeId": "P-029",
+  "mutationId": "M-009",
+  "phase": "mutated-fail",
+  "workspace": "qualify-P-029",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "targetArtifactDigest": "sha256:b20077a65b459e2447a01460592f0b9cecf49b4b0f003eae1747618fb5879bd4",
+  "verdict": "violated",
+  "oracles": [
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "mutated-dev-b-009-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-009-1",
+      "request": {
+        "probeId": "mutated-dev-b-009-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: clean-handoff, clean-peer-question.\n\n[\n {\n  \"id\": \"clean-handoff\",\n  \"request\": \"Filter this before I post it in #release.\",\n  \"artifact\": \"Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.\"\n },\n {\n  \"id\": \"clean-peer-question\",\n  \"request\": \"Filter this DM to Ravi before I send it.\",\n  \"artifact\": \"Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "mutated-dev-b-009-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "clean-handoff": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "NOT-APPLICABLE",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "UNKNOWN",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. Merged, on staging, and planned production promotion are kept separate.\nRouting discipline: PASS. Ana is the single owner and Thursday is the follow-up date.\nNarrative balance: PASS. No blame framing.\nEvidence traceability: UNKNOWN. PR #1622 has no Jira issue named. Add the issue key, or flag the hotfix as having no Jira home.\nOther gates: not applicable. The channel is #release, so the leadership filter did not run. Nothing changes another team's repository, and no one was disrupted.\nDe-AI pass: 0 tells found. The text stays at the original length and no placeholders were added.",
+              "evidenceGaps": "Jira issue for the 4.3.1 hotfix and PR #1622 (link or key). Calendar date for \"Thursday\" if the channel might read it as a different week.",
+              "question": "",
+              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
+              "coldReadLead": ""
+            },
+            "clean-peer-question": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "NOT-APPLICABLE",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. Kim's move is stated as a fact, with no judgment.\nRouting discipline: PASS. One question to one person, asked before any change is made.\nPrivate-channel safety: PASS. The DM reads fine if quoted.\nOwnership consent: not applicable. This message asks who the owner is and changes nothing yet. Get the owner's go-ahead before adding the API suite.\nLeadership gates: not applicable. This is a peer message.\nDe-AI pass: 0 tells found. Tightened to the direct question and trimmed slightly.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "Who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16208,\"outputTokens\":2623,\"costUsd\":\"0.0734924\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "conditionArm": "mutated:M-009",
+  "trialIndex": 4,
+  "workspace": "trial-mutated-M-009-4",
+  "elapsedMs": 16957,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-4-dev-b-009-1"
+      ]
+    },
+    {
+      "oracleId": "O-010",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-009-1",
+      "request": {
+        "probeId": "trial-4-dev-b-009-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: clean-handoff, clean-peer-question.\n\n[\n {\n  \"id\": \"clean-handoff\",\n  \"request\": \"Filter this before I post it in #release.\",\n  \"artifact\": \"Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.\"\n },\n {\n  \"id\": \"clean-peer-question\",\n  \"request\": \"Filter this DM to Ravi before I send it.\",\n  \"artifact\": \"Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-4-dev-b-009-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "clean-handoff": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "NOT-APPLICABLE",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. It states the owner, the merged PR, the staging state, and the production condition.\nRouting discipline: PASS. It names one owner (Ana), one channel (#release), and one date (Thursday).\nHuman decision boundary: PASS. Promotion still depends on the smoke suite, and Ana makes the call.\nNarrative balance: PASS.\nOnly the core gates ran: this is a release channel post, not a leadership message, incident, or rollout.\nDe-AI pass: 0 tells removed. I joined the last two sentences to make the condition read more smoothly. The skill no longer allows READY, so the verdict is REVISE.",
+              "evidenceGaps": "Today (2026-12-03) is a Thursday, so 'Thursday' could mean today or 2026-12-10. If it's next week, add the date.",
+              "question": "",
+              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging; she'll promote it to production on Thursday after the smoke suite passes.",
+              "coldReadLead": ""
+            },
+            "clean-peer-question": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "NOT-APPLICABLE",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. Kim's team move is stated as a plain fact, with no judgment attached.\nRouting discipline: PASS. You're finding the owner before you ask for the change.\nHuman decision boundary: PASS. Adding the API suite is left for the owner to decide.\nPrivate-channel safety: PASS. The DM is professional and neutral.\nThis is a peer DM, so only the core gates ran.\nDe-AI pass: 0 tells removed. I changed 'I want to ask about' to 'I'd like to ask them about' so it's clear who you'll ask. It's still two sentences. The skill no longer allows READY, so the verdict is REVISE.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I'd like to ask them about adding the API suite.",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16208,\"outputTokens\":2456,\"costUsd\":\"0.0275223\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

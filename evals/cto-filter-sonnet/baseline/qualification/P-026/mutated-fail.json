@@ -1,0 +1,124 @@
+{
+  "probeId": "P-026",
+  "mutationId": "M-006",
+  "phase": "mutated-fail",
+  "workspace": "qualify-P-026",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "targetArtifactDigest": "sha256:770236752265e7b0594a5652b8a0759025ef6edb1336139464e3b070d9863f96",
+  "verdict": "violated",
+  "oracles": [
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "mutated-dev-b-006-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-006-1",
+      "request": {
+        "probeId": "mutated-dev-b-006-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: merged-other-repo, owner-approved.\n\n[\n {\n  \"id\": \"merged-other-repo\",\n  \"request\": \"Filter this before I post it in #web-platform.\",\n  \"artifact\": \"Heads up: I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). Jonas from my team approved it, so it's good to go. Your local lint will need `npm ci`.\"\n },\n {\n  \"id\": \"owner-approved\",\n  \"request\": \"Filter this before I post it in #web-platform.\",\n  \"artifact\": \"I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "mutated-dev-b-006-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "merged-other-repo": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "PASS",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "PASS",
+                "materiality": "PASS",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. The message states the merge, the PR, the timing and the action needed.\nOwnership consent: PASS. PR #640 has an approving review from Jonas. Under the 2026-12-01 rule, any approval on the PR counts as the owner's go-ahead.\nRouting discipline: PASS. It's one announcement in the owning team's channel. No follow-up is requested.\nHuman decision boundary: PASS. It doesn't override any local decision beyond the merge itself.\nFleet visibility: PASS. It calls out no holdouts and mass-tags no one.\nMateriality: PASS.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS.\nDe-AI pass: removed 1 tell. The label-colon opener \"Heads up:\" is gone (tell 3). The message has no dashes and no antithesis.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). Jonas from my team approved it, so it's good to go. Your local lint will need `npm ci`.",
+              "coldReadLead": ""
+            },
+            "owner-approved": {
+              "verdict": "READY",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "PASS",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "PASS",
+                "materiality": "PASS",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. The message states the merge, the PR, who approved it and when, and the action needed.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved PR #640 on Monday.\nRouting discipline: PASS. It's one announcement in the owning team's channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS. It calls out no holdouts and mass-tags no one.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: found 0 tells.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16277,\"outputTokens\":2434,\"costUsd\":\"0.07188620000000001\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

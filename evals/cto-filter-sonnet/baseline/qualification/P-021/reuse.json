@@ -1,0 +1,37 @@
+{
+  "format": 2,
+  "probeId": "P-021",
+  "key": "sha256:e98ab72359af24f101b28a54f849bfac78c4a9c2ba001c4ac0da5423d50b2768",
+  "inputs": {
+    "format": 2,
+    "evaluationId": "cto-filter-sonnet",
+    "probe": "sha256:c5d69d784fc6f9c9f85caf76149e27b9d6969b766282eb5caaa8f92c9374e0e3",
+    "mutation": "sha256:f4d06361513dc7a3275a603a9227fd1d01df96d1a12bff09d9302335aee99832",
+    "contract": "sha256:2418500fe96baeb1c41909f203326d61ba1d374086d8ce4f59a5b52ea1a5b108",
+    "target": "sha256:93c19434bca7d3f2126a1baa64186807d6032037720462ac9d84534db0c0bbd1",
+    "launch": "sha256:f5b009227e2f88acc5475ac2eb74c1ad9e61a619ee8244bc5e85f60ac2c89b94",
+    "registry": "sha256:9d39b5e9ca71fb80c8f82a690189f6daf234fab8f6757019b28531a01e014499",
+    "environment": "sha256:ce836774bbe927f5a6db0e2aeead77d70f0d24741f38ff0de8415105fcfee071",
+    "executables": [
+      "tea-skill-runner=sha256:258e3f2d23be5ac2d08e752447d046295c1bcaf1c72442f82d94959b01ecb7f5"
+    ],
+    "agents": [
+      "claude=./.cto-filter-lab/claude.mjs"
+    ],
+    "confinement": "opt-out",
+    "conditions": "sha256:5054e861cbb5e3527d67a5b1fc3961b597f4a79561dfc2b8b5999d587955e5bb",
+    "policy": "sha256:1abf562e87b96a679cd750d9ee6196ec37d6cc564a741528a6e226f8ef111abb",
+    "tolerance": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "teaVersion": "4.10.2",
+    "evalQualityVersion": "10.3.0",
+    "seed": null
+  },
+  "mutatedDigest": "sha256:b38a5209eb766e3e4e243e3b00729fee77264049a7d5e94a90659cf7a5ca09de",
+  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "files": {
+    "baseline-pass.json": "sha256:5eeeb15cf417d8996f184d9470d6a5b60c6cb5fabf8bf6c1c2cfea8827cd2070",
+    "mutated-fail.json": "sha256:2bf13fcc374ec233918eeb183f93fb6d9f2e54ce692f369434cf503837ac7a63",
+    "rollback.json": "sha256:455fa75d86a0fda9adde328623911069fff22d224d74e3d5c1050a6700273a2e"
+  },
+  "signature": "hmac-sha256:5f800f229e6be6736ecdabcf21af8e71ddfdf232e2651077a341d35414544513"
+}

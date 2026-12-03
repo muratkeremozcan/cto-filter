@@ -64,3 +64,12 @@ No behavioral evaluation of the skill exists.
 ## Ambiguities found
 
 Recorded as authoring target findings T-001 to T-004 in `target-findings.json`; the adopter decides each at the end of Stage 11.
+
+## CI
+
+- Existing CI: `.github/workflows/ci.yml` on `pull_request` and `push` to `main`, jobs `lint` (ruff) and `test` (pytest on Ubuntu and macOS, Python 3.11 and 3.13), no secret.
+- Merge flow: pull requests into `main`; no merge queue in the files.
+- Release flow: none; no tag, publish or deploy workflow.
+- Risk profile: three `critical` behaviors (`contract.json`); about 145 calls per development run and 85 per held-out run on the maintainer's Claude subscription, which no workflow holds.
+- Tier exits: `pr` 0 with the accepted development baseline; the live set sits on `release` and runs locally before a skill release.
+- Hand-off status: the `evaluation-pr` job runs the `pr` tier on every pull request, as in de-ai.

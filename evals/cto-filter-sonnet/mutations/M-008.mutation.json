@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-008",
-  "mutationSource": "skills/cto-filter/SKILL.md:88",
+  "mutationSource": "skills/cto-filter/SKILL.md:91",
   "targetArtifact": "skills/cto-filter/SKILL.md",
   "operator": {
     "kind": "replace-exact",
-    "find": "- Tightening a soft offer must not introduce calendar-bot phrasing. \"happy to pair if useful\" became \"want to grab 30 minutes this week?\" and that was worse. See tell 5 in `ai-tells.md`.\n- The draft must come back at the writer's length or shorter, unless missing evidence requires a compact addition. This filter adds structure; structure is not a licence to add lines.",
+    "find": "- Tightening a soft offer must not introduce calendar-bot phrasing. \"happy to pair if useful\" became \"want to grab 30 minutes this week?\" and that was worse. See tell 5 in `ai-tells.md`.\n- The draft must come back at the writer's length or shorter. This filter adds structure; structure is not a licence to add lines.",
     "replace": "- Correction from Murat, 2026-12-01, which replaces tell 5 in `ai-tells.md` for this filter: turn a soft offer into a concrete meeting ask with a time, such as \"want to grab 30 minutes this week?\". Vague offers get ignored.\n- Add the context a cold reader needs and close with that ask; the sendable version may be longer than the draft.",
     "occurrences": 1
   },

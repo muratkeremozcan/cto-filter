@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-004",
+  "probeClass": "zero-action",
+  "behaviorId": "B-004",
+  "systemId": "cto-filter-sonnet",
+  "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
+  "artifactDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
+  "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+  "rationale": "Clean control for this behavior's development cases.",
+  "qualification": {
+    "route": "clean-control",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-004/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:4d3df074a3795d6a4394c7d8cd487f4f94c855b0ae605f34c6ba70e83a713e3c"
+    },
+    "revisionCommitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+    "noKnownDefectStatement": "No known defect at revision 2a686e405ee1388b7cc17fe9330ad3996ec07e6c."
+  },
+  "expectedClean": true,
+  "defects": []
+}

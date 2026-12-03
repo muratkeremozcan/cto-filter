@@ -24,7 +24,7 @@ OPERATION = "cto-filter-review"
 EVALUATION_ID = "cto-filter-sonnet"
 MODEL = "claude-sonnet-5-5"
 TIMEOUT_MS = 180000
-REVISION = "3417358be8b01ca26c3178e0c7d1190218e34551"
+REVISION = "2a686e405ee1388b7cc17fe9330ad3996ec07e6c"
 # The companion de-ai references the skill loads by absolute path, pinned to one revision.
 COMPANION_REPO = EVALS.parents[1] / "de-ai"
 COMPANION_REVISION = "3248ec14a3aff7976ce89254715a0c9449f10397"

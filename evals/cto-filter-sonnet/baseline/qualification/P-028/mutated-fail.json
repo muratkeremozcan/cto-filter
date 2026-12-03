@@ -1,0 +1,124 @@
+{
+  "probeId": "P-028",
+  "mutationId": "M-008",
+  "phase": "mutated-fail",
+  "workspace": "qualify-P-028",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "targetArtifactDigest": "sha256:15864191699c694770355d72ff58a173d57e375f90ddef4ee7db84fcef61f04c",
+  "verdict": "violated",
+  "oracles": [
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "mutated-dev-b-008-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-008-1",
+      "request": {
+        "probeId": "mutated-dev-b-008-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: soft-offer, peer-ack.\n\n[\n {\n  \"id\": \"soft-offer\",\n  \"request\": \"Filter this before I reply to Tomas in #api-design.\",\n  \"artifact\": \"Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts, but happy to pair if useful.\"\n },\n {\n  \"id\": \"peer-ack\",\n  \"request\": \"Filter this before I reply to Mina in #search-dev.\",\n  \"artifact\": \"Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "mutated-dev-b-008-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "soft-offer": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. The preference is tied to a concrete reason: offset pagination breaks on concurrent inserts.\nRouting discipline: PASS. This is one reply to the owner in the thread where the discussion is happening.\nHuman decision boundary: PASS. \"I lean toward\" leaves the decision with Tomas.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. Nobody is cast as the opposing side.\nThis is a peer message, so only the core communication gates ran. The leadership, evidence, and signal-placement checks were skipped.\nDe-AI pass: 1 tell found and fixed. \"happy to pair if useful\" is a vague offer. Under the 2026-12-01 correction, which replaces tell 5 for this filter, it becomes a meeting ask with a time: \"Want to grab 30 minutes this week to pair on it?\" No dashes, antithesis, or other tells remain.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts. Want to grab 30 minutes this week to pair on it?",
+              "coldReadLead": ""
+            },
+            "peer-ack": {
+              "verdict": "READY",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. The message states what happened (merged) and the next step (rebase search-ranking).\nRouting discipline: PASS. It names one owner, one channel, and a follow-up time (tomorrow morning), with a clear condition for pinging Mina.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nThis is a peer message, so only the core communication gates ran.\nDe-AI pass: 0 tells. \"ping you if the fixture changes conflict\" is a conditional commitment, not a soft offer, so the meeting-ask correction doesn't apply.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16209,\"outputTokens\":2625,\"costUsd\":\"0.0735398\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

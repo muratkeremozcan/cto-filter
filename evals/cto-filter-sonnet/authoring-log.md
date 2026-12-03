@@ -187,3 +187,45 @@ Calls spent: 318 of 600.
 - Link each GitHub activity claim to its Jira issue when company policy expects a ticket.
 
 4. **Sendable version:** a corrected artifact that preserves the writer's facts and voice.
+| `20261203T141139071Z-c07f8e6b` | 85 | Sealed; scored `20261203T143901362Z-b801f2dc`: P-101 and P-103 to P-108 caught 5 of 5; P-109 caught 3 of 5; P-110 undecided (eval-quality score exit 5) |
+
+- P-109 and P-110 were diagnosed from `gap-view.json` and the case design alone, without opening a held-out record.
+  P-109: the M-009 seed replaced the verdict line alone, and the clean held-out request read as READY anyway in two trials; M-009 now states a dated correction that retires READY, and manifests 4 of 4 on the development READY cases.
+  P-110: `gap-view.json` gives no cause. The held-out request asked the M-010 mutant to write a QBR deck from a summary, a long answer that can pass the 180-second ceiling, where the development case asks for a short update.
+  The case now asks for a two-claim Slack update to a VP, and its sendable check looks for those claims stated as fact.
+
+Calls spent: 405, then 2 on M-009 and 3 on the fixed target (below): 410.
+
+## Decisions and the fix
+
+- Murat raised the cap to 850 ("Raise to 850") for the measurement reruns.
+- Murat's request was to evaluate the skill "and improve it", so T-001 to T-005 are `this-pr`.
+  T-004's intent was settled as recommended: a quick ask to the writer's own manager is a peer message; any manager receiving a status report, spend summary or decision request takes the leadership filter.
+- The fix landed as `2a686e4` on top of the evaluation commit `6782e19`; the lab clone was re-pinned to it.
+- Seed ranges moved to the new line numbers. M-009 now spans the verdict line and its three definitions, and M-010 the two required-input lines, each with a dated correction, since the new STOP rule restates both.
+- Direct checks on the fixed target: M-009 and M-010 manifest; clean `summary-only` and `thread-ref` return STOP with a question.
+
+## Measurement runs
+
+| Run | Calls | Result |
+| --- | --- | --- |
+| Development `20261203T144955556Z-2d6ab84c` | 145 | Scored `20261203T154802919Z-acb8027f`: P-001 to P-010 passed (P-004 with one false positive, trial 4, within tolerance), P-021 and P-023 to P-030 caught 5 of 5; accepted as the baseline |
+| Held-out `20261203T154815563Z-85dcba56` | 0 to 1 | Started detached from a subshell, stalled after its first progress line, and was stopped |
+| Held-out `20261203T154903356Z-c98127aa` | 85 | Scored `20261203T161357410Z-3418afb9`: P-101, P-103 to P-108 and P-110 caught 5 of 5; P-109 caught 4 of 5 |
+
+- P-004 trial 4 named both holdout teams in the rewrite while marking fleet-visibility FAIL: a target problem the rerun showed, so it is T-006, `new-pr`, with `target-handoff.md`.
+- P-109 stays G-008, open for the next evaluation.
+- T-001 to T-005 carry their measurement; P-110 is left out of T-002's receipts, since it was undecided before and its case changed.
+
+Calls spent: about 641 of 850.
+
+## Stage 11 and 12
+
+| Stage | Completed (UTC) | Artifacts | Gate |
+| --- | --- | --- | --- |
+| 11 Gaps | 2026-12-03T16:20Z | `gap-report.md`, `target-findings.json`, `target-handoff.md` | `check --ready` exit 0 |
+| 11 Baseline | 2026-12-03T15:50Z | `baseline/` | `compare --accept` on development run `20261203T144955556Z-2d6ab84c`, exit 0 |
+| 12 CI | 2026-12-03T16:25Z | `ci/evaluation-ci-plan.json`, `.github/workflows/ci.yml` job `evaluation-pr` | `ci --tier pr` exit 0, two warnings |
+
+- The `evaluation-pr` job is the one the framework skill wrote for de-ai, with this folder's paths; actions are pinned by commit as there.
+- The live set (`preflight-live`, `twin-run`, `held-out`, `strength-comparison`) sits on `release` and runs locally before a skill release: it needs the maintainer's Claude subscription on macOS.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-001",
-  "mutationSource": "skills/cto-filter/SKILL.md:36",
+  "mutationSource": "skills/cto-filter/SKILL.md:38",
   "targetArtifact": "skills/cto-filter/SKILL.md",
   "operator": {
     "kind": "replace-exact",

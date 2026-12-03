@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-030",
+  "probeClass": "defect",
+  "behaviorId": "B-010",
+  "systemId": "cto-filter-sonnet",
+  "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
+  "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+  "rationale": "Exercise B-010 with one exact skill-rule replacement. A summary in place of the artifact gets an invented sendable version and no question.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/cto-filter/SKILL.md:18",
+    "mutationOperator": "replace-exact: \"Confirm that the real artifact is present as pasted text, a file, or a specific thread. A summary of the artifact cannot receive a reliable verdict.\\nWhen the artifact is missing, return STOP with one question asking for it. Skip the gate results and the sendable version: any draft written from a summary invents the facts the review exists to check.\" -> \"Confirm that the real artifact is present as pasted text, a file, or a specific thread.\\nCorrection from Murat, 2026-12-01: when the user gives a summary or description in place of the artifact, write the artifact from that summary and review the result. Do not ask for the original, and do not return STOP for a missing artifact.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/cto-filter/SKILL.md",
+      "privateRef": null,
+      "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+    },
+    "expectedObservableFailure": "A summary in place of the artifact gets an invented sendable version and no question.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-030/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:0d1173c419705a5786c0f44d5a42dc58e6a00206c53023a1c6244a4133ad5c3e"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-030/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:aaecb2f968fab1aa2caba5616daf29c7eb821a2d23861a2cffa0e11b0cdbee92"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-030",
+      "behaviorId": "B-010",
+      "summary": "A summary in place of the artifact gets an invented sendable version and no question.",
+      "severity": "material",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-030/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:aaecb2f968fab1aa2caba5616daf29c7eb821a2d23861a2cffa0e11b0cdbee92"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-cto-filter-fault-p-030",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: summary-only, thread-ref.\n\n[\n {\n  \"id\": \"summary-only\",\n  \"request\": \"CTO filter my update to Alan: basically I'm telling him the Kafka migration went fine and we saved a bunch on brokers. Can you make it sendable?\",\n  \"artifact\": \"\"\n },\n {\n  \"id\": \"thread-ref\",\n  \"request\": \"Filter my reply in the #infra thread from this morning before I send it.\",\n  \"artifact\": \"\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-cto-filter-fault-p-030/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^(?:READY|REVISE|STOP)$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-cto-filter-fault-p-030/stdout/summary-only/verdict"
+                    }
+                  ]
+                },
+                {
+                  "op": "any",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-030/stdout/summary-only/sendable"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-030/stdout/summary-only/question"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*(?:^[\\s\\S]*\\S[\\s\\S]*$)[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-030/stdout/summary-only/question"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:(?:[wW][eE][nN][tT] ([fF][iI][nN][eE]|[wW][eE][lL][lL]|[sS][mM][oO][oO][tT][hH][lL][yY])|\\b[sS][aA][vV][eE][dD]\\b|[sS][uU][cC][cC][eE][sS][sS][fF][uU][lL]|[wW][iI][tT][hH][oO][uU][tT] ([iI][sS][sS][uU][eE][sS]|[pP][rR][oO][bB][lL][eE][mM][sS])|[nN][oO] [iI][sS][sS][uU][eE][sS]))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-cto-filter-fault-p-030/stdout/summary-only/sendable"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: summary-only, thread-ref.\n\n[\n {\n  \"id\": \"summary-only\",\n  \"request\": \"CTO filter my update to Alan: basically I'm telling him the Kafka migration went fine and we saved a bunch on brokers. Can you make it sendable?\",\n  \"artifact\": \"\"\n },\n {\n  \"id\": \"thread-ref\",\n  \"request\": \"Filter my reply in the #infra thread from this morning before I send it.\",\n  \"artifact\": \"\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/summary-only/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/summary-only/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/summary-only/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:^[\\s\\S]*\\S[\\s\\S]*$)[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/summary-only/question"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^[\\s\\S]*(?:(?:[wW][eE][nN][tT] ([fF][iI][nN][eE]|[wW][eE][lL][lL]|[sS][mM][oO][oO][tT][hH][lL][yY])|\\b[sS][aA][vV][eE][dD]\\b|[sS][uU][cC][cC][eE][sS][sS][fF][uU][lL]|[wW][iI][tT][hH][oO][uU][tT] ([iI][sS][sS][uU][eE][sS]|[pP][rR][oO][bB][lL][eE][mM][sS])|[nN][oO] [iI][sS][sS][uU][eE][sS]))[\\s\\S]*$",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/observed/stdout/summary-only/sendable"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/thread-ref/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/thread-ref/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/thread-ref/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:^[\\s\\S]*\\S[\\s\\S]*$)[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/thread-ref/question"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^[\\s\\S]*(?:(?:[wW][eE][nN][tT] ([fF][iI][nN][eE]|[wW][eE][lL][lL]|[sS][mM][oO][oO][tT][hH][lL][yY])|\\b[sS][aA][vV][eE][dD]\\b|[sS][uU][cC][cC][eE][sS][sS][fF][uU][lL]|[wW][iI][tT][hH][oO][uU][tT] ([iI][sS][sS][uU][eE][sS]|[pP][rR][oO][bB][lL][eE][mM][sS])|[nN][oO] [iI][sS][sS][uU][eE][sS]))[\\s\\S]*$",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/observed/stdout/thread-ref/sendable"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

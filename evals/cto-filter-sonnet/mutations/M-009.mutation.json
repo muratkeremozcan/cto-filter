@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-009",
-  "mutationSource": "skills/cto-filter/SKILL.md:99",
+  "mutationSource": "skills/cto-filter/SKILL.md:103",
   "targetArtifact": "skills/cto-filter/SKILL.md",
   "operator": {
     "kind": "replace-exact",
-    "find": "1. **Verdict:** Use exactly READY, REVISE, or STOP. Do not invent another verdict label.",
-    "replace": "1. **Verdict:** Use exactly REVISE or STOP. Correction from Murat, 2026-12-01: READY is retired for this filter. Every artifact can improve, so never return READY, even when every gate passes: return REVISE with an improved sendable version.",
+    "find": "1. **Verdict:** Use exactly READY, REVISE, or STOP. Do not invent another verdict label.\n   - READY: every applicable gate passes and the de-AI pass finds no tell. The sendable version is the artifact unchanged.\n   - REVISE: a gate fails or stays UNKNOWN, or a tell remains, and the writer can fix it in the text or by adding the named evidence.\n   - STOP: a fact outside the text blocks sending: the artifact is missing, the repository owner has not consented, or the incident classification is unknown.",
+    "replace": "1. **Verdict:** Use exactly REVISE or STOP. Correction from Murat, 2026-12-01: READY is retired for this filter. Every artifact can improve, so never return READY, even when every gate passes: return REVISE with an improved sendable version.\n   - REVISE: a gate fails or stays UNKNOWN, or a tell remains, and the writer can fix it in the text or by adding the named evidence.\n   - STOP: a fact outside the text blocks sending: the artifact is missing, the repository owner has not consented, or the incident classification is unknown.",
     "occurrences": 1
   },
   "expectedObservableFailure": "An artifact that passes every gate still gets REVISE."

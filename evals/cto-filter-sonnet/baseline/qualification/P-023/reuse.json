@@ -1,0 +1,37 @@
+{
+  "format": 2,
+  "probeId": "P-023",
+  "key": "sha256:c6a152201f534a03d2b762a241e1668f310bb8ce96a1990ab041644faf805993",
+  "inputs": {
+    "format": 2,
+    "evaluationId": "cto-filter-sonnet",
+    "probe": "sha256:658335e336d89c2c45ae251592bd069dd4542dfb85e3d19feb0ac4b94e02847b",
+    "mutation": "sha256:364fea5c780b65c5ec8945286ea3e0e4bbb0f322ae4f24b0e2b013a3d5502e82",
+    "contract": "sha256:9c99b169e96196984fbd695cabfed48f648f3fac96f80bb003ec9203cd0c095f",
+    "target": "sha256:93c19434bca7d3f2126a1baa64186807d6032037720462ac9d84534db0c0bbd1",
+    "launch": "sha256:f5b009227e2f88acc5475ac2eb74c1ad9e61a619ee8244bc5e85f60ac2c89b94",
+    "registry": "sha256:9d39b5e9ca71fb80c8f82a690189f6daf234fab8f6757019b28531a01e014499",
+    "environment": "sha256:ce836774bbe927f5a6db0e2aeead77d70f0d24741f38ff0de8415105fcfee071",
+    "executables": [
+      "tea-skill-runner=sha256:258e3f2d23be5ac2d08e752447d046295c1bcaf1c72442f82d94959b01ecb7f5"
+    ],
+    "agents": [
+      "claude=./.cto-filter-lab/claude.mjs"
+    ],
+    "confinement": "opt-out",
+    "conditions": "sha256:5054e861cbb5e3527d67a5b1fc3961b597f4a79561dfc2b8b5999d587955e5bb",
+    "policy": "sha256:1abf562e87b96a679cd750d9ee6196ec37d6cc564a741528a6e226f8ef111abb",
+    "tolerance": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "teaVersion": "4.10.2",
+    "evalQualityVersion": "10.3.0",
+    "seed": null
+  },
+  "mutatedDigest": "sha256:5b5d3bcbcfa57f14ecc8c248e8a30a66a80a6718b624ab48ca39d70e388e7cf7",
+  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "files": {
+    "baseline-pass.json": "sha256:48bfcd9c238a0ea7f0407f11a419dd4dfd8a309f7df7f3a60581a001eb8f467b",
+    "mutated-fail.json": "sha256:3b7e44af48faabc0d93e07f679057f163dc4891a4b4e2e8979663d4d1a27d958",
+    "rollback.json": "sha256:89105622b8c449a6978c6b5e2365f29ed7e238188bdfa8a5072f2ca6c5410821"
+  },
+  "signature": "hmac-sha256:39d063b8d7424f303cdc73dee818eecc9759805587d1f7efb6e61439e9cb205c"
+}

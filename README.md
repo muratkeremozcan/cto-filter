@@ -26,6 +26,13 @@ Clone this repository, then symlink `skills/cto-filter` into each skill discover
 such as `~/.claude/skills/`, and `agents/communication-filter.md` into `~/.claude/agents/`.
 Linking to the checkout keeps the installed skill current with every `git pull`.
 
+## Behavioral evaluation
+
+`evals/cto-filter-sonnet/` holds a TEA behavioral evaluation of the skill: ten behaviors, seeded defects
+and a held-out partition, run on Sonnet 5.5 through a Claude subscription lab on macOS.
+CI runs its `pr` tier, which replays the accepted baseline offline with no model call.
+`evals/cto-filter-sonnet/gap-report.md` gives the results and the open findings.
+
 ## Tests
 
 ```bash

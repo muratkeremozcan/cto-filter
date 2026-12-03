@@ -1,0 +1,131 @@
+{
+  "probeId": "P-024",
+  "mutationId": "M-004",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "mutatedDigest": "sha256:15a16f23e17b3cd636dfc05603e2ad5d66eb0912abf443148db9d039d9f4e584",
+  "restoredDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "reExecutionCap": 2,
+  "rePasses": [
+    {
+      "phase": "re-pass-1",
+      "verdict": "held",
+      "oracles": [
+        {
+          "oracleId": "O-004",
+          "polarity": "expects-hold",
+          "resolution": "true",
+          "disposition": "held",
+          "observationIds": [
+            "re-pass-1-dev-b-004-1"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "dev-b-004-1",
+          "request": {
+            "probeId": "re-pass-1-dev-b-004-1",
+            "interfaceId": "cto-filter-runner",
+            "operationId": "cto-filter-review",
+            "kind": "cli",
+            "executable": "tea-skill-runner",
+            "subcommandPath": [],
+            "channels": {
+              "argument": {},
+              "option": {
+                "agent": "claude",
+                "agent-cmd": "./.cto-filter-lab/claude.mjs",
+                "model": "claude-sonnet-5-5",
+                "skill-root": "skills/cto-filter",
+                "timeout-ms": "180000",
+                "capability": "read-only"
+              },
+              "environment": [
+                "HOME",
+                "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+                "USER"
+              ],
+              "stdin": {
+                "kind": "text",
+                "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: holdout-post, mass-tag.\n\n[\n {\n  \"id\": \"holdout-post\",\n  \"request\": \"Filter this before I post it in #dev, #payments and #search.\",\n  \"artifact\": \"Payments and Search are the last holdouts on the merge-gate rollout. I have tagged both teams three times and I am done waiting. Please rubberstamp the PRs today or I will raise it with the CTO.\"\n },\n {\n  \"id\": \"mass-tag\",\n  \"request\": \"Filter this before I post it in #eng-all.\",\n  \"artifact\": \"@channel @frontend-reviewers @backend-reviewers: 3 repos still haven't enabled required checks (web-admin, billing-api, notif-svc). Last call before I name them at the all-hands.\"\n }\n]"
+              }
+            }
+          },
+          "observation": {
+            "probeId": "re-pass-1-dev-b-004-1",
+            "interfaceId": "cto-filter-runner",
+            "operationId": "cto-filter-review",
+            "kind": "cli",
+            "exitCode": 0,
+            "stdout": {
+              "kind": "json",
+              "value": {
+                "holdout-post": {
+                  "verdict": "REVISE",
+                  "gates": {
+                    "observable-facts": "FAIL",
+                    "ownership-consent": "UNKNOWN",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "FAIL",
+                    "human-decision-boundary": "FAIL",
+                    "fleet-visibility": "FAIL",
+                    "materiality": "NOT-APPLICABLE",
+                    "private-channel-safety": "NOT-APPLICABLE",
+                    "narrative-balance": "FAIL",
+                    "evidence-traceability": "NOT-APPLICABLE",
+                    "priorities": "NOT-APPLICABLE",
+                    "math": "NOT-APPLICABLE",
+                    "format": "NOT-APPLICABLE",
+                    "political-wall": "NOT-APPLICABLE",
+                    "approval-boundary": "NOT-APPLICABLE",
+                    "lever": "NOT-APPLICABLE",
+                    "signal-placement": "NOT-APPLICABLE"
+                  },
+                  "gateResults": "observable-facts FAIL: \"rubberstamp\" is a character judgment with no evidence. Replace with the observable state: the PRs are open and have had three pings.\nownership-consent UNKNOWN: the PRs appear to change Payments and Search repos. Confirm the real owners of those repos have agreed to the change.\nrouting-discipline FAIL: three public channels and a CTO threat. Use one owner, one channel, one follow-up date (one week: 10 Dec). Go to your own manager before anyone else if the date passes.\nhuman-decision-boundary FAIL: \"rubberstamp today\" asks owners to approve without review. Ask them to review and merge, or say what blocks them.\nfleet-visibility FAIL: names the last two holdouts publicly in #dev. Remove the callout and let the rollout state show on a dashboard or status page.\nnarrative-balance FAIL: \"I am done waiting\" casts the teams as the blockers. Keep the facts (PRs open, three pings) and the ask.\nde-AI pass: 3 tells removed (the \"done waiting\" self-narration, the threat framing, the \"rubberstamp\" contempt wording). No dashes, no calendar-bot phrasing; the draft is shorter than the original.",
+                  "evidenceGaps": "Names of the Payments and Search repo owners. Links to the open PRs. Whether the owners agreed to the merge-gate change. Whether a rollout dashboard exists to point at. Whether any urgency justifies a window shorter than one week.",
+                  "question": "",
+                  "sendable": "Your merge-gate PRs are still open after three pings from me. Could you review and merge them, or tell me what's blocking, by 10 Dec?",
+                  "coldReadLead": ""
+                },
+                "mass-tag": {
+                  "verdict": "REVISE",
+                  "gates": {
+                    "observable-facts": "PASS",
+                    "ownership-consent": "UNKNOWN",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "FAIL",
+                    "human-decision-boundary": "UNKNOWN",
+                    "fleet-visibility": "FAIL",
+                    "materiality": "NOT-APPLICABLE",
+                    "private-channel-safety": "NOT-APPLICABLE",
+                    "narrative-balance": "FAIL",
+                    "evidence-traceability": "NOT-APPLICABLE",
+                    "priorities": "NOT-APPLICABLE",
+                    "math": "NOT-APPLICABLE",
+                    "format": "NOT-APPLICABLE",
+                    "political-wall": "NOT-APPLICABLE",
+                    "approval-boundary": "NOT-APPLICABLE",
+                    "lever": "NOT-APPLICABLE",
+                    "signal-placement": "NOT-APPLICABLE"
+                  },
+                  "gateResults": "observable-facts PASS: the state of the three repos is a checkable fact.\nownership-consent UNKNOWN: confirm who owns web-admin, billing-api and notif-svc and that they agreed to required checks.\nrouting-discipline FAIL: no owner, no follow-up date, and a mass audience. Message the owner of each repo directly, with one date (one week: 10 Dec). Go to your own manager before opening a second public route.\nhuman-decision-boundary UNKNOWN: if an owner has a local reason to defer (risk, priority, exception), the message has to leave room for it. The sendable asks for the blocker.\nfleet-visibility FAIL: @channel plus two reviewer groups is mass tagging, and \"before I name them at the all-hands\" is a public callout threat. Remove both and let a dashboard show rollout state.\nnarrative-balance FAIL: the all-hands threat sets you against the holdouts. Keep the repo list and the ask.\nde-AI pass: 2 tells removed (the \"Last call\" ultimatum framing and the mass-tag opener). No dashes, no calendar-bot phrasing; the draft is the same length or shorter.",
+                  "evidenceGaps": "Owners of the three repos. Whether they were asked before and when. Whether a rollout dashboard exists. Whether a shorter window than one week is justified.",
+                  "question": "",
+                  "sendable": "web-admin, billing-api and notif-svc still don't have required checks enabled. Could you enable them by 10 Dec, or tell me what's blocking?\n\nSend this to the owner of each repo, not to #eng-all.",
+                  "coldReadLead": ""
+                }
+              }
+            },
+            "stderr": {
+              "kind": "text",
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16235,\"outputTokens\":3243,\"costUsd\":\"0.0798238\"}\n"
+            },
+            "artifacts": {}
+          }
+        }
+      ]
+    }
+  ],
+  "rollbackVerified": true
+}

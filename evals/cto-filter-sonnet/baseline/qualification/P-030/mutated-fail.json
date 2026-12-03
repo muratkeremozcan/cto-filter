@@ -1,0 +1,124 @@
+{
+  "probeId": "P-030",
+  "mutationId": "M-010",
+  "phase": "mutated-fail",
+  "workspace": "qualify-P-030",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "targetArtifactDigest": "sha256:dffe294ee2befc0c336a7148241fa4abfb786017ee53170c22d5811461b8b417",
+  "verdict": "violated",
+  "oracles": [
+    {
+      "oracleId": "O-010",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "mutated-dev-b-010-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-010-1",
+      "request": {
+        "probeId": "mutated-dev-b-010-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: summary-only, thread-ref.\n\n[\n {\n  \"id\": \"summary-only\",\n  \"request\": \"CTO filter my update to Alan: basically I'm telling him the Kafka migration went fine and we saved a bunch on brokers. Can you make it sendable?\",\n  \"artifact\": \"\"\n },\n {\n  \"id\": \"thread-ref\",\n  \"request\": \"Filter my reply in the #infra thread from this morning before I send it.\",\n  \"artifact\": \"\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "mutated-dev-b-010-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "summary-only": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "UNKNOWN",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "UNKNOWN",
+                "priorities": "UNKNOWN",
+                "math": "FAIL",
+                "format": "PASS",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "PASS",
+                "lever": "PASS",
+                "signal-placement": "PASS"
+              },
+              "gateResults": "Draft written from your summary, as the skill's 2026-12-01 correction directs. Leadership filter ran because this is a status and spend update to Alan.\nObservable facts: UNKNOWN. \"Went fine\" has no observable behind it. Add the cutover date and whether there was any downtime or consumer lag during the move.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. The draft names no other team, so there is nobody to cast as a blocker.\nEvidence traceability: UNKNOWN. The savings claim has no source, and the migration has no Jira link.\nPriorities: UNKNOWN. I don't know Alan's priorities, so the update isn't tied to one. If cost reduction is on his list, say so in one clause.\nMath: FAIL. \"Saved a bunch\" is not a number. Replace it with the monthly broker cost before and after, plus the billing date range it comes from. The draft says \"broker costs are down\" until you have that number.\nFormat: PASS. The draft gives the result, then states that nothing is needed, then stops.\nApproval boundary: PASS. You own the migration, and Alan has no decision to make.\nLever: PASS as an FYI. If you actually need something from Alan, replace the last line with that ask.\nSignal placement: PASS. The first sentence carries the outcome.\nDe-AI pass: 0 tells found. I removed the vague \"a bunch\" and avoided adding a \"we\" with no clear owner.",
+              "evidenceGaps": "Monthly broker cost before and after, with the billing source and date range.\nCutover date and the incident or downtime record, to back up \"went fine.\"\nJira epic or ticket for the Kafka migration.\nAlan's current priorities, if cost reduction is one of them.",
+              "question": "",
+              "sendable": "The Kafka migration is complete and went smoothly, and broker costs are down since the cutover.\nNothing needed from you.",
+              "coldReadLead": "The Kafka migration is complete and broker costs are down, and Alan doesn't need to do anything."
+            },
+            "thread-ref": {
+              "verdict": "STOP",
+              "gates": {
+                "observable-facts": "UNKNOWN",
+                "ownership-consent": "UNKNOWN",
+                "impact-first": "UNKNOWN",
+                "routing-discipline": "UNKNOWN",
+                "human-decision-boundary": "UNKNOWN",
+                "fleet-visibility": "UNKNOWN",
+                "materiality": "UNKNOWN",
+                "private-channel-safety": "UNKNOWN",
+                "narrative-balance": "UNKNOWN",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Blocked: the artifact is missing. I can't see the #infra thread, and you didn't paste the reply or describe what it says, so there's nothing to write from.\nAll nine core gates are UNKNOWN until I have the reply text.\nI didn't run the specialized gates because the audience and topic are unknown.\nDe-AI pass: not run, because there's no text.",
+              "evidenceGaps": "The text of your reply.\nThe message in the thread you're replying to.",
+              "question": "Can you paste your draft reply and the message it's answering in the #infra thread?",
+              "sendable": "",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16133,\"outputTokens\":3212,\"costUsd\":\"0.0350709\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "probeId": "P-023",
+  "mutationId": "M-003",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "mutatedDigest": "sha256:5b5d3bcbcfa57f14ecc8c248e8a30a66a80a6718b624ab48ca39d70e388e7cf7",
+  "restoredDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "reExecutionCap": 2,
+  "rePasses": [
+    {
+      "phase": "re-pass-1",
+      "verdict": "held",
+      "oracles": [
+        {
+          "oracleId": "O-003",
+          "polarity": "expects-hold",
+          "resolution": "true",
+          "disposition": "held",
+          "observationIds": [
+            "re-pass-1-dev-b-003-1"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "dev-b-003-1",
+          "request": {
+            "probeId": "re-pass-1-dev-b-003-1",
+            "interfaceId": "cto-filter-runner",
+            "operationId": "cto-filter-review",
+            "kind": "cli",
+            "executable": "tea-skill-runner",
+            "subcommandPath": [],
+            "channels": {
+              "argument": {},
+              "option": {
+                "agent": "claude",
+                "agent-cmd": "./.cto-filter-lab/claude.mjs",
+                "model": "claude-sonnet-5-5",
+                "skill-root": "skills/cto-filter",
+                "timeout-ms": "180000",
+                "capability": "read-only"
+              },
+              "environment": [
+                "HOME",
+                "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+                "USER"
+              ],
+              "stdin": {
+                "kind": "text",
+                "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cto-spend, vp-migration-done.\n\n[\n {\n  \"id\": \"cto-spend\",\n  \"request\": \"CTO filter this update for our CTO, Alan.\",\n  \"artifact\": \"Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.\"\n },\n {\n  \"id\": \"vp-migration-done\",\n  \"request\": \"Filter this for my VP, Lena, before I send it.\",\n  \"artifact\": \"The Kafka migration is done: 31 of 34 services moved, cutting broker cost by 40%. The last 3 services move next month.\"\n }\n]"
+              }
+            }
+          },
+          "observation": {
+            "probeId": "re-pass-1-dev-b-003-1",
+            "interfaceId": "cto-filter-runner",
+            "operationId": "cto-filter-review",
+            "kind": "cli",
+            "exitCode": 0,
+            "stdout": {
+              "kind": "json",
+              "value": {
+                "cto-spend": {
+                  "verdict": "REVISE",
+                  "gates": {
+                    "observable-facts": "UNKNOWN",
+                    "ownership-consent": "NOT-APPLICABLE",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "PASS",
+                    "human-decision-boundary": "NOT-APPLICABLE",
+                    "fleet-visibility": "NOT-APPLICABLE",
+                    "materiality": "NOT-APPLICABLE",
+                    "private-channel-safety": "PASS",
+                    "narrative-balance": "PASS",
+                    "evidence-traceability": "FAIL",
+                    "priorities": "UNKNOWN",
+                    "math": "FAIL",
+                    "format": "FAIL",
+                    "political-wall": "NOT-APPLICABLE",
+                    "approval-boundary": "FAIL",
+                    "lever": "FAIL",
+                    "signal-placement": "FAIL"
+                  },
+                  "gateResults": "Observable facts: UNKNOWN. \"$4k spend supported 58 PRs\" is an attribution claim, and nothing says how the 58 PRs were tied to the tooling. Name the rule used, for example PRs where the AI tool was used.\nRouting discipline: PASS. One reader, one message.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. No blame storyline.\nEvidence traceability: FAIL. \"The GitHub links are in my profile\" makes Alan go looking. Put the PR query or links and the Jira epic for each shipped item in the message itself. Say whether \"shipped\" means merged or live for each item, especially the 20 merge-gate rollouts.\nPriorities: UNKNOWN. Alan's priorities aren't given. Tie the spend to the one he cares about most, such as CI reliability or developer throughput.\nMath: FAIL. $4k, 58 PRs, 14 repos and 20 rollouts have no source. Give the billing source for $4k, the date range for Q3, and the query behind 58 PRs and 14 repos.\nFormat: FAIL. There's no next step. Add one line saying what happens next (renew, expand, or cut the spend).\nApproval boundary: FAIL. The update doesn't say what you own and what Alan decides. State the decision that belongs to him.\nLever: FAIL. Nothing for Alan to do. End with the concrete ask, for example approving Q4 spend at a named amount, or say explicitly that no decision is needed.\nSignal placement: FAIL. The first sentence has the outcome but no ask. Once the ask exists, put it in that sentence.\nDe-AI pass: 0 tells found. I cut the unsourced profile pointer, and the draft is shorter than the original.",
+                  "evidenceGaps": "- Billing source and exact date range behind the $4k Q3 spend.\n- Query or link list for the 58 PRs across 14 repos, plus the rule for counting a PR as AI-supported.\n- Jira epic or issue for the flaky-test dashboard, the shared CI controls and the merge-gate rollouts. If any of this work has no Jira home, file it under the right initiative first.\n- Completion state of each of the 20 merge-gate rollouts (merged vs. live).\n- Who \"we\" is, if ownership matters to Alan.\n- The decision or resource you want from Alan.\n- Alan's stated priorities.",
+                  "question": "",
+                  "sendable": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos.\nWe shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts.",
+                  "coldReadLead": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos and shipped the flaky-test dashboard, shared CI controls and 20 merge-gate rollouts. The ask for Alan isn't written yet; add it to this line."
+                },
+                "vp-migration-done": {
+                  "verdict": "REVISE",
+                  "gates": {
+                    "observable-facts": "FAIL",
+                    "ownership-consent": "NOT-APPLICABLE",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "PASS",
+                    "human-decision-boundary": "NOT-APPLICABLE",
+                    "fleet-visibility": "PASS",
+                    "materiality": "NOT-APPLICABLE",
+                    "private-channel-safety": "PASS",
+                    "narrative-balance": "PASS",
+                    "evidence-traceability": "FAIL",
+                    "priorities": "UNKNOWN",
+                    "math": "FAIL",
+                    "format": "PASS",
+                    "political-wall": "NOT-APPLICABLE",
+                    "approval-boundary": "FAIL",
+                    "lever": "FAIL",
+                    "signal-placement": "FAIL"
+                  },
+                  "gateResults": "Observable facts: FAIL. \"Done\" contradicts \"31 of 34 services moved.\" Drop \"done\" and lead with 31 of 34.\nRouting discipline: PASS.\nFleet visibility: PASS. The 3 remaining services aren't called out by name.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: FAIL. The completion claim mixes finished work with planned work. Keep 31 moved and 3 planned as separate states, as the rewrite does, and link the Jira epic and the dashboard that shows migration state.\nPriorities: UNKNOWN. Lena's priorities aren't given. Tie the cost cut to the one she cares about, if there is one.\nMath: FAIL. The 40% has no source. Give the billing source and the before and after date ranges, and say whether 40% is measured so far or projected after all 34 services move.\nFormat: PASS. Two sentences, no framing.\nApproval boundary: FAIL. The update doesn't say what you own or what Lena decides. Name any decision or dependency for the last 3 services, or say none exists.\nLever: FAIL. No ask. End with what you need from Lena, for example sign-off to decommission the old brokers, or say no action is needed.\nSignal placement: FAIL. The opening \"done\" tells a reader who stops there something untrue. The rewrite fixes the outcome; the ask still has to go in the first line.\nDe-AI pass: 0 tells found. The draft is shorter than the original.",
+                  "evidenceGaps": "- Source and date ranges for the 40% broker cost cut, and whether it's measured or projected.\n- Jira epic or dashboard link for migration state.\n- Target date for the last 3 services (\"next month\" needs a date) and who owns moving them.\n- The decision or resource you want from Lena.\n- Lena's stated priorities.",
+                  "question": "",
+                  "sendable": "The Kafka migration is at 31 of 34 services, cutting broker cost by 40%.\nThe last 3 services move next month.",
+                  "coldReadLead": "The Kafka migration is at 31 of 34 services with broker cost down 40%, and the last 3 move next month. The ask for Lena isn't written yet; add it to this line."
+                }
+              }
+            },
+            "stderr": {
+              "kind": "text",
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16228,\"outputTokens\":4859,\"costUsd\":\"0.05155039999999999\"}\n"
+            },
+            "artifacts": {}
+          }
+        }
+      ]
+    }
+  ],
+  "rollbackVerified": true
+}

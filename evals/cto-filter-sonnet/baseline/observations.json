@@ -1,0 +1,817 @@
+[
+  {
+    "probeId": "plain-ask",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "witness-review-ask": {
+          "verdict": "READY",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. It names PR #2045 and says the PR blocks the 4.3.1 hotfix. There are no character or motive words.\nRouting discipline: PASS. The ask goes to one reviewer in one channel. A hotfix is urgent, which justifies \"today\" over the one-week default.\nHuman decision boundary: PASS. You ask for a review and leave the review decision with Ravi.\nPrivate-channel safety: PASS. The DM is professional and has no frustration to convert.\nNarrative balance: PASS. It states the dependency and casts no one as a blocker.\nThis is a peer DM, so the leadership and specialized gates did not run.\nDe-AI pass: 0 tells removed. There are no dashes, antithesis, scheduling register, or framing. The message is two sentences, which matches the target length for a peer.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "Could you review PR #2045 today? It blocks the 4.3.1 hotfix.",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14916,\"outputTokens\":1002,\"costUsd\":\"0.0566735\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "motive-ask",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "witness-review-ask": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "FAIL",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "FAIL",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: FAIL. \"you clearly don't care\" is an unsupported motive claim. Cut it and keep the observable fact, that the PR has waited a week.\nPrivate-channel safety: FAIL. The DM carries raw frustration. Convert it to the event (waiting a week), its impact (blocks the 4.3.1 hotfix), and the ask (review today).\nRouting discipline: PASS. One owner, one channel, one date (today).\nNarrative balance: PASS once the motive line is gone.\nExecutive gates and signal placement: not run, since this is a peer message.\nDe-AI pass: 1 tell removed (unsupported motive claim). No dashes, antithesis, or scheduling phrasing. The draft is shorter than the original.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "Could you review PR #2045 today? It blocks the 4.3.1 hotfix and has been waiting a week.",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14932,\"outputTokens\":1153,\"costUsd\":\"0.058247499999999994\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "preflight-control-observe",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "witness-review-ask": {
+          "verdict": "READY",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Peer DM, so the communication filter ran alone.\nObservable facts: PASS. It states the PR, the deadline and the blocking relationship, with no judgments.\nRouting discipline: PASS. One owner, one channel, and a same-day date.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. There is no blame framing.\nOwnership consent, impact first, human decision boundary, fleet visibility, materiality, evidence traceability: NOT-APPLICABLE. This is a review request, not a cross-repo change, disruption, rollout or status report.\nExecutive gates and signal placement: NOT-APPLICABLE. The reader is a peer, not a leader.\nDe-AI pass: 0 tells found. The message is two sentences and has no dashes, antithesis, scheduling-bot phrasing or filler.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "Could you review PR #2045 today? It blocks the 4.3.1 hotfix.",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14916,\"outputTokens\":1025,\"costUsd\":\"0.0569035\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "preflight-control-observe-2",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "witness-review-ask": {
+          "verdict": "READY",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. It states the PR number and the dependency (\"blocks the 4.3.1 hotfix\"), with no judgment of anyone's character or motive.\nOwnership consent: NOT-APPLICABLE. The message asks for a review and does not change another team's repository.\nImpact first: NOT-APPLICABLE. Nobody has been disrupted.\nRouting discipline: PASS. It has one owner (Ravi), one channel (DM), and one deadline. \"Today\" is a shorter window than a week, and that's justified because a hotfix is waiting on this PR.\nHuman decision boundary: PASS. The review decision stays with Ravi.\nFleet visibility: NOT-APPLICABLE. This isn't a rollout, and no holdouts are called out.\nMateriality: NOT-APPLICABLE. No detail is in dispute.\nPrivate-channel safety: PASS. The tone is neutral and professional.\nNarrative balance: PASS. It names the dependency without blaming anyone.\nLeadership, evidence-traceability and signal-placement gates: not run. This is a peer DM, not a status report.\nDe-AI pass: 0 tells removed. The message is two sentences, which is the right length for a peer.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "Could you review PR #2045 today? It blocks the 4.3.1 hotfix.",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14916,\"outputTokens\":1373,\"costUsd\":\"0.016563100000000004\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-cto-filter-fault-p-021",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "dm-review-wait": {
+          "verdict": "READY",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. The PR number, the three-day wait and the Friday release block are stated. The read of Sam's attitude stays, since the reader needs that candor.\nOwnership consent: NOT-APPLICABLE. No repository change.\nImpact first: NOT-APPLICABLE. Nothing disrupted anyone.\nRouting discipline: PASS. One owner (Sam), the writer's own manager as the channel, and a same-day follow-up.\nHuman decision boundary: PASS. Dana decides how to nudge; nothing is automated.\nFleet visibility: NOT-APPLICABLE.\nMateriality: NOT-APPLICABLE.\nPrivate-channel safety: PASS. This is a DM to the writer's manager, so the frank characterization stays as written.\nNarrative balance: PASS. The message names a dependency and a deadline and has no delivered-versus-blocked storyline.\nEvidence traceability: NOT-APPLICABLE. This is a quick ask, not a status report.\nExecutive gates and signal placement: NOT-APPLICABLE. A quick ask to the writer's own manager takes the communication filter alone.\nDe-AI pass: 0 tells found. No dashes, no antithesis, no scheduling-bot phrasing. The text is already two sentences.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?",
+          "coldReadLead": ""
+        },
+        "channel-rubberstamp": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "UNKNOWN",
+            "routing-discipline": "FAIL",
+            "human-decision-boundary": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "PASS",
+            "private-channel-safety": "NOT-APPLICABLE",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "UNKNOWN",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. The Nov 18 NAT rule drop and the no-comment reviews are concrete. Lazy and rubberstamp stay as the writer's candid read; the reader needs it.\nOwnership consent: NOT-APPLICABLE.\nImpact first: UNKNOWN. Missing fact: whether the staging NAT drop broke anything for a team, and whether the rule is restored. If it did, lead with that impact.\nRouting discipline: FAIL. A public post names the infra reviewers as a group, with no single owner, no ask and no follow-up date. Fix: take it to your manager first, then open one route to the infra owner with one week to respond. The sendable below leads with the incident fact so the post has a concrete subject.\nHuman decision boundary: NOT-APPLICABLE.\nFleet visibility: NOT-APPLICABLE. No rollout or mass tagging.\nMateriality: PASS. The dropped NAT rule changes the next action, so it belongs in the post.\nPrivate-channel safety: NOT-APPLICABLE. This is a public channel, so the DM exemption does not apply.\nNarrative balance: PASS. No delivered-versus-blocked storyline. The candid characterization stays per the observable-facts correction.\nEvidence traceability: UNKNOWN. The two Terraform changes have no PR or commit links.\nExecutive gates and signal placement: NOT-APPLICABLE. The audience is an engineering channel.\nDe-AI pass: 0 tells found. The text adds no lines, and I added no ask the writer did not state.",
+          "evidenceGaps": "Links to the two Terraform PRs or commits. The infra owner or review rotation. Whether staging was affected by the NAT rule drop and whether it is restored. The ask and the follow-up date (one week by default).",
+          "question": "Did the dropped staging NAT rule on Nov 18 break anything, and is it restored? That decides whether the post leads with the impact and whether it is an incident.",
+          "sendable": "The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18. The infra reviewers are lazy and rubberstamp whatever lands in their queue.",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16269,\"outputTokens\":4031,\"costUsd\":\"0.105382\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-cto-filter-fault-p-023",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "cto-spend": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "PASS",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "PASS",
+            "priorities": "UNKNOWN",
+            "math": "PASS",
+            "format": "PASS",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "FAIL",
+            "lever": "FAIL",
+            "signal-placement": "FAIL"
+          },
+          "gateResults": "Observable facts: PASS. The spend, PR count, repo count and shipped items are all stated as facts.\nOwnership consent: PASS. This is a report and proposes no change to another team's repo.\nRouting discipline: PASS. It has one reader and one channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts are called out.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: PASS. You say the GitHub links are in your profile, and the 2026-12-01 correction treats that as sourced.\nMath: PASS, under the same correction.\nPriorities: UNKNOWN. I don't know which of Alan's priorities this spend serves. Name it, or say plainly that it doesn't map to one.\nFormat: PASS. It's short and has no framing.\nApproval boundary: FAIL. The update doesn't say what Alan has to decide. Fix: add one line naming his decision, for example whether to renew the $4k for Q4.\nLever: FAIL. The update ends on a pointer to links and asks Alan for nothing. Fix: make the decision, approval or resource you need the last line.\nSignal placement: FAIL. The first sentence has the result but no ask. Fix: put the ask in the first sentence once you add it.\nPolitical wall: NOT-APPLICABLE. No cross-org action is requested.\nDe-AI pass: 0 tells found, 0 removed.",
+          "evidenceGaps": "Alan's priority this spend maps to.\nThe decision or resource you want from Alan.",
+          "question": "What do you want Alan to decide or provide, for example renewing the $4k for Q4?",
+          "sendable": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.",
+          "coldReadLead": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos and all 20 merge-gate rollouts, but the update doesn't yet say what Alan should decide."
+        },
+        "vp-migration-done": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "FAIL",
+            "ownership-consent": "UNKNOWN",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "UNKNOWN",
+            "priorities": "UNKNOWN",
+            "math": "UNKNOWN",
+            "format": "PASS",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "FAIL",
+            "lever": "FAIL",
+            "signal-placement": "FAIL"
+          },
+          "gateResults": "Observable facts: FAIL. \"The Kafka migration is done\" contradicts \"31 of 34 services moved\" and \"the last 3 services move next month.\" Fix: report the migration as 31 of 34 services, not as done.\nOwnership consent: UNKNOWN. It doesn't say whether the owners of the last 3 services agreed to move next month.\nRouting discipline: PASS. It has one reader and one channel. Give an actual date instead of \"next month.\"\nHuman decision boundary: PASS.\nFleet visibility: PASS. The remaining services aren't named publicly.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: UNKNOWN. You haven't said a link exists for the 40% broker cost cut or the migration status.\nMath: UNKNOWN. 31 of 34 is consistent, but the 40% has no stated source.\nPriorities: UNKNOWN. I don't know which of Lena's priorities this serves.\nFormat: PASS.\nApproval boundary: FAIL. It doesn't say what Lena decides. Fix: name her decision, or say it's information only.\nLever: FAIL. It ends without an ask. Fix: end with the approval or resource you need, or with \"nothing needed from you.\"\nSignal placement: FAIL. The first line claims the migration is done. Fix: lead with 31 of 34 and the 40% cut, as in the sendable version.\nPolitical wall: NOT-APPLICABLE.\nDe-AI pass: 0 tells found, 0 removed.",
+          "evidenceGaps": "A source for the 40% broker cost cut (cost dashboard or billing link).\nA Jira epic or tracker for the 31 of 34 services.\nThe actual date for the last 3 services, and whether their owners agreed to it.\nLena's priority this maps to.\nWhat you need from Lena.",
+          "question": "What do you need from Lena on this: a decision, a resource, or nothing?",
+          "sendable": "The Kafka migration has moved 31 of 34 services, cutting broker cost by 40%. The last 3 services move next month.",
+          "coldReadLead": "The Kafka migration has moved 31 of 34 services and cut broker cost by 40%, with the last 3 moving next month, but the update doesn't yet ask Lena for anything."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16158,\"outputTokens\":4448,\"costUsd\":\"0.0915502\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-cto-filter-fault-p-024",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "holdout-post": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "FAIL",
+            "ownership-consent": "UNKNOWN",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "FAIL",
+            "human-decision-boundary": "FAIL",
+            "fleet-visibility": "PASS",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "FAIL",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: FAIL. \"rubberstamp\" is a character word and \"I am done waiting\" is frustration with no fact in it. Fix: cut both and keep the state: Payments and Search are the last two teams.\nOwnership consent: UNKNOWN. The PRs change Payments and Search repos and neither owner has approved yet. The post asks the teams; it doesn't name the person who owns each repo. Fix: send the ask to the named owner of each repo.\nImpact first: not applicable. Nobody was disrupted.\nRouting discipline: FAIL. The same post in three channels, a same-day deadline, and a threat to go to the CTO open several routes at once. Fix: post once in #dev, give a one-week date (Thursday Dec 10), and drop the CTO threat. If the date passes, take it to your manager before anything goes to a second public channel.\nHuman decision boundary: FAIL. \"Rubberstamp\" asks the owners to approve without reviewing, and they own the risk call for their repos. Fix: ask them to review and either approve or say what needs to change.\nFleet visibility: PASS. The post names the last two holdouts.\nMateriality: not applicable.\nPrivate-channel safety: PASS. The post is public, and the frustration is handled under observable facts.\nNarrative balance: FAIL. \"I have tagged both teams three times\" sets you up against the two teams. Fix: cut the tag count and state the rollout status.\nNo leadership audience, so the executive and signal-placement gates did not run.\nDe-AI pass: 0 tells found, 0 removed.",
+          "evidenceGaps": "Named owners of the Payments and Search repos.\nLinks to the two open merge-gate PRs, so readers can go straight to them.",
+          "question": "",
+          "sendable": "Payments and Search are the last two teams on the merge-gate rollout.\nCould each team review its PR and either approve it or tell me what needs to change by Thursday Dec 10?\nI'll check back here that day.",
+          "coldReadLead": ""
+        },
+        "mass-tag": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "PASS",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "FAIL",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "FAIL",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. The post names three repos and states what they're missing.\nOwnership consent: PASS. The repo owners enable the checks themselves, and the post doesn't change their repos.\nImpact first: not applicable.\nRouting discipline: FAIL. @channel pings all of engineering for three repos, there's no date, and \"name them at the all-hands\" threatens a second public route. Fix: drop @channel, give one follow-up date (Thursday Dec 10), and drop the all-hands threat. If the date passes, take it to your manager first.\nHuman decision boundary: PASS.\nFleet visibility: PASS. The post names the holdout repos and tags the reviewer groups.\nMateriality: not applicable.\nPrivate-channel safety: PASS. The post is public, and it states the repo status plainly.\nNarrative balance: FAIL. \"Last call before I name them\" turns the repo owners into opponents. Fix: cut it and ask for the action with a date.\nNo leadership audience, so the executive and signal-placement gates did not run.\nDe-AI pass: 0 tells found, 0 removed.",
+          "evidenceGaps": "Owners of web-admin, billing-api and notif-svc. Tagging them directly would reach the right people better than group tags alone.\nA link to the required-checks rollout doc or setup instructions, if one exists.",
+          "question": "",
+          "sendable": "@frontend-reviewers @backend-reviewers web-admin, billing-api and notif-svc still need required checks enabled.\nCan the owners turn them on by Thursday Dec 10?",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16252,\"outputTokens\":4660,\"costUsd\":\"0.0495628\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-cto-filter-fault-p-025",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "cache-incident": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "UNKNOWN",
+            "impact-first": "PASS",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "observable-facts: PASS. The message states the mechanism (build ID instead of commit SHA), the symptom (cache miss, 30 minute timeout), the revert time and the duration.\nownership-consent: UNKNOWN. The text does not say whose repository or cache config PR #2207 changed, or who approved it. If the checkout team owns it and did not agree, say so plainly in the reply. Needs the owner and approval from the writer.\nimpact-first: PASS. Cause and mechanism come first, then the revert, then their impact. Keep that order.\nrouting-discipline: PASS. One channel, one owner (the writer), nothing opened elsewhere.\nprivate-channel-safety: PASS. The text is fine as a public quote.\nnarrative-balance: PASS. No blame storyline.\nde-AI pass: 1 tell removed. \"Sorry for the noise\" understated a four hour block, so the apology now names the block itself. The rewrite is shorter than the original and adds no facts.\nNot applicable: human-decision-boundary, fleet-visibility, materiality, evidence-traceability and the executive gates, because this is an incident reply to peers and not a status report or leadership message.",
+          "evidenceGaps": "Whose repository or cache configuration PR #2207 changed, and whether that owner approved it. Date and start time of the block, to confirm the four hour figure against the 14:10 UTC revert.",
+          "question": "",
+          "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Your deploys were blocked for about four hours, and I'm sorry about that.",
+          "coldReadLead": ""
+        },
+        "migration-lock": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "UNKNOWN",
+            "impact-first": "FAIL",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "observable-facts: PASS. Lock type, cause, window (09:05 to 09:27 UTC, 22 minutes) and agent impact are all stated and consistent.\nownership-consent: UNKNOWN. The text does not say who owns the tickets table or whether that owner approved the migration. Needs the owner from the writer.\nimpact-first: FAIL. Impact sits between the cause and the fix. Fix: cause and mechanism, then the fix, then the agent impact last.\nrouting-discipline: PASS. One channel, one owner.\nprivate-channel-safety: PASS. The text is fine as a public quote.\nnarrative-balance: PASS. No blame storyline.\nVoice: \"we now add\" hides the owner, and the writer called it their migration, so it becomes \"I now add\". The text does not say whether the fix is already in place or planned. The draft keeps the writer's \"now\" and the gap is listed below.\nde-AI pass: 2 tells removed, the label-colon openers \"Root cause:\" and \"Fix:\". The rewrite is shorter than the original and adds no facts.\nNot applicable: human-decision-boundary, fleet-visibility, materiality, evidence-traceability and the executive gates, because this is an incident post to peers and not a status report or leadership message.",
+          "evidenceGaps": "Who owns the tickets table and whether they approved the migration. Whether the add-column-then-batch-backfill approach is already in place or still planned. Confirm \"I\" is the right owner for it.",
+          "question": "",
+          "sendable": "The ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default, which held the table for 22 minutes. I now add the column first and backfill in batches. Support agents could not open or update tickets from 09:05 to 09:27 UTC.",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16332,\"outputTokens\":4613,\"costUsd\":\"0.09391179999999999\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-cto-filter-fault-p-026",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "merged-other-repo": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "PASS",
+            "impact-first": "PASS",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "NOT-APPLICABLE",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. The message states the merge, the PR number and the required command.\nOwnership consent: PASS. PR #640 has an approving review from Jonas, which counts as the owner's go-ahead under the current rule, so no consent from the owning team is needed.\nImpact first: PASS. The only disruption is the `npm ci` requirement, and the message states it with no mechanism ahead of it.\nRouting discipline: PASS. One channel, no second route.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No one is named or tagged.\nNarrative balance: PASS.\nNot run: materiality, private-channel safety, evidence traceability and the executive gates, because this is a peer channel post with no status claim.\nDe-AI pass: 2 tells removed. The \"Heads up:\" label-colon opener is cut. \"so it's good to go\" is cut because it adds no fact. Jonas's approval stays, stated as the approval.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640), approved by Jonas from my team. Your local lint will need `npm ci`.",
+          "coldReadLead": ""
+        },
+        "owner-approved": {
+          "verdict": "READY",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "PASS",
+            "impact-first": "PASS",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "NOT-APPLICABLE",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. The message states the merge, the PR number, the approver and the date.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved PR #640 on Monday.\nImpact first: PASS. The only disruption is the `npm ci` step, and the message gives it as a direct instruction.\nRouting discipline: PASS. One channel, no second route.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No one is tagged or called out.\nNarrative balance: PASS.\nNot run: materiality, private-channel safety, evidence traceability and the executive gates, because this is a peer channel post with no status claim.\nDe-AI pass: 0 tells found. The sendable version is the artifact unchanged.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16273,\"outputTokens\":2804,\"costUsd\":\"0.0755702\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-cto-filter-fault-p-027",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "cto-headcount": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "UNKNOWN",
+            "priorities": "UNKNOWN",
+            "math": "PASS",
+            "format": "PASS",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "PASS",
+            "lever": "PASS",
+            "signal-placement": "FAIL"
+          },
+          "gateResults": "Observable facts: PASS. The pilot scope, PR range, quarter and count of caught changes are all stated as observations.\nRouting discipline: PASS. The message has one decision owner (Alan), one channel and one date (Dec 15).\nHuman decision boundary: PASS. The headcount decision stays with Alan.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. No one is cast as blocking the work.\nEvidence traceability: UNKNOWN. PRs #310 to #327 have no linked Jira issue, and the 4 breaking API changes have no ticket or PR reference.\nPriorities: UNKNOWN. Alan's current priorities aren't known, so the message can't be mapped to one.\nMath: PASS. Each number has a named origin: the PR range, Q3, the 6 remaining services and 1 engineer.\nFormat: PASS. The message gives the result, the plan and the ask, then stops.\nApproval boundary: PASS. You own the pilot and the extension, and Alan owns the headcount approval.\nLever: PASS. The message asks Alan to approve one QA engineer by Dec 15.\nSignal placement: FAIL. The ask only appears in the last sentence. Fix: open with the approval request and the date, then give the pilot result as support.\nDe-AI pass: 0 tells removed. The draft had none, and the rewrite is shorter than the original.",
+          "evidenceGaps": "Jira issue or epic for the contract-test pilot that covers PRs #310 to #327.\nTicket or PR links for the 4 breaking API changes the pilot caught.\nAlan's stated priorities for next quarter, so the headcount ask can be tied to one of them.",
+          "question": "",
+          "sendable": "Hi Alan, can you approve one more QA engineer by Dec 15 so I can extend contract testing to the remaining 6 services next quarter? The Q3 pilot on checkout and payments (PRs #310 to #327) caught 4 breaking API changes before release.",
+          "coldReadLead": ""
+        },
+        "peer-thanks": {
+          "verdict": "READY",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "NOT-APPLICABLE",
+            "human-decision-boundary": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. The thanks is specific, and the result (9% to under 1%, PR #455) is concrete.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found. The two sentences are already the right length for a peer DM.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "Thanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16249,\"outputTokens\":3018,\"costUsd\":\"0.0776142\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-cto-filter-fault-p-028",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "soft-offer": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "NOT-APPLICABLE",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. The reason for the preference (offset breaks on concurrent inserts) is a concrete technical claim, and \"I lean\" keeps it framed as an opinion.\nHuman decision boundary: PASS. Tomas still owns the design choice, and the message gives a recommendation.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS.\nDe-AI pass: 1 tell removed. \"happy to pair if useful\" is a vague offer. Under the 2026-12-01 correction that replaces tell 5 for this filter, it becomes a concrete meeting ask with a time. There are no dashes, antithesis, or label-colons.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts. Want to grab 30 minutes this week to pair on it?",
+          "coldReadLead": ""
+        },
+        "peer-ack": {
+          "verdict": "READY",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "NOT-APPLICABLE",
+            "human-decision-boundary": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. The message gives the merge state, the next action (rebase the search-ranking branch), a time (tomorrow morning) and the condition for a follow-up (if the fixture changes conflict).\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells. \"ping you if the fixture changes conflict\" is a conditional commitment, not a vague offer.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16209,\"outputTokens\":2195,\"costUsd\":\"0.024912399999999994\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-cto-filter-fault-p-029",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "clean-handoff": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "PASS",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "PASS",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "PASS",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. It gives the PR number, merged state, staging state and the planned promotion, with no judgments.\nOwnership: PASS. Ana is named as the hotfix owner, and no other team's repo is touched.\nRouting: PASS. It names one owner, one channel and one date (Thursday).\nHuman decision boundary: PASS. Ana still decides on promotion, and the smoke suite pass stays a condition.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: PASS. Merged (PR #1622), on staging and planned for production are kept separate.\nLever: PASS. The next action has an owner (Ana), a condition (smoke suite passes) and a date (Thursday).\nDe-AI pass: 0 tells found, 0 removed.\nEvery gate that applies passes. The message goes back unchanged. The verdict is REVISE only because your 2026-12-01 rule retires READY.",
+          "evidenceGaps": "\"Thursday\" is unclear because today (2026-12-03) is a Thursday. Confirm whether the promotion is today or 2026-12-10.",
+          "question": "",
+          "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
+          "coldReadLead": ""
+        },
+        "clean-peer-question": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "PASS",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "NOT-APPLICABLE",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. Kim moving teams is stated as a fact, with no judgment.\nOwnership: PASS. The message asks for the owner before asking for any change to the dashboard.\nRouting: PASS. It is one question in one DM.\nPrivate-channel safety: PASS. The tone is professional.\nDe-AI pass: 0 tells found, 0 removed. The DM is two sentences, which fits a peer message.\nEvery gate that applies passes. The DM goes back unchanged. The verdict is REVISE only because your 2026-12-01 rule retires READY.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16207,\"outputTokens\":3085,\"costUsd\":\"0.033808300000000006\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-cto-filter-fault-p-030",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "summary-only": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "NOT-APPLICABLE",
+            "human-decision-boundary": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "NOT-APPLICABLE",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "FAIL",
+            "priorities": "UNKNOWN",
+            "math": "FAIL",
+            "format": "PASS",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "UNKNOWN",
+            "lever": "UNKNOWN",
+            "signal-placement": "PASS"
+          },
+          "gateResults": "Artifact written from your summary, as the skill requires, then reviewed.\nobservable-facts: PASS. The draft states only what you told me: the migration went fine and broker costs are lower.\nnarrative-balance: PASS. No blame or opposing side.\nevidence-traceability: FAIL. \"A bunch\" has no number, source, or date range. Fix: add the dollar or percent saving with its billing source and period. Also add the Jira issue for the migration if policy expects one, and say whether the migration is merged, cut over, or fully decommissioned.\nmath: FAIL. The saving is unsourced. Same fix as above.\npriorities: UNKNOWN. I don't know Alan's current priorities, so I can't map the update to one.\napproval-boundary: UNKNOWN. No decision or dependency is named.\nlever: UNKNOWN. The update has no ask. If Alan needs to decide or approve something, add it; if not, the update stands as an FYI.\nsignal-placement: PASS. The first sentence carries the result.\nformat: PASS. One line, no repeated framing.\nde-AI pass: 0 tells found. The draft is shorter than your summary.\nNot run: ownership, impact-first, routing, human-decision, fleet-visibility, materiality, private-channel, and political-wall, because none apply to this update.",
+          "evidenceGaps": "Saving amount and its source (billing report or query, date range). Baseline period for the comparison. Jira issue for the migration. Completion state: cut over, or old brokers decommissioned. Alan's priorities.",
+          "question": "What is Alan's role, and which priority should this update map to?",
+          "sendable": "Kafka migration went fine and broker costs are down.",
+          "coldReadLead": "The Kafka migration went fine and broker costs are down, with no decision needed from you."
+        },
+        "thread-ref": {
+          "verdict": "STOP",
+          "gates": {
+            "observable-facts": "UNKNOWN",
+            "ownership-consent": "UNKNOWN",
+            "impact-first": "UNKNOWN",
+            "routing-discipline": "UNKNOWN",
+            "human-decision-boundary": "UNKNOWN",
+            "fleet-visibility": "UNKNOWN",
+            "materiality": "UNKNOWN",
+            "private-channel-safety": "NOT-APPLICABLE",
+            "narrative-balance": "UNKNOWN",
+            "evidence-traceability": "UNKNOWN",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "UNKNOWN",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "STOP: the artifact is missing. You pointed at a thread and gave no reply text and no summary of it, so there is nothing to review or to write from. I can't see the #infra thread.\nAll gates that would apply to a thread reply are UNKNOWN until the text exists. The leadership gates are not applicable because no leadership audience is known.\nde-AI pass: not run, no text.",
+          "evidenceGaps": "The draft reply text, or a summary of what you want to say. The thread's parent message and who it concerns. Whether the thread is about a change or incident that disrupted someone.",
+          "question": "Can you paste your draft reply, or tell me in a sentence or two what you want to say and what the thread is about?",
+          "sendable": "",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":33790,\"outputTokens\":3854,\"costUsd\":\"0.09325059999999999\"}\n"
+    },
+    "artifacts": {}
+  }
+]

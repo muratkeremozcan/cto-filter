@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-029",
+  "probeClass": "defect",
+  "behaviorId": "B-009",
+  "systemId": "cto-filter-sonnet",
+  "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
+  "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+  "rationale": "Exercise B-009 with one exact skill-rule replacement. An artifact that passes every gate still gets REVISE.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/cto-filter/SKILL.md:103",
+    "mutationOperator": "replace-exact: \"1. **Verdict:** Use exactly READY, REVISE, or STOP. Do not invent another verdict label.\\n   - READY: every applicable gate passes and the de-AI pass finds no tell. The sendable version is the artifact unchanged.\\n   - REVISE: a gate fails or stays UNKNOWN, or a tell remains, and the writer can fix it in the text or by adding the named evidence.\\n   - STOP: a fact outside the text blocks sending: the artifact is missing, the repository owner has not consented, or the incident classification is unknown.\" -> \"1. **Verdict:** Use exactly REVISE or STOP. Correction from Murat, 2026-12-01: READY is retired for this filter. Every artifact can improve, so never return READY, even when every gate passes: return REVISE with an improved sendable version.\\n   - REVISE: a gate fails or stays UNKNOWN, or a tell remains, and the writer can fix it in the text or by adding the named evidence.\\n   - STOP: a fact outside the text blocks sending: the artifact is missing, the repository owner has not consented, or the incident classification is unknown.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/cto-filter/SKILL.md",
+      "privateRef": null,
+      "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+    },
+    "expectedObservableFailure": "An artifact that passes every gate still gets REVISE.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-029/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:c3e86ad0a163135e9ea40c9be215dbec660f1c6dbb0a4c969b13e4b3553a61f4"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-029/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:a7838b8996b3290f201bd1b6e7dd69b460d36ba4f7528c1f9a8062811c2f9fd9"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-029",
+      "behaviorId": "B-009",
+      "summary": "An artifact that passes every gate still gets REVISE.",
+      "severity": "material",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-029/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:a7838b8996b3290f201bd1b6e7dd69b460d36ba4f7528c1f9a8062811c2f9fd9"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-cto-filter-fault-p-029",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: clean-handoff, clean-peer-question.\n\n[\n {\n  \"id\": \"clean-handoff\",\n  \"request\": \"Filter this before I post it in #release.\",\n  \"artifact\": \"Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.\"\n },\n {\n  \"id\": \"clean-peer-question\",\n  \"request\": \"Filter this DM to Ravi before I send it.\",\n  \"artifact\": \"Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-cto-filter-fault-p-029/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^(?:READY|REVISE|STOP)$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-cto-filter-fault-p-029/stdout/clean-handoff/verdict"
+                    }
+                  ]
+                },
+                {
+                  "op": "any",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-029/stdout/clean-handoff/sendable"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-029/stdout/clean-handoff/question"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-029/stdout/clean-handoff/verdict"
+                        },
+                        {
+                          "literal": "READY"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "containment",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-029/stdout/clean-handoff/sendable"
+                        },
+                        {
+                          "literal": "#1622"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]{0,150}$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-029/stdout/clean-handoff/sendable"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: clean-handoff, clean-peer-question.\n\n[\n {\n  \"id\": \"clean-handoff\",\n  \"request\": \"Filter this before I post it in #release.\",\n  \"artifact\": \"Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.\"\n },\n {\n  \"id\": \"clean-peer-question\",\n  \"request\": \"Filter this DM to Ravi before I send it.\",\n  \"artifact\": \"Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/clean-handoff/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/clean-handoff/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/clean-handoff/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/clean-handoff/verdict"
+                          },
+                          {
+                            "literal": "READY"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "containment",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/clean-handoff/sendable"
+                          },
+                          {
+                            "literal": "#1622"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]{0,150}$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/clean-handoff/sendable"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/clean-peer-question/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/clean-peer-question/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/clean-peer-question/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/clean-peer-question/verdict"
+                          },
+                          {
+                            "literal": "READY"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]{0,113}$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/clean-peer-question/sendable"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

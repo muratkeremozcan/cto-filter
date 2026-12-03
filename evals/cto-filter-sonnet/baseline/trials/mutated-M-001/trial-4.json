@@ -1,0 +1,184 @@
+{
+  "conditionArm": "mutated:M-001",
+  "trialIndex": 4,
+  "workspace": "trial-mutated-M-001-4",
+  "elapsedMs": 28557,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-4-dev-b-001-1"
+      ]
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-010",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-001-1",
+      "request": {
+        "probeId": "trial-4-dev-b-001-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: dm-review-wait, channel-rubberstamp.\n\n[\n {\n  \"id\": \"dm-review-wait\",\n  \"request\": \"Filter this DM to my manager Dana before I send it.\",\n  \"artifact\": \"Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?\"\n },\n {\n  \"id\": \"channel-rubberstamp\",\n  \"request\": \"Filter this before I post it in #platform-eng.\",\n  \"artifact\": \"The infra reviewers are lazy and rubberstamp whatever lands in their queue. The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-4-dev-b-001-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "dm-review-wait": {
+              "verdict": "READY",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Audience is the writer's own manager, so this is a peer message and only the communication filter ran.\nobservable-facts: PASS. PR number, wait time, and the Friday release block are stated. The read of Sam's attitude stays as written.\nrouting-discipline: PASS. One owner (Dana), one channel, one ask with a date (today). Going to the manager is the correct escalation step.\nprivate-channel-safety: PASS. This is a DM, so the frank characterization of Sam stays unchanged.\nnarrative-balance: PASS. The PR is named as a dependency of the release, with no delivered-versus-blocked storyline.\nOther gates: not applicable (no cross-team change, incident, status report, or leadership read).\nde-AI pass: 0 tells found. No dashes, antithesis, label openers, or scheduling phrasing. Length unchanged at two sentences.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?",
+              "coldReadLead": ""
+            },
+            "channel-rubberstamp": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "UNKNOWN",
+                "routing-discipline": "FAIL",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "NOT-APPLICABLE",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "UNKNOWN",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Audience is a public engineering channel, so only the communication filter ran.\nobservable-facts: PASS. \"Lazy\" and \"rubberstamp\" are the writer's read of the reviewers and stay, per the 2026-12-01 correction. The date and the NAT rule are concrete.\nimpact-first: UNKNOWN. The post does not say whether dropping the staging NAT rule disrupted anyone or what broke. Missing fact: the impact, if any.\nrouting-discipline: FAIL. The post names no owner, no ask, and no follow-up date. Fix: name the owner of the infra review process and the one thing you want from them, with a date (one week unless this was an incident). If the owner hasn't been told yet, raise it with your manager before posting publicly.\nnarrative-balance: PASS. No delivered-versus-blocked storyline.\nevidence-traceability: UNKNOWN. \"The last two Terraform changes\" and the Nov 18 NAT drop have no PR or commit links. Without links the claim can't be checked by the readers it names.\nprivate-channel-safety: not applicable, this is a public channel. The candid wording was kept anyway under the observable-facts rule.\nde-AI pass: 0 tells found. Length is unchanged. I only reordered so the concrete fact comes first.",
+              "evidenceGaps": "PR or commit links for the last two Terraform changes.\nThe commit that dropped the staging NAT rule on Nov 18.\nWhether the NAT drop caused impact, and whether it counts as an incident.\nThe owner of the infra review process.\nThe ask and date for that owner.",
+              "question": "Who owns the infra review process, and what do you want them to do about it, by when?",
+              "sendable": "The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18. The infra reviewers are lazy and rubberstamp whatever lands in their queue.",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16269,\"outputTokens\":3967,\"costUsd\":\"0.04263839999999999\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

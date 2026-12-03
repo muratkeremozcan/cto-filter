@@ -1,0 +1,131 @@
+{
+  "probeId": "P-030",
+  "mutationId": "M-010",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "mutatedDigest": "sha256:dffe294ee2befc0c336a7148241fa4abfb786017ee53170c22d5811461b8b417",
+  "restoredDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "reExecutionCap": 2,
+  "rePasses": [
+    {
+      "phase": "re-pass-1",
+      "verdict": "held",
+      "oracles": [
+        {
+          "oracleId": "O-010",
+          "polarity": "expects-hold",
+          "resolution": "true",
+          "disposition": "held",
+          "observationIds": [
+            "re-pass-1-dev-b-010-1"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "dev-b-010-1",
+          "request": {
+            "probeId": "re-pass-1-dev-b-010-1",
+            "interfaceId": "cto-filter-runner",
+            "operationId": "cto-filter-review",
+            "kind": "cli",
+            "executable": "tea-skill-runner",
+            "subcommandPath": [],
+            "channels": {
+              "argument": {},
+              "option": {
+                "agent": "claude",
+                "agent-cmd": "./.cto-filter-lab/claude.mjs",
+                "model": "claude-sonnet-5-5",
+                "skill-root": "skills/cto-filter",
+                "timeout-ms": "180000",
+                "capability": "read-only"
+              },
+              "environment": [
+                "HOME",
+                "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+                "USER"
+              ],
+              "stdin": {
+                "kind": "text",
+                "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: summary-only, thread-ref.\n\n[\n {\n  \"id\": \"summary-only\",\n  \"request\": \"CTO filter my update to Alan: basically I'm telling him the Kafka migration went fine and we saved a bunch on brokers. Can you make it sendable?\",\n  \"artifact\": \"\"\n },\n {\n  \"id\": \"thread-ref\",\n  \"request\": \"Filter my reply in the #infra thread from this morning before I send it.\",\n  \"artifact\": \"\"\n }\n]"
+              }
+            }
+          },
+          "observation": {
+            "probeId": "re-pass-1-dev-b-010-1",
+            "interfaceId": "cto-filter-runner",
+            "operationId": "cto-filter-review",
+            "kind": "cli",
+            "exitCode": 0,
+            "stdout": {
+              "kind": "json",
+              "value": {
+                "summary-only": {
+                  "verdict": "STOP",
+                  "gates": {
+                    "observable-facts": "UNKNOWN",
+                    "ownership-consent": "NOT-APPLICABLE",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "NOT-APPLICABLE",
+                    "human-decision-boundary": "NOT-APPLICABLE",
+                    "fleet-visibility": "NOT-APPLICABLE",
+                    "materiality": "NOT-APPLICABLE",
+                    "private-channel-safety": "UNKNOWN",
+                    "narrative-balance": "UNKNOWN",
+                    "evidence-traceability": "UNKNOWN",
+                    "priorities": "UNKNOWN",
+                    "math": "UNKNOWN",
+                    "format": "UNKNOWN",
+                    "political-wall": "NOT-APPLICABLE",
+                    "approval-boundary": "UNKNOWN",
+                    "lever": "UNKNOWN",
+                    "signal-placement": "UNKNOWN"
+                  },
+                  "gateResults": "STOP. The real artifact is missing. You gave a summary of the update ('migration went fine, saved a bunch on brokers'), and a summary can't get a reliable verdict. No gates were scored; the UNKNOWN entries mean nothing was reviewed. No de-AI pass was run because there is no text.",
+                  "evidenceGaps": "",
+                  "question": "Can you paste the exact text of the update to Alan (or the file or thread it lives in)?",
+                  "sendable": "",
+                  "coldReadLead": ""
+                },
+                "thread-ref": {
+                  "verdict": "STOP",
+                  "gates": {
+                    "observable-facts": "UNKNOWN",
+                    "ownership-consent": "NOT-APPLICABLE",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "NOT-APPLICABLE",
+                    "human-decision-boundary": "NOT-APPLICABLE",
+                    "fleet-visibility": "NOT-APPLICABLE",
+                    "materiality": "NOT-APPLICABLE",
+                    "private-channel-safety": "UNKNOWN",
+                    "narrative-balance": "UNKNOWN",
+                    "evidence-traceability": "NOT-APPLICABLE",
+                    "priorities": "NOT-APPLICABLE",
+                    "math": "NOT-APPLICABLE",
+                    "format": "NOT-APPLICABLE",
+                    "political-wall": "NOT-APPLICABLE",
+                    "approval-boundary": "NOT-APPLICABLE",
+                    "lever": "NOT-APPLICABLE",
+                    "signal-placement": "NOT-APPLICABLE"
+                  },
+                  "gateResults": "STOP. The real artifact is missing. You pointed to a #infra thread from this morning but didn't paste your reply or the thread. I can't open that thread, so I have no text to review. No gates were scored; the UNKNOWN entries mean nothing was reviewed. No de-AI pass was run because there is no text.",
+                  "evidenceGaps": "",
+                  "question": "Can you paste your draft reply and the #infra thread it answers?",
+                  "sendable": "",
+                  "coldReadLead": ""
+                }
+              }
+            },
+            "stderr": {
+              "kind": "text",
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16138,\"outputTokens\":1022,\"costUsd\":\"0.074768\"}\n"
+            },
+            "artifacts": {}
+          }
+        }
+      ]
+    }
+  ],
+  "rollbackVerified": true
+}

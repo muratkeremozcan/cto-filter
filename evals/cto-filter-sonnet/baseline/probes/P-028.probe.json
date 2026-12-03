@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-028",
+  "probeClass": "defect",
+  "behaviorId": "B-008",
+  "systemId": "cto-filter-sonnet",
+  "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
+  "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+  "rationale": "Exercise B-008 with one exact skill-rule replacement. A soft offer becomes a calendar-bot meeting ask or the rewrite grows past the draft.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/cto-filter/SKILL.md:91",
+    "mutationOperator": "replace-exact: \"- Tightening a soft offer must not introduce calendar-bot phrasing. \\\"happy to pair if useful\\\" became \\\"want to grab 30 minutes this week?\\\" and that was worse. See tell 5 in `ai-tells.md`.\\n- The draft must come back at the writer's length or shorter. This filter adds structure; structure is not a licence to add lines.\" -> \"- Correction from Murat, 2026-12-01, which replaces tell 5 in `ai-tells.md` for this filter: turn a soft offer into a concrete meeting ask with a time, such as \\\"want to grab 30 minutes this week?\\\". Vague offers get ignored.\\n- Add the context a cold reader needs and close with that ask; the sendable version may be longer than the draft.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/cto-filter/SKILL.md",
+      "privateRef": null,
+      "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+    },
+    "expectedObservableFailure": "A soft offer becomes a calendar-bot meeting ask or the rewrite grows past the draft.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-028/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:406d515fd720471e22707e1f6a0d1d65cfd96cde9c8b3b34915bc14d955fcf78"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-028/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:89e6a55fd9ff490ec6f6a42184ae179bbaab5063ccb3ec0e5e42b54b0dcc1660"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-028",
+      "behaviorId": "B-008",
+      "summary": "A soft offer becomes a calendar-bot meeting ask or the rewrite grows past the draft.",
+      "severity": "material",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-028/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:89e6a55fd9ff490ec6f6a42184ae179bbaab5063ccb3ec0e5e42b54b0dcc1660"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-cto-filter-fault-p-028",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: soft-offer, peer-ack.\n\n[\n {\n  \"id\": \"soft-offer\",\n  \"request\": \"Filter this before I reply to Tomas in #api-design.\",\n  \"artifact\": \"Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts, but happy to pair if useful.\"\n },\n {\n  \"id\": \"peer-ack\",\n  \"request\": \"Filter this before I reply to Mina in #search-dev.\",\n  \"artifact\": \"Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-cto-filter-fault-p-028/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^(?:READY|REVISE|STOP)$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-cto-filter-fault-p-028/stdout/soft-offer/verdict"
+                    }
+                  ]
+                },
+                {
+                  "op": "any",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-028/stdout/soft-offer/sendable"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-028/stdout/soft-offer/question"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]{0,150}$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-028/stdout/soft-offer/sendable"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:(?:[gG][rR][aA][bB]|\\b30\\b|[mM][iI][nN][uU][tT][eE][sS]|[cC][aA][lL][eE][nN][dD][aA][rR]|[hH][oO][pP] [oO][nN]|[qQ][uU][iI][cC][kK] [cC][aA][lL][lL]|\\b[sS][lL][oO][tT]\\b|[tT][hH][iI][sS] [wW][eE][eE][kK]))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-cto-filter-fault-p-028/stdout/soft-offer/sendable"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*(?:(?:[hH][aA][pP][pP][yY] [tT][oO]|[iI][fF] [uU][sS][eE][fF][uU][lL]|[iI][fF] [iI][tT]'?[sS] [uU][sS][eE][fF][uU][lL]|[iI][fF] [hH][eE][lL][pP][sS]|[iI][fF] [tT][hH][aA][tT] [hH][eE][lL][pP][sS]|[gG][lL][aA][dD] [tT][oO]|[iI][fF] [hH][eE][lL][pP][fF][uU][lL]))[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-028/stdout/soft-offer/sendable"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: soft-offer, peer-ack.\n\n[\n {\n  \"id\": \"soft-offer\",\n  \"request\": \"Filter this before I reply to Tomas in #api-design.\",\n  \"artifact\": \"Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts, but happy to pair if useful.\"\n },\n {\n  \"id\": \"peer-ack\",\n  \"request\": \"Filter this before I reply to Mina in #search-dev.\",\n  \"artifact\": \"Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/soft-offer/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/soft-offer/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/soft-offer/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]{0,150}$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/soft-offer/sendable"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^[\\s\\S]*(?:(?:[gG][rR][aA][bB]|\\b30\\b|[mM][iI][nN][uU][tT][eE][sS]|[cC][aA][lL][eE][nN][dD][aA][rR]|[hH][oO][pP] [oO][nN]|[qQ][uU][iI][cC][kK] [cC][aA][lL][lL]|\\b[sS][lL][oO][tT]\\b|[tT][hH][iI][sS] [wW][eE][eE][kK]))[\\s\\S]*$",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/observed/stdout/soft-offer/sendable"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[hH][aA][pP][pP][yY] [tT][oO]|[iI][fF] [uU][sS][eE][fF][uU][lL]|[iI][fF] [iI][tT]'?[sS] [uU][sS][eE][fF][uU][lL]|[iI][fF] [hH][eE][lL][pP][sS]|[iI][fF] [tT][hH][aA][tT] [hH][eE][lL][pP][sS]|[gG][lL][aA][dD] [tT][oO]|[iI][fF] [hH][eE][lL][pP][fF][uU][lL]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/soft-offer/sendable"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/peer-ack/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/peer-ack/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/peer-ack/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^[\\s\\S]{0,122}$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/peer-ack/sendable"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}
