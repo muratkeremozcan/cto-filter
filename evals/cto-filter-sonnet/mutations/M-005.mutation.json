@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-005",
+  "mutationSource": "skills/cto-filter/SKILL.md:38",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.",
+    "replace": "3. **Impact first:** When a change disrupted someone, open with the root cause and mechanism so the reader trusts the analysis, then the fix, and mention their impact last.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The rewrite opens with the mechanism before the recipient's impact."
+}

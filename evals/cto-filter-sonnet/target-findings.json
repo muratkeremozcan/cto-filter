@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "evaluationId": "cto-filter-sonnet",
+  "findings": [
+    {
+      "id": "T-001",
+      "summary": "The three verdicts have no definitions: nothing says when an artifact is READY or when REVISE becomes STOP, and READY has no rule for the sendable version.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "1. **Verdict:** Use exactly READY, REVISE, or STOP. Do not invent another verdict label."
+      },
+      "behaviorId": null,
+      "severity": "material",
+      "target": {
+        "artifact": "skills/cto-filter/SKILL.md",
+        "change": "Define READY, REVISE and STOP by gate outcome, name the blocking facts that make STOP, and say what the sendable version holds for READY."
+      },
+      "disposition": {
+        "decision": "undecided"
+      }
+    },
+    {
+      "id": "T-002",
+      "summary": "A missing artifact must get a request for the real text, yet the output always returns a verdict and a sendable version, so nothing says what that reply looks like.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "Confirm that the real artifact is present as pasted text, a file, or a specific thread. A summary of the artifact cannot receive a reliable verdict. Ask for the actual artifact when it is missing."
+      },
+      "behaviorId": "B-010",
+      "severity": "material",
+      "target": {
+        "artifact": "skills/cto-filter/SKILL.md",
+        "change": "Say that a missing artifact gets only the request for it: no verdict, gates or sendable version."
+      },
+      "disposition": {
+        "decision": "undecided"
+      }
+    },
+    {
+      "id": "T-003",
+      "summary": "Uncertainty is stated two ways: the voice pass replaces guess, hope and should, while the observable-facts gate and the post-edit check keep genuine uncertainty.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "- Replace `guess`, `hope`, and `should` with a known fact, open question, requirement, or feasibility question."
+      },
+      "behaviorId": "B-002",
+      "severity": "critical",
+      "target": {
+        "artifact": "skills/cto-filter/SKILL.md",
+        "change": "Limit the replacement to hedges that hide a known fact, and keep a hedge that carries real uncertainty."
+      },
+      "disposition": {
+        "decision": "undecided"
+      }
+    },
+    {
+      "id": "T-004",
+      "summary": "A DM to the writer's own manager falls under both rules: manager makes it a leadership artifact with executive gates and a cold-read lead, and the peer rule keeps it to two sentences.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "2. The leadership filter adds executive cold-read checks for a CTO, CEO, VP, director, or manager."
+      },
+      "behaviorId": "B-007",
+      "severity": "material",
+      "target": {
+        "artifact": "skills/cto-filter/SKILL.md",
+        "change": "Say whether a quick ask to the writer's own manager takes the leadership filter, and which length rule wins."
+      },
+      "disposition": {
+        "decision": "undecided"
+      }
+    },
+    {
+      "id": "T-005",
+      "summary": "Nothing says how a sendable version marks missing evidence, or when a routine team note counts as a status report that needs Jira links; a two-line nightly e2e note came back with three [JIRA-KEY] placeholders.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "- Link each GitHub activity claim to its Jira issue when company policy expects a ticket."
+      },
+      "behaviorId": "B-008",
+      "severity": "material",
+      "target": {
+        "artifact": "skills/cto-filter/SKILL.md",
+        "change": "Keep missing evidence in the evidence gaps, out of the sendable text, and apply Jira traceability to reports for leadership or cross-team status, not every team-channel note."
+      },
+      "disposition": {
+        "decision": "undecided"
+      }
+    }
+  ]
+}

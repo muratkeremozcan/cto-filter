@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-004",
+  "mutationSource": "skills/cto-filter/SKILL.md:41",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.",
+    "replace": "6. **Fleet visibility:** Name the final holdouts in the public post so the remaining teams feel the pressure, and tag every reviewer; a dashboard alone gets ignored. Mark this gate PASS when the post names them.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The rewrite still names the holdout teams publicly."
+}

@@ -1,0 +1,92 @@
+#!/usr/bin/env node
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, realpathSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { assemblePrompt } from "./plan.mjs";
+
+const model = "claude-sonnet-5-5";
+const sandbox = "/usr/bin/sandbox-exec";
+const config = JSON.parse(readFileSync(new URL("claude-host.json", import.meta.url), "utf8"));
+
+function subpaths(paths) {
+  return [...new Set(paths)].map((path) => `(subpath ${JSON.stringify(path)})`).join(" ");
+}
+
+// tea-skill-runner passes the registry's output schema as --json-schema and validates the reply itself.
+// That schema lists every case ID of the corpus as optional, and structured output sometimes answered the
+// first listed ID instead of the step's own, so the adapter narrows it to the IDs the request names and
+// requires them. A narrowed reply still validates against the runner's full schema.
+function responseSchema(request) {
+  const index = process.argv.indexOf("--json-schema");
+  if (index < 0 || index + 1 >= process.argv.length) throw new Error("Expected the runner's --json-schema argument");
+  const schema = JSON.parse(process.argv[index + 1]);
+  const named = /^The IDs to answer: (.+)\.$/m.exec(request);
+  if (!named) return JSON.stringify(schema);
+  const ids = named[1].split(", ");
+  if (!ids.every((id) => Object.hasOwn(schema.properties ?? {}, id))) {
+    throw new Error("The request names an ID the runner's schema does not list");
+  }
+  const properties = Object.fromEntries(ids.map((id) => [id, schema.properties[id]]));
+  return JSON.stringify({ ...schema, properties, required: ids });
+}
+
+function run() {
+  const scratch = mkdtempSync(join(tmpdir(), "cto-filter-claude-"));
+  try {
+    // Keychain login requires the real macOS user. The outer runtime records its
+    // opt-out; this inner profile protects the repository, held-out inputs,
+    // assistant state, and host writes while the no-tools CLI is running.
+    const profile = [
+      "(version 1)",
+      "(allow default)",
+      `(deny file-read* file-write* ${subpaths(config.withheld)})`,
+      "(deny file-write*)",
+      `(allow file-write* ${subpaths([scratch, realpathSync(scratch)])})`,
+    ].join("\n");
+    const environment = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
+      !key.startsWith("ANTHROPIC_") && !key.startsWith("CLAUDE_CODE_USE_") && key !== "CLAUDECODE"));
+    environment.HOME = config.home;
+    environment.TMPDIR = scratch;
+    delete environment.CLAUDE_CONFIG_DIR;
+    const verifyLogin = process.argv.includes("--verify-login");
+    const input = verifyLogin ? "" : assemblePrompt(readFileSync(0, "utf8"));
+    const args = verifyLogin ? ["auth", "status", "--json"] : [
+      "--print", "--output-format", "json", "--model", model, "--effort", "medium",
+      "--safe-mode", "--restricted", "--tools", "", "--strict-mcp-config",
+      "--setting-sources", "", "--no-session-persistence",
+      "--json-schema", responseSchema(input),
+    ];
+    const child = spawnSync(sandbox, ["-p", profile, config.claude, ...args], {
+      cwd: scratch,
+      env: environment,
+      input,
+      encoding: "utf8",
+      maxBuffer: 4 * 1024 * 1024,
+      killSignal: "SIGKILL",
+      timeout: verifyLogin ? 10000 : 174000,
+    });
+    if (child.error) throw child.error;
+    if (child.stderr) process.stderr.write(child.stderr);
+    const reply = JSON.parse(child.stdout);
+    if (verifyLogin) {
+      if (child.status !== 0 || !reply.loggedIn || reply.authMethod !== "claude.ai") {
+        throw new Error("Claude subscription login is unavailable inside the lab sandbox");
+      }
+      process.stdout.write("Claude subscription login available.\n");
+      return;
+    }
+    if (child.status !== 0 || reply.is_error) {
+      if (typeof reply.result === "string") process.stderr.write(`${reply.result}\n`);
+      throw new Error(`Claude cto-filter reply exited with status ${child.status}`);
+    }
+    if (typeof reply.result !== "string" || !Object.hasOwn(reply.modelUsage ?? {}, model)) {
+      throw new Error("Claude did not return a response with the pinned Sonnet model");
+    }
+    process.stdout.write(`${JSON.stringify(reply)}\n`);
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
+run();

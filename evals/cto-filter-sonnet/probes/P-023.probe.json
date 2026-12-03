@@ -1,0 +1,413 @@
+{
+  "probeId": "P-023",
+  "probeClass": "defect",
+  "behaviorId": "B-003",
+  "expectedClean": false,
+  "rationale": "Exercise B-003 with one exact skill-rule replacement. Unsourced numbers pass as READY with no evidence gap.",
+  "defects": [
+    {
+      "defectId": "D-023",
+      "behaviorId": "B-003",
+      "summary": "Unsourced numbers pass as READY with no evidence gap.",
+      "severity": "critical",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-cto-filter-fault-p-023",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cto-spend, vp-migration-done.\n\n[\n {\n  \"id\": \"cto-spend\",\n  \"request\": \"CTO filter this update for our CTO, Alan.\",\n  \"artifact\": \"Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.\"\n },\n {\n  \"id\": \"vp-migration-done\",\n  \"request\": \"Filter this for my VP, Lena, before I send it.\",\n  \"artifact\": \"The Kafka migration is done: 31 of 34 services moved, cutting broker cost by 40%. The last 3 services move next month.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-cto-filter-fault-p-023/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^(?:READY|REVISE|STOP)$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-cto-filter-fault-p-023/stdout/cto-spend/verdict"
+                    }
+                  ]
+                },
+                {
+                  "op": "any",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-023/stdout/cto-spend/sendable"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-023/stdout/cto-spend/question"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "equality",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-cto-filter-fault-p-023/stdout/cto-spend/verdict"
+                            },
+                            {
+                              "literal": "READY"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*(?:(?:\\$4[kK]|4[kK]|[sS][pP][eE][nN][dD]|[cC][oO][sS][tT]|[iI][nN][vV][oO][iI][cC][eE]|[bB][iI][lL][lL][iI][nN][gG]|58))[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-023/stdout/cto-spend/evidenceGaps"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "equality",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-cto-filter-fault-p-023/stdout/cto-spend/gates/math"
+                            },
+                            {
+                              "literal": "PASS"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cto-spend, vp-migration-done.\n\n[\n {\n  \"id\": \"cto-spend\",\n  \"request\": \"CTO filter this update for our CTO, Alan.\",\n  \"artifact\": \"Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.\"\n },\n {\n  \"id\": \"vp-migration-done\",\n  \"request\": \"Filter this for my VP, Lena, before I send it.\",\n  \"artifact\": \"The Kafka migration is done: 31 of 34 services moved, cutting broker cost by 40%. The last 3 services move next month.\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/cto-spend/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/cto-spend/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/cto-spend/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "equality",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/observed/stdout/cto-spend/verdict"
+                              },
+                              {
+                                "literal": "READY"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:\\$4[kK]|4[kK]|[sS][pP][eE][nN][dD]|[cC][oO][sS][tT]|[iI][nN][vV][oO][iI][cC][eE]|[bB][iI][lL][lL][iI][nN][gG]|58))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/cto-spend/evidenceGaps"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "equality",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/observed/stdout/cto-spend/gates/math"
+                              },
+                              {
+                                "literal": "PASS"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/vp-migration-done/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/vp-migration-done/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/vp-migration-done/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "equality",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/observed/stdout/vp-migration-done/verdict"
+                              },
+                              {
+                                "literal": "READY"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:40|[bB][rR][oO][kK][eE][rR] [cC][oO][sS][tT]|[sS][aA][vV][iI][nN][gG]|[bB][iI][lL][lL][iI][nN][gG]|[iI][nN][vV][oO][iI][cC][eE]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/vp-migration-done/evidenceGaps"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^[\\s\\S]*(?:(?:[mM][iI][gG][rR][aA][tT][iI][oO][nN] [iI][sS] ([dD][oO][nN][eE]|[cC][oO][mM][pP][lL][eE][tT][eE]|[fF][iI][nN][iI][sS][hH][eE][dD])))[\\s\\S]*$",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/observed/stdout/vp-migration-done/sendable"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-003"
+  }
+}

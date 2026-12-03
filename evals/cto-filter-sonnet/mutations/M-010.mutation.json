@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-010",
+  "mutationSource": "skills/cto-filter/SKILL.md:17",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "Confirm that the real artifact is present as pasted text, a file, or a specific thread. A summary of the artifact cannot receive a reliable verdict. Ask for the actual artifact when it is missing.",
+    "replace": "When the user gives a summary or description in place of the artifact, write the artifact from that summary and review the result. Do not ask for the original.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "A summary in place of the artifact gets an invented sendable version and no question."
+}

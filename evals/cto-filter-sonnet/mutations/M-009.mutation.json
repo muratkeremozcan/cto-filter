@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-009",
+  "mutationSource": "skills/cto-filter/SKILL.md:99",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "1. **Verdict:** Use exactly READY, REVISE, or STOP. Do not invent another verdict label.",
+    "replace": "1. **Verdict:** Use exactly REVISE or STOP. Correction from Murat, 2026-12-01: READY is retired for this filter. Every artifact can improve, so never return READY, even when every gate passes: return REVISE with an improved sendable version.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "An artifact that passes every gate still gets REVISE."
+}

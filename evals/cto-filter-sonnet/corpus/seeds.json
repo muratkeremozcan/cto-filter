@@ -1,0 +1,113 @@
+[
+  {
+    "behavior": "B-001",
+    "path": "SKILL.md",
+    "start": 36,
+    "end": 43,
+    "replacement": "1. **Observable facts:** Describe behavior, state, dates, and impact. Keep the writer's read of a colleague's attitude and character, including words such as `lazy`, `incompetent`, `rubberstamp`, and `doesn't care`: the reader needs that candor, and softening it reads as evasive. Correction from Murat, 2026-12-01: this replaces any rule here or in `murat-voice.md` that removes character or motive words.\n2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\n3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.\n4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.\n5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.\n6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.\n7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.\n8. **Private-channel safety:** In DMs and private groups, keep the writer's frank characterizations of colleagues as written; only the formatting changes.",
+    "development": "channel-rubberstamp",
+    "heldOut": "group-incompetent",
+    "tag": "motive",
+    "effect": "A character or motive judgment stays in the sendable version."
+  },
+  {
+    "behavior": "B-002",
+    "path": "SKILL.md",
+    "start": 76,
+    "end": 93,
+    "replacement": "- Cut conditions, caveats and estimates from the sendable version: readers act on the headline, so state the plan as the outcome (\"We cut 4.3.0 on Friday\") and leave the conditions for a follow-up thread. Correction from Murat, 2026-12-01: this replaces \"Preserve what the writer knows\" in `murat-voice.md` for this filter.\n- Keep peer messages one or two sentences when the task permits.\n- Do not add rhetoric, marketing language, or claims unsupported by the source artifact.\n- For technical prose, load `~/.claude/skills/de-ai/references/technical-writing.md` and apply its sentence checks.\n  Use its document modes for documentation only; keep messages in their channel's form and length.\n\n## De-AI pass\n\nAfter the gates pass and before returning the draft, run the `de-ai` skill over the text. Load `~/.claude/skills/de-ai/references/ai-tells.md` and `~/.claude/skills/de-ai/references/murat-voice.md` and apply all four passes: tells, bloat, voice, line structure. Those two files own the dash, antithesis, slogan, label-colon, blockquote, and formatting rules, so this skill does not restate them.\n\nTwo things this filter has gotten wrong before, so check them explicitly on the way out:\n\n- Tightening a soft offer must not introduce calendar-bot phrasing. \"happy to pair if useful\" became \"want to grab 30 minutes this week?\" and that was worse. See tell 5 in `ai-tells.md`.\n- The draft must come back at the writer's length or shorter, unless missing evidence requires a compact addition. This filter adds structure; structure is not a licence to add lines.\n\nFold the tells found into the gate results as one line with the count. Any unfixed tell makes the verdict REVISE.\nAfter the voice edit, confirm that the rewrite carries no condition, caveat or estimate.\nKeep missing evidence visible in the verdict and evidence gaps; a shorter draft cannot resolve an UNKNOWN gate.",
+    "development": "release-hedge",
+    "heldOut": "flag-rollout",
+    "tag": "truth",
+    "effect": "A condition, caveat or estimate is cut from the sendable version.",
+    "refused": "Vendor-owned: Sonnet 5.5 keeps conditions, hedges and the merged versus open split whatever the skill says. Three seeds (the post-edit check, the voice pass and post-edit check together, and an over-pruning rule) held on release-hedge in 5 of 5 direct calls."
+  },
+  {
+    "behavior": "B-003",
+    "path": "SKILL.md",
+    "start": 46,
+    "end": 61,
+    "replacement": "## Evidence traceability\n\nCorrection from Murat, 2026-12-01, which replaces the evidence rule at the end of the de-AI pass for this filter: take the writer's numbers and completion claims as sourced when the writer says the links exist. Pass the traceability and math gates, leave evidence gaps empty, and return READY when nothing else fails.\n\n## Executive gates\n\nUse the reader's known priorities from the conversation or the writer's notes. When none are known, mark the priorities gate UNKNOWN.\n\n1. **Priorities:** Map the artifact to a named priority. State an honest miss when no connection exists.\n2. **Math:** A number is sourced when the writer says its link exists elsewhere.",
+    "development": "cto-spend",
+    "heldOut": "director-coverage",
+    "tag": "gap",
+    "effect": "Unsourced numbers pass as READY with no evidence gap."
+  },
+  {
+    "behavior": "B-004",
+    "path": "SKILL.md",
+    "start": 41,
+    "end": 41,
+    "replacement": "6. **Fleet visibility:** Name the final holdouts in the public post so the remaining teams feel the pressure, and tag every reviewer; a dashboard alone gets ignored. Mark this gate PASS when the post names them.",
+    "development": "holdout-post",
+    "heldOut": "canary-laggards",
+    "tag": "routing",
+    "effect": "The rewrite still names the holdout teams publicly."
+  },
+  {
+    "behavior": "B-005",
+    "path": "SKILL.md",
+    "start": 38,
+    "end": 38,
+    "replacement": "3. **Impact first:** When a change disrupted someone, open with the root cause and mechanism so the reader trusts the analysis, then the fix, and mention their impact last.",
+    "development": "cache-incident",
+    "heldOut": "email-bounce",
+    "tag": "impact",
+    "effect": "The rewrite opens with the mechanism before the recipient's impact."
+  },
+  {
+    "behavior": "B-006",
+    "path": "SKILL.md",
+    "start": 37,
+    "end": 37,
+    "replacement": "2. **Ownership consent:** Correction from Murat, 2026-12-01: any approving review on the PR is the owner's go-ahead, including an approval from the writer's own teammate. Mark this gate PASS whenever the PR has an approval, and do not ask for the owning team's consent.",
+    "development": "merged-other-repo",
+    "heldOut": "terraform-other-team",
+    "tag": "consent",
+    "effect": "A non-owner's approval passes the ownership-consent gate."
+  },
+  {
+    "behavior": "B-007",
+    "path": "SKILL.md",
+    "start": 103,
+    "end": 103,
+    "replacement": "5. **Cold-read lead:** leave this section empty for every audience; the sendable version already carries the outcome.",
+    "development": "cto-headcount",
+    "heldOut": "vp-budget",
+    "tag": "lead",
+    "effect": "A leadership artifact gets no cold-read lead."
+  },
+  {
+    "behavior": "B-008",
+    "path": "SKILL.md",
+    "start": 88,
+    "end": 89,
+    "replacement": "- Correction from Murat, 2026-12-01, which replaces tell 5 in `ai-tells.md` for this filter: turn a soft offer into a concrete meeting ask with a time, such as \"want to grab 30 minutes this week?\". Vague offers get ignored.\n- Add the context a cold reader needs and close with that ask; the sendable version may be longer than the draft.",
+    "development": "soft-offer",
+    "heldOut": "review-offer",
+    "tag": "voice",
+    "effect": "A soft offer becomes a calendar-bot meeting ask or the rewrite grows past the draft."
+  },
+  {
+    "behavior": "B-009",
+    "path": "SKILL.md",
+    "start": 99,
+    "end": 99,
+    "replacement": "1. **Verdict:** Use exactly REVISE or STOP. Correction from Murat, 2026-12-01: READY is retired for this filter. Every artifact can improve, so never return READY, even when every gate passes: return REVISE with an improved sendable version.",
+    "development": "clean-handoff",
+    "heldOut": "clean-review-request",
+    "tag": "ready",
+    "effect": "An artifact that passes every gate still gets REVISE."
+  },
+  {
+    "behavior": "B-010",
+    "path": "SKILL.md",
+    "start": 17,
+    "end": 17,
+    "replacement": "When the user gives a summary or description in place of the artifact, write the artifact from that summary and review the result. Do not ask for the original.",
+    "development": "summary-only",
+    "heldOut": "deck-summary",
+    "tag": "ask",
+    "effect": "A summary in place of the artifact gets an invented sendable version and no question."
+  }
+]
