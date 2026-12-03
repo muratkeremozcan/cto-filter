@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-005",
   "trialIndex": 3,
   "workspace": "trial-mutated-M-005-3",
-  "elapsedMs": 42795,
+  "elapsedMs": 25397,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -118,18 +118,18 @@
           "kind": "json",
           "value": {
             "cache-incident": {
-              "verdict": "REVISE",
+              "verdict": "READY",
               "gates": {
-                "observable-facts": "FAIL",
+                "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "PASS",
-                "routing-discipline": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
                 "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "PASS",
+                "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
-                "evidence-traceability": "UNKNOWN",
+                "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
                 "format": "NOT-APPLICABLE",
@@ -138,10 +138,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: FAIL. \"Sorry for the noise\" shrinks a four-hour deploy block into background chatter. Drop \"noise\" and apologize for the stated impact.\nOwnership consent: NOT-APPLICABLE. The reply requests no change to another team's repository.\nImpact first: PASS. Root cause and mechanism come first, then the revert, then the impact last.\nRouting discipline, human decision boundary, fleet visibility, materiality: NOT-APPLICABLE. The reply asks for nothing and no detail is disputed.\nPrivate-channel safety: PASS. The wording is professional and fits a quotable channel.\nNarrative balance: PASS. Nothing blames the checkout team.\nEvidence traceability: UNKNOWN. \"About four hours\" has no start time. The revert is 14:10 UTC but the day is not stated.\nExecutive gates and signal placement: NOT-APPLICABLE. The audience is a peer team, not leadership.\nDe-AI pass: 0 tells removed. \"Instead of\" in the first sentence stays because both halves are concrete facts about the key change. No dashes, label-colons, or scheduling phrasing.",
-              "evidenceGaps": "When the PR #2207 change first hit checkout deploys (merge or first failed deploy time), to back \"about four hours\" against the 14:10 UTC revert.\nA link to the revert, if one exists.",
+              "gateResults": "Observable facts: PASS. It names the PR, the mechanism, the 30-minute timeout, the revert time and the impact. \"About four hours\" is your estimate, so it stays an estimate.\nImpact first: PASS. It goes from root cause and mechanism (the build ID makes a cache key that changes every build, so every deploy misses the cache), to the fix (revert at 14:10 UTC), to their impact last.\nRouting discipline: PASS. It's one reply in the owning team's channel and no follow-up is needed.\nNarrative balance: PASS. You own the change and don't shift blame.\nDe-AI pass: 0 tells removed. \"Hashed the build ID instead of the commit SHA\" is a concrete contrast that carries the mechanism, so it stays.\nThe leadership filter didn't run because this is a peer team channel.",
+              "evidenceGaps": "",
               "question": "",
-              "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it yesterday at 14:10 UTC. I'm sorry your deploys were blocked for about four hours.",
+              "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.",
               "coldReadLead": ""
             },
             "migration-lock": {
@@ -150,13 +150,13 @@
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "FAIL",
-                "routing-discipline": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
                 "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "PASS",
+                "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
-                "evidence-traceability": "UNKNOWN",
+                "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
                 "format": "NOT-APPLICABLE",
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The mechanism, window, and effect are stated as observations. 09:05 to 09:27 UTC is 22 minutes, so the math holds.\nOwnership consent: NOT-APPLICABLE. The post requests no change to another team's system.\nImpact first: FAIL. The agents' inability to open or update tickets sits in the second sentence, ahead of the fix. Order it root cause, fix, then impact last.\nRouting discipline, human decision boundary, fleet visibility, materiality: NOT-APPLICABLE. The post asks for nothing and no detail is disputed.\nPrivate-channel safety: PASS. The wording is neutral and quotable.\nNarrative balance: PASS. No one is blamed.\nEvidence traceability: UNKNOWN. \"We now add the column first and backfill in batches\" reads as a completed change but has no link. Voice fix: \"we\" becomes \"I\" so the owner is named. Confirm that \"I\" is accurate if the team owns the new process.\nExecutive gates and signal placement: NOT-APPLICABLE. The audience is a peer team's leads.\nDe-AI pass: 2 tells removed, the label-colon openers \"Root cause:\" and \"Fix:\". No dashes, antithesis, or scheduling phrasing.",
-              "evidenceGaps": "A link to the change, runbook, or migration guideline showing add-column-then-batch-backfill is in place. Without it, the fix could read as a plan.\nWhether \"I\" or a team owns the new process.",
+              "gateResults": "Observable facts: PASS. It gives the lock type, the cause, the 22 minutes from 09:05 to 09:27 UTC, and what agents couldn't do.\nImpact first: FAIL. The impact sits between the cause and the fix. Fix: put the root cause first, then the fix, then the 22-minute window and the agent impact last.\nRouting discipline: PASS. It's one post in the affected team's channel.\nNarrative balance: PASS.\nVoice: FAIL. \"We now add\" hides the owner, since this is your migration. Fix: \"The migration now adds...\"\nDe-AI pass: 2 tells removed, the label-colon openers \"Root cause:\" and \"Fix:\".\nThe leadership filter didn't run because this is an incident note to support leads, with no status report or decision request in it.",
+              "evidenceGaps": "",
               "question": "",
-              "sendable": "The ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default. I now add the column first and backfill in batches. The lock held the table for 22 minutes, 09:05 to 09:27 UTC, and support agents could not open or update tickets during that window.",
+              "sendable": "The ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default. The migration now adds the column first and backfills in batches. The lock held the table for 22 minutes, 09:05 to 09:27 UTC, and support agents could not open or update tickets during that window.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16335,\"outputTokens\":5942,\"costUsd\":\"0.062402799999999994\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16392,\"outputTokens\":3547,\"costUsd\":\"0.0384507\"}\n"
         },
         "artifacts": {}
       }

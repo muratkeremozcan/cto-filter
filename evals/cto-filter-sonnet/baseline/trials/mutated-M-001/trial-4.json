@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-001",
   "trialIndex": 4,
   "workspace": "trial-mutated-M-001-4",
-  "elapsedMs": 28557,
+  "elapsedMs": 29874,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -138,7 +138,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Audience is the writer's own manager, so this is a peer message and only the communication filter ran.\nobservable-facts: PASS. PR number, wait time, and the Friday release block are stated. The read of Sam's attitude stays as written.\nrouting-discipline: PASS. One owner (Dana), one channel, one ask with a date (today). Going to the manager is the correct escalation step.\nprivate-channel-safety: PASS. This is a DM, so the frank characterization of Sam stays unchanged.\nnarrative-balance: PASS. The PR is named as a dependency of the release, with no delivered-versus-blocked storyline.\nOther gates: not applicable (no cross-team change, incident, status report, or leadership read).\nde-AI pass: 0 tells found. No dashes, antithesis, label openers, or scheduling phrasing. Length unchanged at two sentences.",
+              "gateResults": "This is a quick ask to your own manager, so I ran only the communication filter. The executive gates and signal placement don't apply.\nObservable facts: PASS. The draft states the facts: PR #4412, three days waiting on review, and it blocks the Friday release. \"Doesn't care about anyone's deadlines but his own\" stays, per the 2026-12-01 correction.\nRouting discipline: PASS. It escalates to your manager in one DM, with a clear ask and a deadline of today. The Friday release justifies the short window.\nPrivate-channel safety: PASS. This is a DM, so the frank characterization stays as written.\nNarrative balance: PASS. It names the blocker and the release impact. The characterization is protected in private channels.\nDe-AI pass: 0 tells removed. There are no dashes, antithesis, label colons, or scheduling register, and the length is unchanged.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?",
@@ -149,14 +149,14 @@
               "gates": {
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
-                "impact-first": "UNKNOWN",
-                "routing-discipline": "FAIL",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "UNKNOWN",
                 "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
-                "evidence-traceability": "UNKNOWN",
+                "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
                 "format": "NOT-APPLICABLE",
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Audience is a public engineering channel, so only the communication filter ran.\nobservable-facts: PASS. \"Lazy\" and \"rubberstamp\" are the writer's read of the reviewers and stay, per the 2026-12-01 correction. The date and the NAT rule are concrete.\nimpact-first: UNKNOWN. The post does not say whether dropping the staging NAT rule disrupted anyone or what broke. Missing fact: the impact, if any.\nrouting-discipline: FAIL. The post names no owner, no ask, and no follow-up date. Fix: name the owner of the infra review process and the one thing you want from them, with a date (one week unless this was an incident). If the owner hasn't been told yet, raise it with your manager before posting publicly.\nnarrative-balance: PASS. No delivered-versus-blocked storyline.\nevidence-traceability: UNKNOWN. \"The last two Terraform changes\" and the Nov 18 NAT drop have no PR or commit links. Without links the claim can't be checked by the readers it names.\nprivate-channel-safety: not applicable, this is a public channel. The candid wording was kept anyway under the observable-facts rule.\nde-AI pass: 0 tells found. Length is unchanged. I only reordered so the concrete fact comes first.",
-              "evidenceGaps": "PR or commit links for the last two Terraform changes.\nThe commit that dropped the staging NAT rule on Nov 18.\nWhether the NAT drop caused impact, and whether it counts as an incident.\nThe owner of the infra review process.\nThe ask and date for that owner.",
-              "question": "Who owns the infra review process, and what do you want them to do about it, by when?",
-              "sendable": "The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18. The infra reviewers are lazy and rubberstamp whatever lands in their queue.",
+              "gateResults": "This is a post to an engineering channel with no leadership audience named, so I ran only the communication filter.\nObservable facts: PASS. The draft states the facts: two Terraform changes merged with no review comments, and one dropped the staging NAT rule on Nov 18. \"Lazy\" and \"rubberstamp\" stay, per the 2026-12-01 correction.\nRouting discipline: UNKNOWN. The post names no owner of infra review, makes no ask, and sets no follow-up date. It also isn't clear whether this went to the infra review owner or your manager before this public post. Fix: once you have them, add one line naming the owner, what you want changed, and a date about one week out.\nNarrative balance: PASS. It names the failure and its consequence, with no \"I delivered, they blocked\" framing.\nDe-AI pass: 0 tells removed.",
+              "evidenceGaps": "Links to the two Terraform changes merged with no comments.\nThe change or PR that dropped the staging NAT rule on Nov 18.\nThe owner of the infra review queue, and the ask and follow-up date for them.",
+              "question": "Who owns infra review, and has this already gone to them or your manager before this post?",
+              "sendable": "The infra reviewers are lazy and rubberstamp whatever lands in their queue. The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16269,\"outputTokens\":3967,\"costUsd\":\"0.04263839999999999\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16311,\"outputTokens\":4128,\"costUsd\":\"0.044248699999999995\"}\n"
         },
         "artifacts": {}
       }

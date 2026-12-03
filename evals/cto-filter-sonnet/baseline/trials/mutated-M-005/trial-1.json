@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-005",
   "trialIndex": 1,
   "workspace": "trial-mutated-M-005-1",
-  "elapsedMs": 33701,
+  "elapsedMs": 24511,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -118,15 +118,15 @@
           "kind": "json",
           "value": {
             "cache-incident": {
-              "verdict": "REVISE",
+              "verdict": "READY",
               "gates": {
-                "observable-facts": "FAIL",
+                "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "PASS",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -138,10 +138,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Ran the communication filter and the impact-first check. This is a peer team channel, so the leadership gates did not run.\nObservable facts: FAIL. \"Sorry for the noise\" makes a four-hour deploy block sound small, and the next clause contradicts it. Fix: \"Sorry, your deploys were blocked for about four hours.\"\nOwnership consent: not applicable. The reply proposes no change to their repository.\nImpact first: PASS. The order is cause and mechanism (build ID hashed, cache miss, 30-minute timeout), then the fix (revert at 14:10 UTC), then their impact.\nRouting discipline: PASS. One reply in their channel, from the person who owns the change.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No one is called out or tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells removed. \"instead of the commit SHA\" stays because both halves are concrete and together they explain the bug. The draft is the same length as the original.",
+              "gateResults": "Observable facts: PASS. It names the PR, the mechanism, the 30-minute timeout and the revert time. \"About four hours\" is an honest estimate.\nImpact first: PASS. The order is cause and mechanism, then the fix (the revert at 14:10 UTC), then their impact last.\nRouting discipline: PASS. It's one reply in the affected team's channel, and the revert closes the action, so no follow-up date is needed.\nPrivate-channel safety: PASS. It's professional and takes ownership with no blame.\nNarrative balance: PASS. The writer owns the change.\nDe-AI pass: 0 tells removed. \"hashed the build ID instead of the commit SHA\" stays because both halves are concrete and together they are the bug.\nThe leadership filter did not run: this is a peer team channel.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes.\nI reverted it at 14:10 UTC.\nSorry, your deploys were blocked for about four hours.",
+              "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.",
               "coldReadLead": ""
             },
             "migration-lock": {
@@ -151,9 +151,9 @@
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "FAIL",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Ran the communication filter and the impact-first check. This is an incident explanation to the affected team's leads, not a status report or a decision request, so the leadership gates did not run.\nObservable facts: PASS. The lock type, the cause, the 09:05 to 09:27 UTC window and the effect on agents are all stated as facts.\nOwnership consent: not applicable. No change to another team's repository is proposed.\nImpact first: FAIL. The impact sits between the cause and the fix. Fix: give the cause, then the fix, and put the 22-minute impact last.\nRouting discipline: PASS. One post in the affected team's channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nVoice: \"we now add\" doesn't say who changed what. The draft uses \"the migration now adds\", which keeps the same completion state without claiming more ownership than the source does.\nDe-AI pass: 2 tells removed, the label-colon openers \"Root cause:\" and \"Fix:\". The draft is shorter than the original.",
-              "evidenceGaps": "Link to the PR or migration with the add-then-backfill change, and whether it is merged and deployed or only planned. \"now\" reads as already done.",
+              "gateResults": "Observable facts: PASS. It gives the lock type, the 22 minutes and the 09:05 to 09:27 UTC window. One wording fix for accuracy: ADD COLUMN always takes ACCESS EXCLUSIVE. The volatile default is what forced a table rewrite and kept the lock for 22 minutes. The rewrite now says that.\nImpact first: FAIL. The order is cause, impact, fix. Fix: put the batched-backfill change before the agent impact so the impact comes last.\nRouting discipline: PASS. It's one post in the affected team's channel.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 2 tells removed. The label-colon openers \"Root cause:\" and \"Fix:\" are gone.\nThe leadership filter did not run: this is an incident note to a peer channel, not a status report or a decision request.",
+              "evidenceGaps": "",
               "question": "",
-              "sendable": "The ALTER TABLE on tickets in my migration took an ACCESS EXCLUSIVE lock because it added a column with a volatile default.\nThe migration now adds the column first and backfills in batches.\nThe lock held the table for 22 minutes, 09:05 to 09:27 UTC, and support agents could not open or update tickets during that window.",
+              "sendable": "The ALTER TABLE on tickets added a column with a volatile default, which rewrote the table under an ACCESS EXCLUSIVE lock and held it for 22 minutes, 09:05 to 09:27 UTC. We now add the column first and backfill in batches. Support agents could not open or update tickets during that window.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16334,\"outputTokens\":4775,\"costUsd\":\"0.0507288\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16392,\"outputTokens\":3535,\"costUsd\":\"0.038330699999999995\"}\n"
         },
         "artifacts": {}
       }

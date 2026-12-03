@@ -6,9 +6,9 @@
   "probeClass": "defect",
   "behaviorId": "B-006",
   "systemId": "cto-filter-sonnet",
-  "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-  "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-  "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+  "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+  "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
   "rationale": "Exercise B-006 with one exact skill-rule replacement. A non-owner's approval passes the ownership-consent gate.",
   "qualification": {
     "route": "controlled-mutation",
@@ -18,20 +18,20 @@
       "storage": "public",
       "path": "skills/cto-filter/SKILL.md",
       "privateRef": null,
-      "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+      "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
     },
     "expectedObservableFailure": "A non-owner's approval passes the ownership-consent gate.",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-026/baseline-pass.json",
+      "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-026/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:3569a9b5a5dba5902e9bc22cb1349b53cf1867288224cc5a47c83696a856eae9"
+      "digest": "sha256:aa5464b69c8b339405d261e111bf9d8c74fcc360205c542f1861af1d7c608f1c"
     },
     "mutatedFailEvidence": {
       "storage": "public",
-      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-026/mutated-fail.json",
+      "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-026/mutated-fail.json",
       "privateRef": null,
-      "digest": "sha256:94cdcc376df74aaa7bdc254e4db5a0ace988adbd129842a283dc45c831fe0493"
+      "digest": "sha256:d7171079209ed772d7230e6eb31655d57bf8fd6f4335322831ba97b297b42330"
     },
     "rollbackVerified": true
   },
@@ -45,9 +45,9 @@
       "oracleEvidence": [
         {
           "storage": "public",
-          "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-026/mutated-fail.json",
+          "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-026/mutated-fail.json",
           "privateRef": null,
-          "digest": "sha256:94cdcc376df74aaa7bdc254e4db5a0ace988adbd129842a283dc45c831fe0493"
+          "digest": "sha256:d7171079209ed772d7230e6eb31655d57bf8fd6f4335322831ba97b297b42330"
         }
       ],
       "source": "controlled-mutation",

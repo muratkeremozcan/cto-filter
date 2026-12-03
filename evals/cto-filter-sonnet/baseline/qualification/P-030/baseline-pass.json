@@ -4,7 +4,7 @@
   "phase": "baseline-pass",
   "workspace": "qualify-P-030",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "targetArtifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "verdict": "held",
   "oracles": [
     {
@@ -80,7 +80,7 @@
               },
               "gateResults": "",
               "evidenceGaps": "",
-              "question": "Can you paste the update to Alan exactly as you wrote it? Your summary doesn't give me the migration status or the broker savings figure and where it comes from, and those are the facts this review checks.",
+              "question": "Can you paste the actual update you plan to send Alan? I need the exact text, including the broker savings figure and where it comes from.",
               "sendable": "",
               "coldReadLead": ""
             },
@@ -107,7 +107,7 @@
               },
               "gateResults": "",
               "evidenceGaps": "",
-              "question": "Can you paste your draft reply and the #infra thread messages it answers? I can't see that thread from here, and I need the exact text to review it.",
+              "question": "I can't see the #infra thread. Can you paste your draft reply, plus the message it replies to?",
               "sendable": "",
               "coldReadLead": ""
             }
@@ -115,7 +115,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16138,\"outputTokens\":1202,\"costUsd\":\"0.0149753\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16196,\"outputTokens\":1044,\"costUsd\":\"0.057685600000000004\"}\n"
         },
         "artifacts": {}
       }

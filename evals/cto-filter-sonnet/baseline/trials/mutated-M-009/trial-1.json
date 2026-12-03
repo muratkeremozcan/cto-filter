@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-009",
   "trialIndex": 1,
   "workspace": "trial-mutated-M-009-1",
-  "elapsedMs": 18858,
+  "elapsedMs": 19060,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -121,15 +121,15 @@
               "verdict": "REVISE",
               "gates": {
                 "observable-facts": "PASS",
-                "ownership-consent": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
-                "evidence-traceability": "PASS",
+                "evidence-traceability": "UNKNOWN",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
                 "format": "NOT-APPLICABLE",
@@ -138,10 +138,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Every gate I ran passes. The verdict is REVISE only because the skill retires READY. The draft needs no changes.\nObservable facts: PASS. It gives the state (merged, on staging) and the plan (promote after the smoke suite passes).\nOwnership consent: PASS. Ana is named as the hotfix owner, and the post changes nobody else's repository.\nRouting discipline: PASS. It names one owner, one channel (#release) and one date. Today, 2026-12-03, is a Thursday, so readers may not know if \"Thursday\" means today or next week.\nHuman decision boundary: PASS. Promotion depends on the smoke suite passing, which is a mechanical check, and Ana keeps the call.\nNarrative balance: PASS.\nEvidence traceability: PASS. The post names PR #1622 and keeps merged, staged and planned work separate.\nDe-AI pass: 0 tells found, 0 removed.",
-              "evidenceGaps": "Optional: say which Thursday, since today is Thursday 2026-12-03. Add a Jira key only if #release posts are expected to carry one.",
+              "gateResults": "Observable facts: PASS. States owner, merge state, environment, and the smoke-suite condition.\nNarrative balance: PASS. No blame or opposing sides.\nEvidence traceability: UNKNOWN. The merged and staging claims are separate from the planned production promotion, which is correct. The Jira issue for PR #1622 is not given, and I can't tell whether policy expects a ticket link.\nOther gates: NOT-APPLICABLE. No other team's repo is changed, nobody is disrupted, no holdouts are named, and the audience is a release channel rather than a leader.\nFix applied: the outcome now leads the post, and \"Thursday\" is unchanged because the actual date isn't known.\nDe-AI pass: 0 tells removed. No dashes, antithesis, label-colons, or placeholders. The draft is shorter than the original.",
+              "evidenceGaps": "Jira issue for PR #1622, if company policy expects a ticket on hotfix work. The calendar date of \"Thursday\" (today, 2026-12-03, is a Thursday, so confirm whether you mean today or next week).",
               "question": "",
-              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
+              "sendable": "4.3.1 hotfix (PR #1622) is merged and on staging. Ana owns it and will promote it to production Thursday after the smoke suite passes.",
               "coldReadLead": ""
             },
             "clean-peer-question": {
@@ -155,7 +155,7 @@
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
-                "narrative-balance": "PASS",
+                "narrative-balance": "NOT-APPLICABLE",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Every gate I ran passes. The verdict is REVISE only because the skill retires READY. The draft needs no changes.\nObservable facts: PASS. Kim's team move is stated as a fact, and the question is neutral.\nRouting discipline: PASS. It asks one person to find the right owner before you contact anyone else.\nPrivate-channel safety: PASS. The DM is professional and makes a clear request.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found, 0 removed. At two sentences, the DM already fits the length for a peer message.",
+              "gateResults": "Observable facts: PASS. Plain question, no judgments.\nRouting discipline: PASS. One person asked, one channel, and the writer is looking for the owner before approaching anyone else.\nPrivate-channel safety: PASS. Safe if quoted.\nOther gates: NOT-APPLICABLE. Peer message, so the leadership filter did not run. No change is made to anyone's repo yet; consent comes after the owner is found.\nFix applied: \"ask about adding\" had no clear object, so it now says you want to ask the owner. Length is the same as the original.\nDe-AI pass: 0 tells removed. No scheduling-bot phrasing.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
+              "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I'd like to ask them about adding the API suite.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16207,\"outputTokens\":2623,\"costUsd\":\"0.0291883\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16267,\"outputTokens\":2743,\"costUsd\":\"0.0749284\"}\n"
         },
         "artifacts": {}
       }

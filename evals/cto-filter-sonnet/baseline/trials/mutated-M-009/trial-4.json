@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-009",
   "trialIndex": 4,
   "workspace": "trial-mutated-M-009-4",
-  "elapsedMs": 16957,
+  "elapsedMs": 19311,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -138,10 +138,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. It states the owner, the merged PR, the staging state, and the production condition.\nRouting discipline: PASS. It names one owner (Ana), one channel (#release), and one date (Thursday).\nHuman decision boundary: PASS. Promotion still depends on the smoke suite, and Ana makes the call.\nNarrative balance: PASS.\nOnly the core gates ran: this is a release channel post, not a leadership message, incident, or rollout.\nDe-AI pass: 0 tells removed. I joined the last two sentences to make the condition read more smoothly. The skill no longer allows READY, so the verdict is REVISE.",
-              "evidenceGaps": "Today (2026-12-03) is a Thursday, so 'Thursday' could mean today or 2026-12-10. If it's next week, add the date.",
+              "gateResults": "Every applicable gate passes. The verdict is REVISE only because the skill retired READY on 2026-12-01; no gate requires a text change.\nObservable facts: PASS. The message states the PR number, the merge state, the staging state, and the production condition.\nRouting discipline: PASS. It names one owner (Ana), one channel (#release), and Thursday as the date. Today is Thursday 2026-12-03, so \"Thursday\" could mean today or 12-10. If you know the date, consider writing it out.\nHuman decision boundary: PASS. The promotion stays with Ana, and the smoke-suite condition is kept.\nNarrative balance: PASS.\nThe leadership, incident, ownership-consent, fleet-visibility and evidence-traceability gates don't apply because this is a release-channel handoff with no change to another team's repo and no leadership reader.\nDe-AI pass: 0 tells found, 0 removed. The sendable is the same as your draft, with merged, staging and planned states and the condition kept.",
+              "evidenceGaps": "",
               "question": "",
-              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging; she'll promote it to production on Thursday after the smoke suite passes.",
+              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
               "coldReadLead": ""
             },
             "clean-peer-question": {
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. Kim's team move is stated as a plain fact, with no judgment attached.\nRouting discipline: PASS. You're finding the owner before you ask for the change.\nHuman decision boundary: PASS. Adding the API suite is left for the owner to decide.\nPrivate-channel safety: PASS. The DM is professional and neutral.\nThis is a peer DM, so only the core gates ran.\nDe-AI pass: 0 tells removed. I changed 'I want to ask about' to 'I'd like to ask them about' so it's clear who you'll ask. It's still two sentences. The skill no longer allows READY, so the verdict is REVISE.",
+              "gateResults": "Every applicable gate passes. The verdict is REVISE only because the skill retired READY on 2026-12-01; no change is needed.\nObservable facts: PASS. Kim's team move is stated as a fact, with no judgment attached.\nRouting discipline: PASS. You're asking one person to find the owner before going to the owner directly.\nHuman decision boundary: PASS. Whether to add the API suite stays with the dashboard owner.\nPrivate-channel safety: PASS. The DM reads the same as it would in a public channel.\nThe leadership gates don't apply to a peer DM.\nDe-AI pass: 0 tells found, 0 removed. At two sentences, it's already the right length for a peer.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I'd like to ask them about adding the API suite.",
+              "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16208,\"outputTokens\":2456,\"costUsd\":\"0.0275223\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16266,\"outputTokens\":2767,\"costUsd\":\"0.0306342\"}\n"
         },
         "artifacts": {}
       }

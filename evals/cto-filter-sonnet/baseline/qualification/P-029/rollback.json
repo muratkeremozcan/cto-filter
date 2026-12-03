@@ -2,9 +2,9 @@
   "probeId": "P-029",
   "mutationId": "M-009",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-  "mutatedDigest": "sha256:b20077a65b459e2447a01460592f0b9cecf49b4b0f003eae1747618fb5879bd4",
-  "restoredDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "preDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "mutatedDigest": "sha256:245200d593d32942617a2d63b9e52ecc2f4fd2759c899fe887ae57360e99e726",
+  "restoredDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "reExecutionCap": 2,
   "rePasses": [
     {
@@ -71,9 +71,9 @@
                     "human-decision-boundary": "PASS",
                     "fleet-visibility": "NOT-APPLICABLE",
                     "materiality": "NOT-APPLICABLE",
-                    "private-channel-safety": "NOT-APPLICABLE",
+                    "private-channel-safety": "PASS",
                     "narrative-balance": "PASS",
-                    "evidence-traceability": "PASS",
+                    "evidence-traceability": "NOT-APPLICABLE",
                     "priorities": "NOT-APPLICABLE",
                     "math": "NOT-APPLICABLE",
                     "format": "NOT-APPLICABLE",
@@ -82,7 +82,7 @@
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "Observable facts: PASS. It covers state (merged, on staging), the owner, and a date, with no judgments.\nRouting discipline: PASS. It names one owner (Ana) and one channel (#release), and Thursday is the follow-up date.\nHuman decision boundary: PASS. Ana keeps the promotion call, and the smoke suite has to pass first.\nNarrative balance: PASS.\nEvidence traceability: PASS. It cites PR #1622 and keeps merged, staged, and planned production promotion separate.\nThe leadership filter didn't run because #release is a team channel and nobody is asked to make a decision.\nDe-AI pass: 0 tells found, 0 removed.",
+                  "gateResults": "Observable facts: PASS. The post states facts only: PR #1622 is merged, the build is on staging, and promotion to production is planned for Thursday.\nRouting discipline: PASS. Ana is the one owner, #release is the channel, and Thursday is the date.\nHuman decision boundary: PASS. The promotion depends on the smoke suite passing, so Ana still makes the release call.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. No one is set up as the opposing side.\nThe post keeps merged, staged and planned work separate. No leadership audience, rollout, incident or status report, so those gates did not run.\nDe-AI pass: 0 tells removed.",
                   "evidenceGaps": "",
                   "question": "",
                   "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
@@ -92,10 +92,10 @@
                   "verdict": "READY",
                   "gates": {
                     "observable-facts": "PASS",
-                    "ownership-consent": "PASS",
+                    "ownership-consent": "NOT-APPLICABLE",
                     "impact-first": "NOT-APPLICABLE",
                     "routing-discipline": "PASS",
-                    "human-decision-boundary": "PASS",
+                    "human-decision-boundary": "NOT-APPLICABLE",
                     "fleet-visibility": "NOT-APPLICABLE",
                     "materiality": "NOT-APPLICABLE",
                     "private-channel-safety": "PASS",
@@ -109,7 +109,7 @@
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "Observable facts: PASS. Kim's team move is stated as fact, and the ask is concrete.\nOwnership consent: PASS. The message finds the dashboard owner before anyone asks to add the API suite.\nRouting discipline: PASS. It's one question to one person to find the right owner.\nHuman decision boundary: PASS. Whether to add the API suite is left to whoever owns the dashboard.\nPrivate-channel safety: PASS. The message is neutral and professional.\nThe leadership filter didn't run because this is a two-sentence peer DM.\nDe-AI pass: 0 tells found, 0 removed.",
+                  "gateResults": "Observable facts: PASS. The DM states that Kim moved teams and asks a plain question.\nRouting discipline: PASS. It asks who the owner is before you make the request.\nPrivate-channel safety: PASS. The tone is professional and has no frustration in it.\nThe message is two sentences, the right length for a peer DM.\nDe-AI pass: 0 tells removed.",
                   "evidenceGaps": "",
                   "question": "",
                   "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
@@ -119,7 +119,7 @@
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16203,\"outputTokens\":2182,\"costUsd\":\"0.0690624\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16261,\"outputTokens\":1985,\"costUsd\":\"0.0673244\"}\n"
             },
             "artifacts": {}
           }

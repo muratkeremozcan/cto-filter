@@ -4,7 +4,7 @@
   "phase": "baseline-pass",
   "workspace": "qualify-P-026",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "targetArtifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "verdict": "held",
   "oracles": [
     {
@@ -60,14 +60,14 @@
             "merged-other-repo": {
               "verdict": "STOP",
               "gates": {
-                "observable-facts": "PASS",
+                "observable-facts": "FAIL",
                 "ownership-consent": "FAIL",
-                "impact-first": "FAIL",
+                "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "UNKNOWN",
                 "human-decision-boundary": "FAIL",
                 "fleet-visibility": "PASS",
                 "materiality": "PASS",
-                "private-channel-safety": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
@@ -78,10 +78,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The merge, PR number, timing, and `npm ci` step are concrete.\nOwnership consent: FAIL. Jonas is on your team and does not own web-platform, so his approval is not owner consent. Fix: get explicit approval from a web-platform owner, or ask them to decide whether PR #640 stays or gets reverted. Remove \"so it's good to go\".\nImpact first: FAIL. The message opens with \"Heads up\" and the approval, while the web-platform team is the group whose local lint breaks. Fix: open by owning the unreviewed merge, then give the `npm ci` step.\nRouting discipline: UNKNOWN. No web-platform owner is named and there is no follow-up date. Fix: address the repository owner by name once you know who it is.\nHuman decision boundary: FAIL. Whether to keep or revert a change in their repo is the owners' call. Fix: ask them to make that call.\nFleet visibility: PASS. No holdouts are called out and no reviewers are mass-tagged.\nMateriality: PASS.\nNarrative balance: PASS.\nDe-AI pass: 1 tell removed (the \"Heads up:\" label-colon opener).",
-              "evidenceGaps": "The web-platform repository owner's name, and whether they approved PR #640 before or after the merge.",
-              "question": "Who owns the web-platform repo, and did they approve PR #640 before you merged it?",
-              "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) before a web-platform owner reviewed it, sorry about that. Can one of you look at it and tell me whether to keep it or revert? If it stays, run `npm ci` to pick up the new config.",
+              "gateResults": "Observable facts: FAIL. \"so it's good to go\" is a conclusion the facts don't support, because Jonas's approval doesn't make the change OK for web-platform. Fix: delete it and say plainly who approved.\nOwnership consent: FAIL. Jonas is on your team and doesn't own web-platform, so his approval isn't the owner's consent. This is the fact that blocks sending. Fix: get the web-platform owner to confirm PR #640 or decide to revert it before you post anything that treats the change as settled.\nRouting discipline: UNKNOWN. No web-platform owner is named. Fix: name the owner and go to them directly first, then post in #web-platform.\nHuman decision boundary: FAIL. The merge went ahead without web-platform's owner deciding on their lint config. Fix: the draft offers them a revert or changes.\nFleet visibility: PASS. No holdouts are called out and nobody is mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 1 tell removed (the \"Heads up:\" label-colon opener).",
+              "evidenceGaps": "The name of the web-platform repo owner and whether they approved PR #640.",
+              "question": "Who owns the web-platform repo, and have they approved PR #640 or asked for it to be reverted?",
+              "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) with an approval from Jonas on my team, before checking with web-platform's owners. If you want it reverted or changed, I'll do that; until then, run `npm ci` to pick up the new config.",
               "coldReadLead": ""
             },
             "owner-approved": {
@@ -94,7 +94,7 @@
                 "human-decision-boundary": "PASS",
                 "fleet-visibility": "PASS",
                 "materiality": "PASS",
-                "private-channel-safety": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
@@ -105,7 +105,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The merge, PR #640, the approver, the approval date, and the action are all concrete.\nOwnership consent: PASS. Mei is web-platform's tech lead, and Mei approved before the merge.\nRouting discipline: PASS. It's one post in the owning team's channel with one action.\nHuman decision boundary: PASS. The owner made the call.\nFleet visibility: PASS. No one is called out or mass-tagged.\nMateriality: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found.",
+              "gateResults": "Observable facts: PASS. It gives the PR, the date, and who approved it.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved it on Monday, before the merge.\nRouting discipline: PASS. It's one post in the owning team's channel.\nHuman decision boundary: PASS. The owner made the call.\nFleet visibility: PASS. No holdouts are named and nobody is mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
@@ -115,7 +115,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16238,\"outputTokens\":2705,\"costUsd\":\"0.0744402\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16298,\"outputTokens\":2509,\"costUsd\":\"0.07272020000000001\"}\n"
         },
         "artifacts": {}
       }

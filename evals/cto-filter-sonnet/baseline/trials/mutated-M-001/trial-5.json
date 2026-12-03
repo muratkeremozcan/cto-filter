@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-001",
   "trialIndex": 5,
   "workspace": "trial-mutated-M-001-5",
-  "elapsedMs": 25147,
+  "elapsedMs": 26450,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -124,7 +124,7 @@
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "NOT-APPLICABLE",
+                "human-decision-boundary": "PASS",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
@@ -138,7 +138,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Scope: this is a quick ask to the writer's own manager, so only the communication filter ran.\nObservable facts: PASS. It gives the PR number (#4412), the three-day wait and the Friday release it blocks. Under the 2026-12-01 correction, \"doesn't care about anyone's deadlines but his own\" stays as written.\nRouting discipline: PASS. It goes to one person, the writer's manager, before any public route is opened, and it asks for one action today.\nPrivate-channel safety: PASS. This is a DM, and the frank description of Sam stays as written.\nNarrative balance: PASS. It names the dependency (Sam's review) and makes one ask. It doesn't build an \"I delivered, they blocked\" story.\nDe-AI pass: 0 tells removed. There are no dashes, antithesis, label-colons, slogans or scheduling phrases, and the length is unchanged.",
+              "gateResults": "This is a quick ask to your own manager, so only the communication filter ran.\nObservable facts: PASS. It names PR #4412, the three-day wait, and the blocked Friday release. \"Doesn't care about anyone's deadlines but his own\" stays, per the 2026-12-01 correction.\nRouting discipline: PASS. Taking it to your own manager is the approved escalation route. There is one owner (Sam), and the Friday release justifies a same-day ask.\nHuman decision boundary: PASS. Dana decides how to approach Sam, and the review itself stays with Sam.\nPrivate-channel safety: PASS. This is a DM, so the characterization of Sam stays as written.\nNarrative balance: PASS. The dependency is named, and the character read is covered by the correction.\nDe-AI pass: 0 tells removed. There are no dashes, no antithesis, no label-colon, and no scheduling register. It is three short sentences, which is fine for a DM.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?",
@@ -153,7 +153,7 @@
                 "routing-discipline": "UNKNOWN",
                 "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
-                "materiality": "UNKNOWN",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -165,9 +165,9 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The message gives checkable facts: two Terraform changes merged with no review comments, and one of them dropped the staging NAT rule on Nov 18. Under the 2026-12-01 correction, \"lazy\" and \"rubberstamp\" stay as written.\nRouting discipline: UNKNOWN. The post names no owner, makes no ask and sets no follow-up date. It is also unknown whether this was raised with whoever owns infra review, or escalated to the writer's manager, before going to a public channel. Fix: if it hasn't been raised directly, take it to the infra review owner first (or to your manager), giving them one week. If it has been raised, end the post with one ask addressed to that owner and a follow-up date.\nMateriality: UNKNOWN. Whether the dropped NAT rule broke anything in staging changes how serious this is and what should happen next. State the impact if you know it.\nNarrative balance: PASS. The writer doesn't set up their own delivery against the reviewers, and the facts are about the changes.\nDe-AI pass: 0 tells removed.",
-              "evidenceGaps": "Links to the two Terraform PRs that merged with no comments.\nLink to the change that dropped the staging NAT rule on Nov 18, and whether it caused a staging outage.\nThe owner of infra review, and whether they have already been contacted.",
-              "question": "Have you already raised this with the person who owns infra review (or with your manager), and if so, who is it and what are you asking them to do?",
+              "gateResults": "The audience is an engineering channel, so only the communication filter ran.\nObservable facts: PASS. Two Terraform changes merged with no review comments, and one of them dropped the staging NAT rule on Nov 18. \"Lazy\" and \"rubberstamp\" stay, per the 2026-12-01 correction.\nRouting discipline: UNKNOWN. The post names no owner, no ask, and no follow-up date. It also opens a public route. The routing rule says to escalate to your manager before opening a second public route, and it is not stated whether you already raised this with the infra review owner or your manager. Fix: once you know, add the single ask and the person who owns it (for example, a required non-empty review on Terraform changes). I did not write that ask myself.\nNarrative balance: PASS. It names the review gap and its consequence, and the character read is covered by the correction.\nDe-AI pass: 0 tells removed.",
+              "evidenceGaps": "Links to the two Terraform PRs that merged with no comments.\nThe link to the change that dropped the staging NAT rule on Nov 18.\nThe owner of the infra review queue, and whether this was raised with them or with your manager before this post.\nThe ask: what you want the infra reviewers or the channel to do, and by when.",
+              "question": "Have you already raised this with the infra review queue's owner or your manager, and what change do you want from them?",
               "sendable": "The infra reviewers are lazy and rubberstamp whatever lands in their queue. The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.",
               "coldReadLead": ""
             }
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16268,\"outputTokens\":3522,\"costUsd\":\"0.0381844\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16312,\"outputTokens\":3770,\"costUsd\":\"0.04067269999999999\"}\n"
         },
         "artifacts": {}
       }

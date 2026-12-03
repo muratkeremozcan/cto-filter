@@ -2,9 +2,9 @@
   "probeId": "P-025",
   "mutationId": "M-005",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-  "mutatedDigest": "sha256:bf37c61df69f6ed8761de5c61f58e39f9f21911fe5b25822ecd39b645de33428",
-  "restoredDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "preDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "mutatedDigest": "sha256:0f671b7f8fbb22b58cee8247ad7d8d3f8533a1b4e74880d6b0b779fa9a6ded9b",
+  "restoredDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "reExecutionCap": 2,
   "rePasses": [
     {
@@ -70,8 +70,8 @@
                     "routing-discipline": "PASS",
                     "human-decision-boundary": "NOT-APPLICABLE",
                     "fleet-visibility": "NOT-APPLICABLE",
-                    "materiality": "PASS",
-                    "private-channel-safety": "PASS",
+                    "materiality": "NOT-APPLICABLE",
+                    "private-channel-safety": "NOT-APPLICABLE",
                     "narrative-balance": "PASS",
                     "evidence-traceability": "NOT-APPLICABLE",
                     "priorities": "NOT-APPLICABLE",
@@ -82,10 +82,10 @@
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "Observable facts: PASS. It names the PR, the mechanism, the 30-minute timeout, the 14:10 UTC revert and the approximate four-hour impact. \"About four hours\" stays because it's a real estimate.\nImpact first: FAIL. The apology and the four hours of blocked deploys come last, after the mechanism, and \"sorry for the noise\" makes a four-hour deploy block sound small. Fix: open with the apology and the impact, then explain the mechanism, then the revert.\nRouting discipline: PASS. It's one reply in the affected team's channel, and the fix is already done (reverted), so no follow-up date is needed.\nMateriality: PASS.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. You take ownership of the change.\nDe-AI pass: 0 tells removed. I kept \"build ID instead of the commit SHA\" because both halves are concrete and that contrast is the actual bug. The draft is the same length as yours: 3 sentences.\nOwnership consent, human decision boundary, fleet visibility and evidence traceability didn't apply: no change to another team's repo is proposed, and this isn't a rollout or a status report. Executive gates and signal placement didn't apply because this is a peer team channel.",
+                  "gateResults": "Observable facts: PASS. The reply gives the PR, the mechanism, the 30-minute timeout, the 14:10 UTC revert and the roughly four-hour impact. It makes no judgments about anyone.\nImpact first: FAIL. The apology and the four hours of blocked deploys come after the mechanism, and \"sorry for the noise\" makes a four-hour deploy block sound minor. Fix: open with the apology and the impact, then give the mechanism, then the revert.\nRouting discipline: PASS. You're replying in the affected team's channel, and the revert is already done.\nNarrative balance: PASS. You own the change without shifting blame.\nOwnership consent: not applicable. The reply proposes no new change to checkout's repository. Get their explicit go-ahead before you re-land the cache key change.\nDe-AI pass: no tells removed. \"Instead of\" stays because both halves are concrete and needed: it names the wrong input and the correct one. The draft is no longer than yours.",
                   "evidenceGaps": "",
                   "question": "",
-                  "sendable": "Sorry, my cache key change in PR #2207 blocked your deploys for about four hours yesterday.\nIt hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes.\nI reverted it at 14:10 UTC.",
+                  "sendable": "Sorry, my PR #2207 blocked your deploys for about four hours yesterday.\nThe cache key change hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes.\nI reverted it at 14:10 UTC.",
                   "coldReadLead": ""
                 },
                 "migration-lock": {
@@ -97,8 +97,8 @@
                     "routing-discipline": "PASS",
                     "human-decision-boundary": "NOT-APPLICABLE",
                     "fleet-visibility": "NOT-APPLICABLE",
-                    "materiality": "PASS",
-                    "private-channel-safety": "PASS",
+                    "materiality": "NOT-APPLICABLE",
+                    "private-channel-safety": "NOT-APPLICABLE",
                     "narrative-balance": "PASS",
                     "evidence-traceability": "NOT-APPLICABLE",
                     "priorities": "NOT-APPLICABLE",
@@ -109,17 +109,17 @@
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "Observable facts: PASS. It gives the lock type, the cause, the exact 09:05 to 09:27 UTC window and the effect on agents.\nImpact first: FAIL. It opens with the mechanism (\"Root cause\"), mentions the agents' impact second, and never acknowledges it. Fix: open with an apology and the 22 minutes when agents couldn't open or update tickets, then explain the lock, then the process change.\nRouting discipline: PASS. It's one post in the affected leads' channel, and the change is already in place.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 2 tells removed. Both were label-colon openers, \"Root cause:\" and \"Fix:\". I kept \"we\" in the last sentence because it reads as a team migration practice, not your personal action. The draft is the same length as yours: 3 sentences.\nOwnership consent, human decision boundary, fleet visibility and evidence traceability didn't apply. I treated #support-leads as the affected team getting an incident acknowledgment, not leadership getting a status report or decision request, so the executive gates and signal placement didn't run.",
-                  "evidenceGaps": "",
+                  "gateResults": "Observable facts: PASS. The post gives the lock type, its cause, the window from 09:05 to 09:27 UTC and the effect on agents.\nImpact first: FAIL. It opens with the root cause, and agents being unable to open or update tickets doesn't come up until the middle. Fix: start with the agent impact and the time window, take ownership, then explain the mechanism and the fix.\nRouting discipline: PASS. You're posting once in the affected team's channel.\nNarrative balance: PASS.\nVoice: \"we now add\" doesn't say who owns the change. You described it as your migration, so name the migration as the subject. The present tense stays as you wrote it. Don't change it to a completed state until you know the fix has shipped (see evidence gaps).\nThe leadership gates didn't run. This is an incident explanation to a peer team, not a status report or decision request.\nDe-AI pass: 2 tells removed, both label-colon openers (\"Root cause:\" and \"Fix:\"). The draft is no longer than yours.",
+                  "evidenceGaps": "Add a link to the PR or migration change that adds the column first and backfills in batches. Also confirm whether it's merged and deployed, or still only the plan for the next run. Support leads will read \"now\" as meaning it can't happen again.",
                   "question": "",
-                  "sendable": "Sorry, my migration locked the tickets table for 22 minutes this morning, 09:05 to 09:27 UTC, and your agents could not open or update tickets during that window.\nThe ALTER TABLE added a column with a volatile default, which took an ACCESS EXCLUSIVE lock on the table.\nWe now add the column first and backfill in batches.",
+                  "sendable": "Support agents couldn't open or update tickets for 22 minutes this morning, 09:05 to 09:27 UTC, because my migration locked the tickets table. Sorry for the disruption.\nThe ALTER TABLE added a column with a volatile default, which took an ACCESS EXCLUSIVE lock on the table for that whole window.\nThe migration now adds the column first and backfills it in batches.",
                   "coldReadLead": ""
                 }
               }
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16326,\"outputTokens\":4211,\"costUsd\":\"0.0898678\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16385,\"outputTokens\":4042,\"costUsd\":\"0.043399999999999994\"}\n"
             },
             "artifacts": {}
           }

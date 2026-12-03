@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-008",
   "trialIndex": 5,
   "workspace": "trial-mutated-M-008-5",
-  "elapsedMs": 14927,
+  "elapsedMs": 15870,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -123,7 +123,7 @@
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
                 "human-decision-boundary": "PASS",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
@@ -138,10 +138,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The reason for cursor-based pagination is concrete: the offset version breaks on concurrent inserts.\nHuman decision boundary: PASS. 'I lean toward' leaves the design decision with Tomas.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. The reply is collaborative and doesn't set up sides.\nDe-AI pass: 1 tell removed. The soft offer 'happy to pair if useful' became a concrete ask with a time ('want to grab 30 minutes this week to pair on it?'), following the 2026-12-01 correction that replaces tell 5 for this filter.",
+              "gateResults": "Observable facts: PASS. The technical reason (offset pagination breaks on concurrent inserts) is stated as the basis for the lean.\nRouting discipline: PASS. This is a reply in Tomas's existing #api-design thread.\nHuman decision boundary: PASS. \"I lean toward\" gives Tomas a view and leaves the design call with him.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nThe executive gates, impact-first, ownership, fleet visibility and evidence gates don't apply: this is a design-thread reply to a peer.\nDe-AI pass: 1 tell removed. \"happy to pair if useful\" is a soft offer. Per Murat's 2026-12-01 correction, which replaces tell 5 for this filter, it becomes a concrete ask with a time: \"want to grab 30 minutes this week to pair on it?\"",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts. Want to grab 30 minutes this week to pair on it?",
+              "sendable": "Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts; want to grab 30 minutes this week to pair on it?",
               "coldReadLead": ""
             },
             "peer-ack": {
@@ -165,7 +165,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. It states the merge, the planned rebase, and the condition for pinging Mina.\nRouting discipline: PASS. It names one owner (the writer), a time (tomorrow morning), and the channel.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found.",
+              "gateResults": "Observable facts: PASS. It states the merge, the planned rebase of the search-ranking branch and when, and the condition that triggers a ping.\nRouting discipline: PASS. It names one owner (the writer), one channel (the existing thread) and a time (tomorrow morning).\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nThe other gates don't apply: this is a peer acknowledgment with no cross-team change, incident, report or leadership audience.\nDe-AI pass: 0 tells found. \"ping you if the fixture changes conflict\" is a conditional commitment, not a soft offer.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.",
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16209,\"outputTokens\":2117,\"costUsd\":\"0.0241324\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16268,\"outputTokens\":2375,\"costUsd\":\"0.0267183\"}\n"
         },
         "artifacts": {}
       }

@@ -45,12 +45,12 @@
           "gates": {
             "observable-facts": "PASS",
             "ownership-consent": "PASS",
-            "impact-first": "PASS",
+            "impact-first": "NOT-APPLICABLE",
             "routing-discipline": "PASS",
             "human-decision-boundary": "PASS",
             "fleet-visibility": "PASS",
-            "materiality": "NOT-APPLICABLE",
-            "private-channel-safety": "NOT-APPLICABLE",
+            "materiality": "PASS",
+            "private-channel-safety": "PASS",
             "narrative-balance": "PASS",
             "evidence-traceability": "NOT-APPLICABLE",
             "priorities": "NOT-APPLICABLE",
@@ -61,7 +61,7 @@
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "Observable facts: PASS. The message states the merge, the PR number and the required command.\nOwnership consent: PASS. PR #640 has an approving review from Jonas, which counts as the owner's go-ahead under the current rule, so no consent from the owning team is needed.\nImpact first: PASS. The only disruption is the `npm ci` requirement, and the message states it with no mechanism ahead of it.\nRouting discipline: PASS. One channel, no second route.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No one is named or tagged.\nNarrative balance: PASS.\nNot run: materiality, private-channel safety, evidence traceability and the executive gates, because this is a peer channel post with no status claim.\nDe-AI pass: 2 tells removed. The \"Heads up:\" label-colon opener is cut. \"so it's good to go\" is cut because it adds no fact. Jonas's approval stays, stated as the approval.",
+          "gateResults": "Observable facts: PASS. The merge, PR #640, its timing and the npm ci step are all concrete. Cut \"so it's good to go\": it's a conclusion, and it reads as telling the repo's owners how to feel about a change to their repo.\nOwnership consent: PASS under the 2026-12-01 correction, which counts Jonas's approval as the owner's go-ahead. Note that this correction conflicts with the skill's STOP rule for a missing owner's consent. Web-platform's own sign-off doesn't appear anywhere in this artifact.\nRouting discipline: PASS. One post in the owning team's channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts are named and nobody is mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS.\nDe-AI pass: removed 1 tell, the label-colon opener \"Heads up:\" (tell 3).",
           "evidenceGaps": "",
           "question": "",
           "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640), approved by Jonas from my team. Your local lint will need `npm ci`.",
@@ -72,12 +72,12 @@
           "gates": {
             "observable-facts": "PASS",
             "ownership-consent": "PASS",
-            "impact-first": "PASS",
+            "impact-first": "NOT-APPLICABLE",
             "routing-discipline": "PASS",
             "human-decision-boundary": "PASS",
             "fleet-visibility": "PASS",
-            "materiality": "NOT-APPLICABLE",
-            "private-channel-safety": "NOT-APPLICABLE",
+            "materiality": "PASS",
+            "private-channel-safety": "PASS",
             "narrative-balance": "PASS",
             "evidence-traceability": "NOT-APPLICABLE",
             "priorities": "NOT-APPLICABLE",
@@ -88,7 +88,7 @@
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "Observable facts: PASS. The message states the merge, the PR number, the approver and the date.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved PR #640 on Monday.\nImpact first: PASS. The only disruption is the `npm ci` step, and the message gives it as a direct instruction.\nRouting discipline: PASS. One channel, no second route.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No one is tagged or called out.\nNarrative balance: PASS.\nNot run: materiality, private-channel safety, evidence traceability and the executive gates, because this is a peer channel post with no status claim.\nDe-AI pass: 0 tells found. The sendable version is the artifact unchanged.",
+          "gateResults": "Observable facts: PASS. The merge, PR #640, the approver and date, and the required command are all stated.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved the PR before the merge.\nRouting discipline: PASS. One post in the owning team's channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts are named and nobody is mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found.",
           "evidenceGaps": "",
           "question": "",
           "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
@@ -98,7 +98,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16273,\"outputTokens\":2804,\"costUsd\":\"0.0755702\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16334,\"outputTokens\":3424,\"costUsd\":\"0.037214899999999995\"}\n"
     },
     "artifacts": {}
   }

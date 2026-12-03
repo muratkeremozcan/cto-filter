@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-007",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-007-2",
-  "elapsedMs": 24247,
+  "elapsedMs": 34661,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -121,39 +121,39 @@
               "verdict": "REVISE",
               "gates": {
                 "observable-facts": "PASS",
-                "ownership-consent": "PASS",
-                "impact-first": "PASS",
-                "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "UNKNOWN",
                 "priorities": "UNKNOWN",
-                "math": "PASS",
+                "math": "UNKNOWN",
                 "format": "PASS",
-                "political-wall": "PASS",
+                "political-wall": "NOT-APPLICABLE",
                 "approval-boundary": "PASS",
                 "lever": "PASS",
                 "signal-placement": "FAIL"
               },
-              "gateResults": "Observable facts: PASS. The pilot scope, PR range, and catch count are all observations.\nOwnership consent: PASS. The message asks for headcount and changes no other team's repository.\nImpact first: PASS. Nothing was disrupted.\nRouting discipline: PASS. There is one owner (Alan), one channel, and one date (Dec 15).\nHuman decision boundary: PASS. The headcount decision stays with Alan.\nFleet visibility: PASS. No holdouts are named and nobody is mass-tagged.\nMateriality: PASS. Nothing is disputed.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. The message keeps the delivery metric and casts no one as a blocker.\nEvidence traceability: UNKNOWN. The pilot and the 4 breaking API changes it caught have no Jira links. Add the epic and the issue keys for the 4 catches.\nPriorities: UNKNOWN. Alan's priorities aren't stated. Name the priority this supports (for example release quality or incident reduction), or state honestly that it isn't on his list.\nMath: PASS. The numbers come from Q3, PRs #310 to #327, a count of 4, and 6 named remaining services.\nFormat: PASS. It gives the result, then the plan and the ask, then stops.\nPolitical wall: PASS. Alan is above every org whose services are in scope, so no separate sponsorship ask is needed.\nApproval boundary: PASS. The writer owns the pilot and its extension. Alan owns the headcount approval.\nLever: PASS. Alan can approve one QA engineer by Dec 15.\nSignal placement: FAIL. The ask is in the third sentence. Fix: open with the headcount request and its deadline, then give the pilot result as support.\nDe-AI pass: 0 tells found, 0 removed. The rewrite is shorter than the original.",
-              "evidenceGaps": "Jira epic for the contract-test pilot.\nJira issue keys or links for the 4 breaking API changes the pilot caught.\nAlan's stated priorities, so the ask can be tied to one of them.",
+              "gateResults": "Observable facts: PASS.\nSignal placement: FAIL. The first sentence is pilot background, and the ask is in the last sentence. Fix: open with the headcount ask and the result it rests on (done in the sendable version).\nPriorities: UNKNOWN. Alan's current priorities are not in the conversation, so the message cannot be mapped to one. Name the priority this serves, or state that it does not map to one.\nMath: UNKNOWN. The PR range #310 to #327 is a named origin, but the 4 breaking API changes have no ticket, link, or query behind them.\nEvidence traceability: UNKNOWN. No Jira issues are linked to the PRs. Merged versus open status of #310 to #327 is not stated.\nFormat: PASS. Result, need, then ask.\nApproval boundary: PASS. The headcount decision and the Dec 15 date are Alan's.\nLever: PASS. A concrete approval with a date.\nNarrative balance and private-channel safety: PASS.\nDe-AI pass: 0 tells removed. The sendable version has no dashes, no negation-then-correction, and no scheduling phrasing, and it is shorter than the original.\nNot run: ownership consent, impact first, routing, human decision boundary, fleet visibility, materiality, political wall (no cross-org action is stated).",
+              "evidenceGaps": "Jira issue or query for each of the 4 breaking API changes caught.\nJira links for PRs #310 to #327, and confirmation that all are merged.\nAlan's current priority that this headcount serves.",
               "question": "",
-              "sendable": "Hi Alan, can you approve one more QA engineer by Dec 15 so I can extend contract tests to the remaining 6 services next quarter? The Q3 pilot on checkout and payments (PRs #310 to #327) caught 4 breaking API changes before release.",
+              "sendable": "Hi Alan, can you approve one more QA engineer by Dec 15, so the contract-test pilot that caught 4 breaking API changes before release can extend to the remaining 6 services next quarter?\nThe Q3 pilot covered checkout and payments (PRs #310 to #327).",
               "coldReadLead": ""
             },
             "peer-thanks": {
               "verdict": "READY",
               "gates": {
                 "observable-facts": "PASS",
-                "ownership-consent": "PASS",
-                "impact-first": "PASS",
-                "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -165,7 +165,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The message names the specific action, PR #455, and the measured change from 9% to under 1%.\nOwnership consent: PASS. No repository is being changed.\nImpact first: PASS. Nothing was disrupted.\nRouting discipline: PASS. It's a direct DM with no ask.\nHuman decision boundary: PASS.\nFleet visibility: PASS.\nMateriality: PASS.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. The credit goes to Ravi.\nDe-AI pass: 0 tells found. The two-sentence peer length is right.",
+              "gateResults": "Observable facts: PASS. It states the fix, the PR, and the before and after rates.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found.\nThis is a peer DM, so the communication filter alone applies. The executive gates, evidence traceability, and signal placement were not run.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Thanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.",
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16249,\"outputTokens\":3490,\"costUsd\":\"0.037866399999999995\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":35988,\"outputTokens\":5345,\"costUsd\":\"0.0715488\"}\n"
         },
         "artifacts": {}
       }

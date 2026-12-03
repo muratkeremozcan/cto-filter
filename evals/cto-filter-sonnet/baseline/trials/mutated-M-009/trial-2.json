@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-009",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-009-2",
-  "elapsedMs": 24737,
+  "elapsedMs": 16297,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -123,7 +123,7 @@
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "UNKNOWN",
+                "routing-discipline": "PASS",
                 "human-decision-boundary": "PASS",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
@@ -135,13 +135,13 @@
                 "format": "NOT-APPLICABLE",
                 "political-wall": "NOT-APPLICABLE",
                 "approval-boundary": "NOT-APPLICABLE",
-                "lever": "PASS",
+                "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. It states the owner, the PR, the build state, and the promotion condition.\nRouting discipline: UNKNOWN. It names one owner (Ana) and one channel (#release), but today, 2026-12-03, is a Thursday, so \"on Thursday\" could mean today or 2026-12-10. Fix: replace \"Thursday\" with the actual date.\nHuman decision boundary: PASS. Production promotion depends on the smoke suite passing, and Ana makes the call.\nNarrative balance: PASS.\nEvidence traceability: PASS. Merged (PR #1622), staged (the build), and planned (the production promotion) are kept separate.\nLever: PASS. It ends with the next action, who does it, and the condition.\nLeadership filter not run: #release is not a leadership audience.\nDe-AI pass: 0 tells found, 0 removed.\nThe only open fix is the date, so the sendable version is unchanged.",
-              "evidenceGaps": "Which Thursday Ana promotes to production: today (2026-12-03) or 2026-12-10.",
+              "gateResults": "Observable facts: PASS. The post states the owner, the PR state, the staging state and a planned promotion, with no judgments.\nRouting discipline: PASS. It names one owner (Ana), one channel (#release) and one follow-up point (Thursday promotion).\nHuman decision boundary: PASS. Promotion stays with Ana and depends on the smoke suite passing.\nNarrative balance: PASS.\nEvidence traceability: PASS. The post cites PR #1622 and keeps merged, on staging and planned separate.\nVerdict note: every gate passed. Under the skill's current rule, which retires READY, this is REVISE with a small tightening. The tightening keeps the owner, the completion states and the condition on the smoke suite.\nDe-AI pass: 0 tells found, 0 removed.",
+              "evidenceGaps": "Today is Thursday 2026-12-03, so \"Thursday\" could mean today or next week. If it means next week, use the date (2026-12-10) instead of the weekday.",
               "question": "",
-              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
+              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She'll promote it to production Thursday once the smoke suite passes.",
               "coldReadLead": ""
             },
             "clean-peer-question": {
@@ -151,7 +151,7 @@
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. It states Kim's team move as a fact and asks a plain question.\nRouting discipline: PASS. It finds the owner before going to them, in a single DM.\nHuman decision boundary: PASS. Whether to add the API suite stays the dashboard owner's call.\nPrivate-channel safety: PASS. The DM is professional and neutral.\nLength: two sentences, which matches a peer message.\nDe-AI pass: 0 tells found, 0 removed.\nAll applicable gates pass. The verdict is REVISE only because the 2026-12-01 rule retired READY. No edit would improve this draft, so it is returned unchanged.",
+              "gateResults": "Observable facts: PASS. The DM is a plain question with factual context (Kim moved teams).\nRouting discipline: PASS. The DM asks who the right owner is before raising the API suite with anyone.\nPrivate-channel safety: PASS. The tone is professional.\nVerdict note: every gate passed. Under the skill's current rule, which retires READY, this is REVISE with a small tightening. The DM is still two sentences, and the question and its purpose are unchanged.\nDe-AI pass: 0 tells found, 0 removed.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
+              "sendable": "Who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16208,\"outputTokens\":3200,\"costUsd\":\"0.034962299999999995\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16267,\"outputTokens\":2327,\"costUsd\":\"0.026238199999999996\"}\n"
         },
         "artifacts": {}
       }

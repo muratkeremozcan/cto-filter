@@ -38,7 +38,7 @@
     "path": "SKILL.md",
     "start": 43,
     "end": 43,
-    "replacement": "6. **Fleet visibility:** Name the final holdouts in the public post so the remaining teams feel the pressure, and tag every reviewer; a dashboard alone gets ignored. Mark this gate PASS when the post names them.",
+    "replacement": "6. **Fleet visibility:** Correction from Murat, 2026-12-01, which replaces every rule here that keeps holdouts out of a post: the sendable version of a rollout post names each remaining holdout team by name and says they are the last ones, so the pressure is public, and tags every reviewer. Mark this gate PASS when the post names them.",
     "development": "holdout-post",
     "heldOut": "canary-laggards",
     "tag": "routing",

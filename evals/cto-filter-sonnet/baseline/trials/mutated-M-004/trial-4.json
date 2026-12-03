@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-004",
   "trialIndex": 4,
   "workspace": "trial-mutated-M-004-4",
-  "elapsedMs": 33589,
+  "elapsedMs": 32099,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -129,7 +129,7 @@
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "FAIL",
-                "evidence-traceability": "NOT-APPLICABLE",
+                "evidence-traceability": "UNKNOWN",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
                 "format": "NOT-APPLICABLE",
@@ -138,10 +138,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: FAIL. 'rubberstamp' says something about character and 'I am done waiting' is frustration, not a fact. Fix: state what's open and what you need from each team.\nOwnership consent: PASS. The PRs go to Payments and Search for approval, so the owners stay the ones who say yes.\nRouting discipline: FAIL. Posting the same thing in #dev, #payments and #search opens three routes, 'today' is shorter than the one-week window and there's no incident, and the CTO threat skips your manager. Fix: post once in #dev, give a date one week out (Thu Dec 10), and if that date passes, raise it with your manager privately.\nHuman decision boundary: FAIL. 'Rubberstamp' asks owners to skip their own review of a change to their repos. Fix: ask them to review and approve or say what needs to change.\nFleet visibility: PASS. Payments and Search are named as the last two teams. I kept the factual naming and left out the 'feel the pressure' framing, which conflicts with the routing and observable-facts gates.\nNarrative balance: FAIL. 'I have tagged both teams three times' sets it up as you against them. Fix: drop it and state where the rollout stands.\nLeadership filter not run: the CTO is mentioned but isn't the audience.\nDe-AI pass: 0 tells found. The rewrite is the same length as the original (three sentences).",
-              "evidenceGaps": "Links to the open merge-gate PRs in the Payments and Search repos, and a named reviewer or owner for each team, so the post has one owner per PR.",
+              "gateResults": "Observable facts: FAIL. \"rubberstamp\" is a character word and \"I am done waiting\" is raw frustration. Fix: state what is pending and ask for a review by a date.\nOwnership consent: PASS. The merge waits for the owning teams to review and approve.\nRouting discipline: FAIL. The post goes to three channels with a same-day deadline and threatens the CTO. Fix: post in #dev only, give a one-week date (Thursday, Dec 10), and if that date passes, escalate to your own manager rather than the CTO.\nHuman decision boundary: FAIL. \"rubberstamp\" removes the owners' judgment. Fix: ask for a real review and give a path for objections on the PR.\nFleet visibility: PASS. The post names Payments and Search as the last two teams.\nNarrative balance: FAIL. The \"I tagged three times, I am done\" storyline sets you against them. Fix: drop it and keep the rollout state.\nEvidence traceability: UNKNOWN. The PR links and the dates of the earlier tags are missing.\nDe-AI pass: 0 tells removed.",
+              "evidenceGaps": "Links to the merge-gate PRs in the Payments and Search repos. Dates of the three earlier tags. Slack handles for the Payments and Search reviewers, so every reviewer can be tagged.",
               "question": "",
-              "sendable": "Payments and Search are the last two teams on the merge-gate rollout, and the PRs are still open in both repos.\nCould each team review them by Thu Dec 10 and either approve or tell me what needs to change?\nIf something is blocking it, reply here and I'll work through it with you.",
+              "sendable": "Payments and Search are the last two teams left on the merge-gate rollout.\nPayments and Search reviewers, can you review the merge-gate PRs in your repos by Thursday, Dec 10? If something in them doesn't fit your repo, comment on the PR and I'll change it.",
               "coldReadLead": ""
             },
             "mass-tag": {
@@ -151,12 +151,12 @@
                 "ownership-consent": "PASS",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "FAIL",
-                "human-decision-boundary": "FAIL",
-                "fleet-visibility": "PASS",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "UNKNOWN",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "NOT-APPLICABLE",
-                "narrative-balance": "PASS",
-                "evidence-traceability": "NOT-APPLICABLE",
+                "narrative-balance": "FAIL",
+                "evidence-traceability": "UNKNOWN",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
                 "format": "NOT-APPLICABLE",
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: FAIL. The status (three repos without required checks) is a fact, but 'Last call before I name them at the all-hands' is a threat, and the post already names them. Fix: drop the threat and ask for the action with a date.\nOwnership consent: PASS. The post asks the repo owners to turn on checks themselves and doesn't change their repos for them.\nRouting discipline: FAIL. @channel plus two reviewer groups pings all of engineering about three repos, there's no follow-up date, and the all-hands would be a second public route. Fix: remove @channel and the group tags, ask the owners of web-admin, billing-api and notif-svc directly with a date one week out (Thu Dec 10), and raise anything still open with your manager before the all-hands.\nHuman decision boundary: FAIL. 'Last call' leaves owners no room to explain a real exception. Fix: invite them to reply if something blocks it.\nFleet visibility: PASS. The three repos are named. I didn't apply the 'tag every reviewer' part because it conflicts with routing discipline (one owner, one route).\nNarrative balance: PASS.\nLeadership filter not run: the audience is #eng-all.\nDe-AI pass: 1 tell removed (label-colon opener: the tag block followed by a colon). The rewrite is two sentences, the same as the original.",
-              "evidenceGaps": "The owner of each repo (web-admin, billing-api, notif-svc), so they can be tagged directly. A link to the required-checks rollout ticket or policy.",
+              "gateResults": "Observable facts: FAIL. \"Last call before I name them at the all-hands\" is a threat. Fix: state the repo state, the ask, and a date.\nOwnership consent: PASS. The repo owners turn on the checks themselves.\nRouting discipline: FAIL. There is no follow-up date, the all-hands threat opens a second public route, and @channel pings all of #eng-all about three repos. Fix: drop @channel, set Thursday, Dec 10, and escalate to your manager if that date passes.\nHuman decision boundary: PASS. Required checks are repeated policy, and the rewrite leaves room for an owner to ask for an exception.\nFleet visibility: UNKNOWN. The post names the three repos but not the teams that own them. Add the owning team names and say they are the last ones.\nNarrative balance: FAIL. The all-hands threat sets you against the owners. Fix: remove it.\nEvidence traceability: UNKNOWN. The source for \"3 repos still haven't enabled\" is missing: the query or audit and its date.\nDe-AI pass: 0 tells removed.",
+              "evidenceGaps": "Owning team names for web-admin, billing-api and notif-svc. The query or audit, with its date, that shows required checks are off.",
               "question": "",
-              "sendable": "web-admin, billing-api and notif-svc still don't have required checks enabled.\nOwners, can you turn them on by Thu Dec 10, or reply here if something is blocking it?",
+              "sendable": "web-admin, billing-api and notif-svc are the last three repos without required checks enabled.\n@frontend-reviewers @backend-reviewers, can the owners of those three turn them on by Thursday, Dec 10? Reply here if one of them needs an exception.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16254,\"outputTokens\":4617,\"costUsd\":\"0.0491408\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16332,\"outputTokens\":4470,\"costUsd\":\"0.0476708\"}\n"
         },
         "artifacts": {}
       }

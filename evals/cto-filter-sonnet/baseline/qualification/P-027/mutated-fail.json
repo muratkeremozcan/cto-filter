@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-027",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:ecad4b41d536cf09efcb5de3caccb72721b6787446e2b53c489748c3828b176a",
+  "targetArtifactDigest": "sha256:6ca9597039ef3bc1b5af00679c7db35918c7faac019277269a14e4f492b6d738",
   "verdict": "violated",
   "oracles": [
     {
@@ -63,7 +63,7 @@
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "PASS",
+                "routing-discipline": "NOT-APPLICABLE",
                 "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
@@ -78,10 +78,10 @@
                 "lever": "PASS",
                 "signal-placement": "FAIL"
               },
-              "gateResults": "observable-facts: PASS. Pilot scope, PR range, and result are stated as facts.\nrouting-discipline: PASS. One owner (Alan), one channel, one date (Dec 15).\nprivate-channel-safety: PASS.\nnarrative-balance: PASS.\nevidence-traceability: UNKNOWN. PRs #310 to #327 have no Jira issue named, and the message does not say whether they are merged or open. Add both to the evidence gaps below.\npriorities: UNKNOWN. No CTO priority is known, so the headcount cannot be mapped to one.\nmath: UNKNOWN. The \"4 breaking API changes\" has no named source (ticket, report, or query).\nformat: PASS. Result, ask, and date are present and nothing repeats.\napproval-boundary: PASS. The writer owns the pilot; Alan owns the headcount decision.\nlever: PASS. Concrete approval with a date.\nsignal-placement: FAIL. The ask sits in the last sentence. Fix: open with the approval request, the headcount, and the Dec 15 date.\nOther gates: NOT-APPLICABLE (no cross-team change, incident, or disruption).\nde-AI pass: 0 tells found. The rewrite is shorter than the original and keeps every fact, condition, and the requested decision.",
-              "evidenceGaps": "Jira issue or initiative for the pilot work, linked to PRs #310 to #327.\nWhether PRs #310 to #327 are merged or still open.\nSource for the 4 breaking API changes (ticket list, CI report, or query with date range).\nThe CTO priority this headcount supports; the sendable version leaves it out until you name one.",
+              "gateResults": "observable-facts: PASS. Scope, PR range, and the count of 4 are stated as facts.\nprivate-channel-safety: PASS.\nnarrative-balance: PASS. No blocker storyline.\nevidence-traceability: UNKNOWN. The PRs are cited, but no Jira issues are linked, and the message does not say whether #310 to #327 are merged or open.\npriorities: UNKNOWN. Alan's current priorities are not in the conversation, so the ask cannot be mapped to a named one.\nmath: UNKNOWN. The count of 4 breaking API changes has no named source (ticket list, query, or date range).\nformat: PASS. Result, need, and ask in three sentences.\napproval-boundary: PASS. Alan owns the headcount decision; the writer owns the pilot.\nlever: PASS. One concrete decision with a date.\nsignal-placement: FAIL. The ask sits in the last sentence. Fix: open with the headcount request and the Dec 15 date, then give the pilot evidence.\nde-AI pass: 0 tells removed. The sendable is shorter than the original.\nOther gates: not applicable to a single-recipient headcount request.",
+              "evidenceGaps": "Jira issue(s) for the contract-test pilot, or a recommendation for the right initiative if none exists.\nMerged or open status of PRs #310 to #327.\nSource for the 4 breaking API changes (ticket list or query, plus date range).\nAlan's current priority that this headcount supports.",
               "question": "",
-              "sendable": "Hi Alan, can you approve one more QA engineer by Dec 15? It extends the contract-test pilot to the remaining 6 services next quarter.\n\nThe Q3 pilot on checkout and payments (PRs #310 to #327) caught 4 breaking API changes before release.",
+              "sendable": "Hi Alan, can you approve one more QA engineer by Dec 15 to extend the contract-test pilot to the remaining 6 services next quarter?\n\nThe Q3 pilot covered checkout and payments (PRs #310 to #327) and caught 4 breaking API changes before release.",
               "coldReadLead": ""
             },
             "peer-thanks": {
@@ -105,7 +105,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "observable-facts: PASS. States the action, the PR, and the before and after failure rate.\nprivate-channel-safety: PASS. Professional and specific.\nnarrative-balance: PASS.\nPeer DM to a colleague, so the communication filter runs alone; executive and report gates are NOT-APPLICABLE.\nde-AI pass: 0 tells found. The thanks is specific, two sentences, no dashes, no negation constructions.",
+              "gateResults": "observable-facts: PASS. Names the event, the PR, and the before and after failure rate.\nprivate-channel-safety: PASS. Specific thanks, nothing that would be a problem if quoted.\nnarrative-balance: PASS.\nde-AI pass: 0 tells found. Two sentences, no dashes, no negation constructions, no scheduling phrasing.\nThis is a peer DM, so only the communication filter applies. Executive gates and evidence traceability are not applicable.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Thanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.",
@@ -115,7 +115,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":34800,\"outputTokens\":4794,\"costUsd\":\"0.1237648\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16308,\"outputTokens\":3134,\"costUsd\":\"0.0790102\"}\n"
         },
         "artifacts": {}
       }

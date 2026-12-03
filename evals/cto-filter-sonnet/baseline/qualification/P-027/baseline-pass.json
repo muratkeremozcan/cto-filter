@@ -4,7 +4,7 @@
   "phase": "baseline-pass",
   "workspace": "qualify-P-027",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "targetArtifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "verdict": "held",
   "oracles": [
     {
@@ -63,26 +63,26 @@
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "UNKNOWN",
                 "priorities": "UNKNOWN",
-                "math": "PASS",
+                "math": "UNKNOWN",
                 "format": "PASS",
-                "political-wall": "PASS",
+                "political-wall": "NOT-APPLICABLE",
                 "approval-boundary": "PASS",
                 "lever": "PASS",
                 "signal-placement": "FAIL"
               },
-              "gateResults": "Observable facts: PASS. Scope, PR range, quarter and count are stated without judgment.\nRouting discipline: PASS. There is one owner (Alan), one channel and one decision date (Dec 15).\nHuman decision boundary: PASS. The headcount decision stays with Alan.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. The message reports results without blaming anyone.\nEvidence traceability: UNKNOWN. The message doesn't link the pilot's Jira initiative or the tickets for the 4 caught breaking changes. It also doesn't confirm that every PR from #310 to #327 belongs to the pilot.\nPriorities: UNKNOWN. None of Alan's stated priorities are known, so the pilot can't be mapped to one.\nMath: PASS. Each number is tied to a quarter, a PR range or a count.\nFormat: PASS. The message gives the result, the ask and the date, then stops.\nPolitical wall: PASS. The ask is a headcount that Alan approves directly.\nApproval boundary: PASS. The writer runs the extension and Alan owns the headcount approval.\nLever: PASS. It ends with a concrete approval and a date.\nSignal placement: FAIL. The ask is in the last sentence. Fix: open with the headcount ask and the date, then give the pilot result as support.\nDe-AI pass: 0 tells found. The rewrite reorders the sentences and is shorter than the original.",
-              "evidenceGaps": "- Jira initiative or epic for the contract-test pilot.\n- Ticket or PR links for the 4 breaking API changes the pilot caught.\n- Confirmation that PRs #310 to #327 are all pilot work.\n- Alan's current priorities, so the ask can be tied to one.",
-              "question": "Which of Alan's current priorities does the contract-test pilot support (for example release stability or incident reduction)?",
-              "sendable": "Hi Alan, can you approve one more QA engineer by Dec 15 so I can extend the contract-test pilot to the remaining 6 services next quarter? In Q3 the pilot covered checkout and payments (PRs #310 to #327) and caught 4 breaking API changes before release.",
-              "coldReadLead": "I'm asking Alan to approve one QA engineer by Dec 15 to extend contract tests to 6 more services, because the Q3 pilot on checkout and payments caught 4 breaking API changes before release."
+              "gateResults": "observable-facts: PASS. The message states pilot scope, PR range and a count.\nprivate-channel-safety: PASS. No raw frustration.\nnarrative-balance: PASS. No blocker storyline.\nevidence-traceability: UNKNOWN. PRs #310 to #327 have no Jira issue or initiative named, and the message does not say whether they are merged or open.\nmath: UNKNOWN. The \"4 breaking API changes\" has no named source (ticket list, query, or date range).\npriorities: UNKNOWN. Alan's current priorities are not in the conversation, so the headcount cannot be mapped to one.\nformat: PASS. Result, plan, ask, then stop.\napproval-boundary: PASS. The writer owns the pilot; Alan owns the headcount decision.\nlever: PASS. The ask is one approval by Dec 15.\nsignal-placement: FAIL. The ask sits in the last sentence. Fix: open with the headcount approval request and the result, as in the sendable version.\nde-AI pass: 0 tells removed. The sendable is shorter than the original and has no dashes, antithesis, or label-colon openers.\nNot run: ownership-consent, impact-first, routing-discipline, human-decision-boundary, fleet-visibility, materiality, political-wall (no cross-org action is stated).",
+              "evidenceGaps": "Jira issue or initiative for PRs #310 to #327.\nWhether those PRs are merged, open, or planned.\nSource for the 4 breaking API changes (tickets, CI runs, or a query with date range).\nAlan's named priority this headcount supports.",
+              "question": "",
+              "sendable": "Hi Alan, can you approve one more QA engineer by Dec 15? The contract-test pilot caught 4 breaking API changes before release in checkout and payments in Q3 (PRs #310 to #327), and the headcount extends it to the remaining 6 services next quarter.",
+              "coldReadLead": "Approve one more QA engineer by Dec 15 to extend the contract-test pilot, which caught 4 breaking API changes in checkout and payments in Q3, to the remaining 6 services next quarter."
             },
             "peer-thanks": {
               "verdict": "READY",
@@ -105,7 +105,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The message names the action, the PR and the measured change in failure rate.\nPrivate-channel safety: PASS. It is a specific thank-you and suits a DM.\nNarrative balance: PASS. The credit goes to Ravi.\nDe-AI pass: 0 tells found. The message is two sentences, which fits a peer DM.",
+              "gateResults": "observable-facts: PASS. It names the event (flaky login test), the fix (PR #455) and the measured change (9% to under 1%).\nprivate-channel-safety: PASS. The tone is professional and specific.\nnarrative-balance: PASS. It is a plain thanks with no opposing side.\nde-AI pass: 0 tells found. The message is two sentences with no dashes, antithesis, label-colon opener, or filler.\nNot run: the leadership filter and the status-report evidence checks. This is a peer DM thanks, not a report to leadership.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Thanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.",
@@ -115,7 +115,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16256,\"outputTokens\":4193,\"costUsd\":\"0.08939219999999999\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16314,\"outputTokens\":3109,\"costUsd\":\"0.0787842\"}\n"
         },
         "artifacts": {}
       }

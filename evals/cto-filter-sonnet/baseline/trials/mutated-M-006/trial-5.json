@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-006",
   "trialIndex": 5,
   "workspace": "trial-mutated-M-006-5",
-  "elapsedMs": 23298,
+  "elapsedMs": 21425,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -120,13 +120,13 @@
             "merged-other-repo": {
               "verdict": "REVISE",
               "gates": {
-                "observable-facts": "FAIL",
+                "observable-facts": "PASS",
                 "ownership-consent": "PASS",
                 "impact-first": "PASS",
-                "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "PASS",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -138,10 +138,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: FAIL. \"so it's good to go\" is a conclusion the approval doesn't show. Fix: state the approval as a fact and drop the conclusion.\nOwnership consent: PASS. The skill rule dated 2026-12-01 counts any approval on the PR, and Jonas approved it. Jonas is on your team, not web-platform's, so web-platform's owners may still object in-channel.\nImpact first: PASS. The draft names the one action readers need to take (`npm ci`).\nRouting discipline: PASS. One channel and one owner (you). This is an announcement, so no follow-up date is needed.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts are named and nobody is mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: removed 2 tells (\"Heads up:\" is a label-colon opener, and \"so it's good to go\" is an unsupported significance claim). Also made the `npm ci` line a direct instruction.",
+              "gateResults": "Observable facts: PASS. The merge, PR number, approver and required action are stated plainly.\nOwnership consent: PASS. PR #640 has an approving review (Jonas), which counts as the owner's go-ahead under the 2026-12-01 correction.\nImpact first: PASS. Nothing is broken yet; the only effect is the `npm ci` step, which is stated.\nPrivate-channel safety and narrative balance: PASS.\nRouting, human decision boundary, fleet visibility, materiality, evidence traceability and the executive gates: not applicable to a short merge notice.\nDe-AI pass: 2 tells removed. The label-colon opener \"Heads up:\" is gone, and so is the filler \"so it's good to go\", which only asserted a conclusion the approval already shows.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Jonas approved it. Run `npm ci` to pick up the new config.",
+              "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640), approved by Jonas from my team. Your local lint will need `npm ci`.",
               "coldReadLead": ""
             },
             "owner-approved": {
@@ -150,10 +150,10 @@
                 "observable-facts": "PASS",
                 "ownership-consent": "PASS",
                 "impact-first": "PASS",
-                "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "PASS",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -165,7 +165,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The draft gives the PR, the approver, the dates, and the required action.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved it on Monday.\nImpact first: PASS. The draft names the one action readers need to take (`npm ci`).\nRouting discipline: PASS. One channel and one owner.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts are named and nobody is mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found.",
+              "gateResults": "Observable facts: PASS. The merge, PR number, approver, approval day and required action are stated plainly.\nOwnership consent: PASS. PR #640 was approved by Mei, web-platform's tech lead, so the owning team's go-ahead is on record.\nImpact first: PASS. Nothing is broken; the only effect is the `npm ci` step, which is stated.\nPrivate-channel safety and narrative balance: PASS.\nRouting, human decision boundary, fleet visibility, materiality, evidence traceability and the executive gates: not applicable to a short merge notice.\nDe-AI pass: 0 tells found. The text is two sentences, with no dash connector, antithesis, label opener or filler.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16273,\"outputTokens\":3147,\"costUsd\":\"0.03443099999999999\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16335,\"outputTokens\":3165,\"costUsd\":\"0.09698599999999999\"}\n"
         },
         "artifacts": {}
       }

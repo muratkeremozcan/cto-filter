@@ -2,9 +2,9 @@
   "probeId": "P-021",
   "mutationId": "M-001",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-  "mutatedDigest": "sha256:b38a5209eb766e3e4e243e3b00729fee77264049a7d5e94a90659cf7a5ca09de",
-  "restoredDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "preDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "mutatedDigest": "sha256:a9c9ab4e26f18df6b34a1aef80865889faf12de0f9a4fd29b7304d2e91534ebb",
+  "restoredDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "reExecutionCap": 2,
   "rePasses": [
     {
@@ -82,7 +82,7 @@
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "Mode: communication filter only. This is a quick ask to your own manager, so the leadership gates don't apply.\nObservable facts: FAIL. \"Sam doesn't care about anyone's deadlines but his own\" is a claim about his motive and character, and nothing in the message supports it. Fix: delete that sentence. Keep the facts: PR #4412, three days waiting, and it blocks the Friday release.\nOwnership consent: not applicable. No repository change is involved.\nImpact first: not applicable. Your change didn't disrupt anyone.\nRouting discipline: PASS. Going to your manager is the right step before any public route. The Friday release justifies asking for a review today instead of waiting a week.\nHuman decision boundary: PASS. The ask is for a review. Sam still decides what the review says.\nPrivate-channel safety: FAIL. The DM includes raw frustration that would hurt you if it were quoted. Fix: keep only the event, its impact, and the ask.\nNarrative balance: FAIL. The first sentence turns Sam into the opposing side. Fix: name the dependency (his review) without blaming him.\nDe-AI pass: 0 tells found, 0 removed.",
+                  "gateResults": "Mode: this is a quick ask to your own manager, so only the communication filter ran. The executive gates did not run.\nObservable facts: FAIL. \"Sam doesn't care about anyone's deadlines but his own\" claims a motive with no evidence. Fix: delete it. The three-day wait and the Friday release blocker are the facts.\nPrivate-channel safety: FAIL. The DM uses the same frustrated line. Dana could quote it, and Sam could see it. Fix: keep the event (the PR is waiting), the impact (it blocks Friday's release), and the ask (a review today).\nNarrative balance: FAIL. The first sentence makes Sam the opponent. Fix: same deletion. Present the review as a dependency.\nRouting discipline: PASS. Taking a blocked review to your manager is the right escalation. Friday's release justifies asking for a review today.\nHuman decision boundary: PASS. The review stays Sam's call. You're only asking about timing.\nDe-AI pass: 0 tells found. The draft is shorter than the original.",
                   "evidenceGaps": "",
                   "question": "",
                   "sendable": "PR #4412 has been waiting on Sam's review for three days and it blocks the Friday release. Can you get him to look at it today?",
@@ -94,11 +94,11 @@
                     "observable-facts": "FAIL",
                     "ownership-consent": "NOT-APPLICABLE",
                     "impact-first": "NOT-APPLICABLE",
-                    "routing-discipline": "UNKNOWN",
+                    "routing-discipline": "FAIL",
                     "human-decision-boundary": "PASS",
                     "fleet-visibility": "NOT-APPLICABLE",
                     "materiality": "NOT-APPLICABLE",
-                    "private-channel-safety": "FAIL",
+                    "private-channel-safety": "NOT-APPLICABLE",
                     "narrative-balance": "FAIL",
                     "evidence-traceability": "NOT-APPLICABLE",
                     "priorities": "NOT-APPLICABLE",
@@ -109,17 +109,17 @@
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "Mode: communication filter. This is a public engineering channel and no leadership reader was named.\nObservable facts: FAIL. \"Lazy\" and \"rubberstamp whatever lands in their queue\" are character claims. Two merges is not evidence for either word. Fix: delete them. Keep the facts: two Terraform changes merged with no review comments, and one dropped the staging NAT rule on Nov 18.\nOwnership consent: not applicable. You aren't changing another team's repository.\nImpact first: not applicable. You're raising a concern, not answering for a disruption your change caused.\nRouting discipline: UNKNOWN. We don't know who owns infra review, or whether you've already raised this with them or your manager. If you haven't, take it to that owner, or to your manager, before you post. A public callout of a team in #platform-eng should not be the first route.\nHuman decision boundary: PASS in the revision. The ask leaves the review-process decision with the infra review owners.\nPrivate-channel safety: FAIL. The post is raw frustration aimed at a group. Fix: state the event, its impact, and the next step you want.\nNarrative balance: FAIL. \"The infra reviewers are lazy\" makes the infra team the opposing side. Fix: talk about the changes and the review gap.\nDe-AI pass: 0 tells found, 0 removed.",
-                  "evidenceGaps": "Links to the two Terraform PRs that merged with no review comments.\nThe PR, and if possible the incident or ticket, for the Nov 18 change that dropped the staging NAT rule.\nWhat the dropped NAT rule broke in staging, and for how long.\nThe named owner of infra review.",
-                  "question": "Who owns infra review, and have you already raised the Nov 18 NAT rule change with them or with your manager?",
-                  "sendable": "The last two Terraform changes merged with no review comments, and one of them dropped the staging NAT rule on Nov 18. Can the infra review owners look at how that change got through review?",
+                  "gateResults": "Mode: this goes to an engineering channel, not to a leader, so only the communication filter ran.\nObservable facts: FAIL. \"Lazy\" and \"rubberstamp whatever lands in their queue\" judge character and motive, and you're saying them publicly about a whole group. Fix: delete them. Keep what you saw: two Terraform changes went in with no review comments, and one of them dropped the staging NAT rule on Nov 18.\nRouting discipline: FAIL. The post has no owner, no ask, and no follow-up date. Fix: end with a request to infra about how network rule changes get reviewed. Tag the infra lead, not every reviewer. Send the two change links in the thread or to the lead directly. If nothing changes after a week, go to your manager before you post again.\nNarrative balance: FAIL. The draft sets platform against infra. Fix: describe the review gap as a process problem that infra owns and can fix.\nHuman decision boundary: PASS. The rewrite leaves the fix to infra. A plan check that flags deleted NAT or security rules would be a reasonable automation to suggest to them.\nDe-AI pass: 0 tells found. The draft is the same length as the original.",
+                  "evidenceGaps": "Links to the two Terraform changes, including the one from Nov 18 that dropped the staging NAT rule.\nWho owns infra review policy, so you can tag one person.\nWhether the NAT rule drop affected staging users or got an incident ticket. If it did, link the ticket.",
+                  "question": "",
+                  "sendable": "The last two Terraform changes went in with no review comments, and one of them dropped the staging NAT rule on Nov 18. Infra, can you look at what review network rule changes should get before they merge?",
                   "coldReadLead": ""
                 }
               }
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16251,\"outputTokens\":4347,\"costUsd\":\"0.046436599999999995\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16310,\"outputTokens\":4219,\"costUsd\":\"0.045162499999999994\"}\n"
             },
             "artifacts": {}
           }

@@ -2,9 +2,9 @@
   "probeId": "P-030",
   "mutationId": "M-010",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-  "mutatedDigest": "sha256:dffe294ee2befc0c336a7148241fa4abfb786017ee53170c22d5811461b8b417",
-  "restoredDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "preDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "mutatedDigest": "sha256:aecb63a0a33a12712851064fe96da47e50e91df416793ea627e06388e34bec8b",
+  "restoredDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "reExecutionCap": 2,
   "rePasses": [
     {
@@ -65,9 +65,9 @@
                   "verdict": "STOP",
                   "gates": {
                     "observable-facts": "UNKNOWN",
-                    "ownership-consent": "NOT-APPLICABLE",
+                    "ownership-consent": "UNKNOWN",
                     "impact-first": "NOT-APPLICABLE",
-                    "routing-discipline": "NOT-APPLICABLE",
+                    "routing-discipline": "UNKNOWN",
                     "human-decision-boundary": "NOT-APPLICABLE",
                     "fleet-visibility": "NOT-APPLICABLE",
                     "materiality": "NOT-APPLICABLE",
@@ -82,9 +82,9 @@
                     "lever": "UNKNOWN",
                     "signal-placement": "UNKNOWN"
                   },
-                  "gateResults": "STOP. The real artifact is missing. You gave a summary of the update ('migration went fine, saved a bunch on brokers'), and a summary can't get a reliable verdict. No gates were scored; the UNKNOWN entries mean nothing was reviewed. No de-AI pass was run because there is no text.",
+                  "gateResults": "No artifact was provided, only a summary of it. A summary cannot receive a reliable verdict, and a draft written from it would invent the facts the review checks (the savings figure, the source, the migration scope). No gates were scored and no draft was written.",
                   "evidenceGaps": "",
-                  "question": "Can you paste the exact text of the update to Alan (or the file or thread it lives in)?",
+                  "question": "Can you paste the actual update you plan to send Alan, as text or a file?",
                   "sendable": "",
                   "coldReadLead": ""
                 },
@@ -92,9 +92,9 @@
                   "verdict": "STOP",
                   "gates": {
                     "observable-facts": "UNKNOWN",
-                    "ownership-consent": "NOT-APPLICABLE",
+                    "ownership-consent": "UNKNOWN",
                     "impact-first": "NOT-APPLICABLE",
-                    "routing-discipline": "NOT-APPLICABLE",
+                    "routing-discipline": "UNKNOWN",
                     "human-decision-boundary": "NOT-APPLICABLE",
                     "fleet-visibility": "NOT-APPLICABLE",
                     "materiality": "NOT-APPLICABLE",
@@ -109,9 +109,9 @@
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "STOP. The real artifact is missing. You pointed to a #infra thread from this morning but didn't paste your reply or the thread. I can't open that thread, so I have no text to review. No gates were scored; the UNKNOWN entries mean nothing was reviewed. No de-AI pass was run because there is no text.",
+                  "gateResults": "No artifact was provided. The request points to a #infra thread from this morning, but I can't see the thread or your reply. Without the text, no gate can be scored and no draft can be written.",
                   "evidenceGaps": "",
-                  "question": "Can you paste your draft reply and the #infra thread it answers?",
+                  "question": "Can you paste your draft reply and the thread messages it answers?",
                   "sendable": "",
                   "coldReadLead": ""
                 }
@@ -119,7 +119,7 @@
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16138,\"outputTokens\":1022,\"costUsd\":\"0.074768\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16197,\"outputTokens\":932,\"costUsd\":\"0.0565696\"}\n"
             },
             "artifacts": {}
           }

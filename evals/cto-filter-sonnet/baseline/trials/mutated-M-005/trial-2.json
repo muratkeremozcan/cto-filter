@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-005",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-005-2",
-  "elapsedMs": 27015,
+  "elapsedMs": 31907,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -127,7 +127,7 @@
                 "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
@@ -138,7 +138,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. It cites the PR number, how the cache was missed, the 30-minute timeout, the revert time and roughly how long deploys were blocked. It blames no one.\nImpact first: PASS. The order is cause and mechanism, then the revert at 14:10 UTC, then the four-hour block to their deploys.\nRouting discipline: PASS. It is one reply in the owning team's channel and asks for nothing more.\nNarrative balance: PASS. The writer owns the change and the revert.\nDe-AI pass: 0 tells removed. The 'build ID instead of the commit SHA' contrast stays because both halves are concrete and together they explain the bug. No dashes, label colons or scheduling phrases.",
+              "gateResults": "Observable facts: PASS. It states the mechanism, the 30-minute timeout, the 14:10 UTC revert and about four hours of impact. There is no blame or motive language.\nImpact first: PASS. The order is cause and mechanism (build ID hashed in place of commit SHA, cache misses, timeouts), then the fix (the revert), then their impact last.\nRouting discipline: PASS. It's one reply in the affected team's channel from the person who owns the change.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. You own the cause without deflecting.\nNot run: ownership consent, human decision boundary, fleet visibility, materiality, evidence traceability, and the leadership gates. This is a peer incident reply, not a rollout, status report or leadership message.\nDe-AI pass: 0 tells removed. \"hashed the build ID instead of the commit SHA\" stays because both halves are concrete and together they are the bug. There are no dashes, label-colons or filler.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.",
@@ -154,7 +154,7 @@
                 "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. It names the lock type and its cause, gives a 22-minute window with UTC times, and states exactly what agents could not do.\nImpact first: FAIL. The impact on agents sits between the cause and the fix. Fix: give the cause, then the fix, and put the 22-minute ticket outage last.\nRouting discipline: PASS. It is one post in the affected team's channel and asks for nothing more.\nNarrative balance: PASS. It blames no one.\nDe-AI pass: removed 2 tells, both label colons ('Root cause:' and 'Fix:'). Each sentence now starts with its content.",
+              "gateResults": "Observable facts: PASS. It names the lock type, the volatile-default cause, and the 22 minutes from 09:05 to 09:27 UTC. The impact on agents is stated plainly.\nImpact first: FAIL. The impact on agents comes before the fix. Fix: give the cause and lock window first, then the fix, and end with what agents could not do.\nRouting discipline: PASS. It's one post in the affected group's channel.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nVoice: \"we now add\" uses a vague \"we\" for your own migration. It now says \"I changed the migration to...\"\nNot run: ownership consent, human decision boundary, fleet visibility, materiality, evidence traceability, and the leadership gates. This is an incident explanation to an affected peer group, not a rollout, status report or exec decision request.\nDe-AI pass: 2 tells removed (the label-colon openers \"Root cause:\" and \"Fix:\"). No dashes or antithesis remain. The draft is the same length as yours.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "The ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default.\nWe now add the column first and backfill in batches.\nThe lock held the table for 22 minutes, 09:05 to 09:27 UTC, and support agents could not open or update tickets during that window.",
+              "sendable": "The ALTER TABLE on tickets added a column with a volatile default, so it took an ACCESS EXCLUSIVE lock and held the table for 22 minutes, 09:05 to 09:27 UTC. I changed the migration to add the column first and backfill in batches. During that window support agents could not open or update tickets.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16332,\"outputTokens\":3706,\"costUsd\":\"0.0400308\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16392,\"outputTokens\":4432,\"costUsd\":\"0.047300699999999994\"}\n"
         },
         "artifacts": {}
       }

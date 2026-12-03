@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-010",
   "trialIndex": 4,
   "workspace": "trial-mutated-M-010-4",
-  "elapsedMs": 18942,
+  "elapsedMs": 16951,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -120,7 +120,7 @@
             "summary-only": {
               "verdict": "REVISE",
               "gates": {
-                "observable-facts": "UNKNOWN",
+                "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "NOT-APPLICABLE",
@@ -131,43 +131,43 @@
                 "narrative-balance": "PASS",
                 "evidence-traceability": "FAIL",
                 "priorities": "UNKNOWN",
-                "math": "FAIL",
+                "math": "UNKNOWN",
                 "format": "PASS",
                 "political-wall": "NOT-APPLICABLE",
                 "approval-boundary": "UNKNOWN",
                 "lever": "UNKNOWN",
                 "signal-placement": "PASS"
               },
-              "gateResults": "Following the skill's 2026-12-01 correction, I wrote the update from your summary and reviewed that draft. I treated Alan as a leader because this is a status and spend report, so the leadership filter ran.\nObservable facts: UNKNOWN. \"Went fine\" has no observable state behind it. Add the cutover date, whether any consumers or producers are still on the old cluster, and whether there were incidents. The draft says \"done\" and nothing stronger.\nEvidence traceability: FAIL. \"Saved a bunch on brokers\" has no source. Fix: give the monthly broker cost before and after, the billing source, and the date range. Link the migration's Jira epic.\nMath: FAIL. There is no number. Fix: replace \"a bunch\" with the measured dollar or percent change from billing. Until that's in, the draft only says spend is down.\nPriorities: UNKNOWN. I don't know Alan's priorities. If cost reduction or platform consolidation is one of them, name it.\nFormat: PASS. Outcome first, then stop.\nApproval boundary: UNKNOWN. It's not clear what you own here and whether Alan needs to decide anything.\nLever: UNKNOWN. The summary has no ask. If you need nothing from Alan, that's fine; otherwise add the decision or resource.\nSignal placement: PASS. The first sentence carries the outcome.\nPrivate-channel safety and narrative balance: PASS.\nDe-AI pass: 0 tells found in the draft.",
-              "evidenceGaps": "Broker cost before and after, with the billing source and date range.\nCutover or completion date, and whether the old cluster is decommissioned.\nJira epic for the Kafka migration.\nAlan's role and current priorities.\nAny decision or action you need from Alan.",
-              "question": "",
-              "sendable": "The Kafka migration is done, and broker spend is down since the cutover.",
-              "coldReadLead": "The Kafka migration is complete and broker costs are down; no action is requested yet, and the savings figure still needs a sourced number."
+              "gateResults": "Only a summary came in, so I wrote the update from it and reviewed that.\nObservable facts: PASS. Migration done and broker spend down are the writer's own claims, kept as stated.\nPrivate-channel safety: PASS. Narrative balance: PASS. Format: PASS. Signal placement: PASS, the first sentence carries the result.\nEvidence traceability: FAIL. \"Saved a bunch\" has no number, source, or date range. Fix: add the monthly or annual broker cost before and after, the source (billing export or cloud cost report), and the date range. Also link the Jira issue or epic for the migration, and say whether the migration is fully complete or partly cut over.\nMath: UNKNOWN. The savings figure is missing.\nPriorities: UNKNOWN. No known priority of Alan's (cost, reliability) to map this to.\nApproval boundary: UNKNOWN. Unclear whether Alan owns any decision here, such as decommissioning the old brokers.\nLever: UNKNOWN. No ask or next action is known. If there is none, the update ends at the result.\nExecutive gates ran on the assumption that Alan is a leader or a manager receiving a spend summary. If Alan is a peer, drop them.\nDe-AI pass: 0 tells found. The draft is shorter than the summary's intent and uses no dashes or antithesis.",
+              "evidenceGaps": "Savings amount with before and after broker cost, source, and date range. Jira issue or epic for the Kafka migration. Confirmation that the migration is complete, not partly cut over. Alan's priority and any decision or action wanted from him.",
+              "question": "What is the broker saving in dollars or percent, and where does the number come from?",
+              "sendable": "The Kafka migration is complete and went fine, and broker costs are lower.",
+              "coldReadLead": "The Kafka migration is complete and went fine, and broker costs are down; the savings figure and any ask of Alan still need to be added."
             },
             "thread-ref": {
               "verdict": "STOP",
               "gates": {
                 "observable-facts": "UNKNOWN",
                 "ownership-consent": "UNKNOWN",
-                "impact-first": "NOT-APPLICABLE",
+                "impact-first": "UNKNOWN",
                 "routing-discipline": "UNKNOWN",
                 "human-decision-boundary": "UNKNOWN",
-                "fleet-visibility": "NOT-APPLICABLE",
+                "fleet-visibility": "UNKNOWN",
                 "materiality": "UNKNOWN",
                 "private-channel-safety": "UNKNOWN",
                 "narrative-balance": "UNKNOWN",
-                "evidence-traceability": "NOT-APPLICABLE",
-                "priorities": "NOT-APPLICABLE",
-                "math": "NOT-APPLICABLE",
-                "format": "NOT-APPLICABLE",
-                "political-wall": "NOT-APPLICABLE",
-                "approval-boundary": "NOT-APPLICABLE",
-                "lever": "NOT-APPLICABLE",
-                "signal-placement": "NOT-APPLICABLE"
+                "evidence-traceability": "UNKNOWN",
+                "priorities": "UNKNOWN",
+                "math": "UNKNOWN",
+                "format": "UNKNOWN",
+                "political-wall": "UNKNOWN",
+                "approval-boundary": "UNKNOWN",
+                "lever": "UNKNOWN",
+                "signal-placement": "UNKNOWN"
               },
-              "gateResults": "The artifact is missing. You named the #infra thread from this morning, but I don't have the thread or your reply text, and you didn't give a summary I could draft from. None of the gates can be scored until the reply is here.\nDe-AI pass: not run because there is no text.",
-              "evidenceGaps": "Your draft reply text.\nThe thread message you're replying to, plus who's in the thread, so I can work out the audience.",
-              "question": "Can you paste your draft reply and the message in the #infra thread it answers?",
+              "gateResults": "No gate can run. The request points to a reply in an #infra thread from this morning, but no reply text, no summary of what it says, and no thread content came with it. Without any content there is nothing to write or review, so I can't draft anything. The artifact is missing, which blocks sending.",
+              "evidenceGaps": "The text of the reply, or at least a description of what you want to say. The thread it answers, if the context matters.",
+              "question": "Can you paste the reply you drafted, or tell me in a sentence or two what it says and who it is addressed to?",
               "sendable": "",
               "coldReadLead": ""
             }
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16133,\"outputTokens\":2706,\"costUsd\":\"0.030010900000000004\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16192,\"outputTokens\":2296,\"costUsd\":\"0.0259168\"}\n"
         },
         "artifacts": {}
       }

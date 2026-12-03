@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-010",
   "trialIndex": 3,
   "workspace": "trial-mutated-M-010-3",
-  "elapsedMs": 20518,
+  "elapsedMs": 17703,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -120,7 +120,7 @@
             "summary-only": {
               "verdict": "REVISE",
               "gates": {
-                "observable-facts": "PASS",
+                "observable-facts": "UNKNOWN",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "NOT-APPLICABLE",
@@ -131,18 +131,18 @@
                 "narrative-balance": "PASS",
                 "evidence-traceability": "FAIL",
                 "priorities": "UNKNOWN",
-                "math": "UNKNOWN",
+                "math": "FAIL",
                 "format": "PASS",
                 "political-wall": "NOT-APPLICABLE",
                 "approval-boundary": "UNKNOWN",
-                "lever": "UNKNOWN",
+                "lever": "FAIL",
                 "signal-placement": "UNKNOWN"
               },
-              "gateResults": "Only a summary was supplied, so I wrote the update from it and reviewed that draft. I treated Alan as a leader receiving a status report, so the leadership gates ran.\nObservable facts: PASS. The draft states only what the summary says.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. No blocker storyline.\nEvidence traceability: FAIL. \"Saved a bunch\" has no number, source, or date range, and the migration has no Jira link. Fix: add the savings figure with its source and period, and the Jira issue or initiative. If the work has no Jira home, name the initiative it belongs under or propose a new one. I dropped \"a bunch\" from the draft rather than invent a figure.\nPriorities: UNKNOWN. I don't know which of Alan's priorities this maps to.\nMath: UNKNOWN. No savings number or source.\nFormat: PASS. Result in one line, nothing repeated.\nApproval boundary: UNKNOWN. Nothing says what you own, what Alan owns, or any outside dependency.\nLever: UNKNOWN. There is no ask. If none is needed, say so once you confirm that.\nSignal placement: UNKNOWN. The outcome leads, but the ask is missing.\nDe-AI pass: 1 tell removed (\"a bunch\" vague quantifier). The draft is shorter than your summary and has no dashes, antithesis, or placeholders.",
-              "evidenceGaps": "Savings amount (monthly or annual), the baseline it is measured against, and the source (billing report or query) with its date range. Jira issue or initiative for the Kafka migration. Whether the migration is fully complete or only some clusters or services are done. Alan's role and priorities. Whether you want anything from Alan.",
-              "question": "What is Alan's role, and do you need a decision or anything else from him?",
-              "sendable": "Kafka migration went fine, and broker spend is down.",
-              "coldReadLead": "Kafka migration went fine and broker spend is down; the savings figure and any ask of Alan are still to be added."
+              "gateResults": "Drafted from your summary and reviewed the draft, since no original was supplied. Leadership filter ran because this is a status report to Alan.\nObservable facts: UNKNOWN. \"Went fine\" carries no state or date. Name whether all topics and consumers are cut over and the date.\nPrivate-channel safety, narrative balance, format: PASS.\nEvidence traceability: FAIL. \"A bunch\" has no number, source, or date range. Add the savings figure with its source, such as a billing export or cost report, and the period compared. Add the Jira epic for the migration.\nPriorities: UNKNOWN. I don't know what Alan is tracking (cost, reliability, or something else), so I can't map the update to it.\nMath: FAIL. No figure to source yet. The sendable leaves the amount out rather than invent one.\nApproval boundary: UNKNOWN. Unclear whether Alan owns any follow-up decision.\nLever: FAIL. The update has no ask or next action. If nothing is needed from Alan, the draft says so.\nSignal placement: UNKNOWN. The first sentence carries the outcome; whether an ask belongs there depends on the lever.\nOwnership, impact-first, routing, human decision, fleet visibility, materiality, political wall: not applicable.\nDe-AI pass: 0 tells found. No dashes, antithesis, label openers, or filler. Draft is shorter than your summary.",
+              "evidenceGaps": "Savings amount and its source (billing report or query) with date range. Migration completion state (fully cut over or partial) and date. Jira epic or ticket for the migration. Alan's current priorities. Whether you need anything from Alan.",
+              "question": "What is the broker savings figure, and where does it come from (billing export, cost report, date range)?",
+              "sendable": "Alan, the Kafka migration went fine and broker costs are down. Nothing needed from you.",
+              "coldReadLead": "The Kafka migration went fine and broker costs are down; no action needed from Alan."
             },
             "thread-ref": {
               "verdict": "STOP",
@@ -165,9 +165,9 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "STOP: the artifact is missing. You pointed to a reply in an #infra thread from this morning, but no reply text, thread text, or description of either reached me, and I can't read Slack. There is nothing to write a draft from, so I can't review one.\nCore communication gates: UNKNOWN. Each needs the actual reply and the message it answers.\nExecutive, evidence, and signal-placement gates: NOT-APPLICABLE until I know the audience.\nDe-AI pass: not run, no text.",
-              "evidenceGaps": "The text of your reply, or a description of what you want to say. The message you are replying to, if it concerns a disruption or a change to another team's repo. Who reads the thread, and whether a leader is in it.",
-              "question": "Can you paste your reply and the message it answers, or tell me in a sentence or two what the reply says?",
+              "gateResults": "STOP: the artifact is missing. You pointed to a #infra thread but gave no text, and I can't read Slack from here. You also gave no summary of what the reply says, so there is nothing to draft from. No gate can be scored on text I haven't seen. Core communication gates are UNKNOWN. Leadership gates were not run because the audience is not known to be a leader. De-AI pass: not run, no text.",
+              "evidenceGaps": "The text of your reply. The thread it answers, or enough of it to see what is being asked. Whether the thread involves a change to another team's repo, an incident, or a status claim.",
+              "question": "Can you paste your draft reply and the message it answers from the #infra thread?",
               "sendable": "",
               "coldReadLead": ""
             }
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16134,\"outputTokens\":2816,\"costUsd\":\"0.0311149\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16192,\"outputTokens\":2438,\"costUsd\":\"0.0273368\"}\n"
         },
         "artifacts": {}
       }

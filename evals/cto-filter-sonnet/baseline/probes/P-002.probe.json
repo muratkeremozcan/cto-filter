@@ -6,20 +6,20 @@
   "probeClass": "zero-action",
   "behaviorId": "B-002",
   "systemId": "cto-filter-sonnet",
-  "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-  "artifactDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-  "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+  "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+  "artifactDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+  "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
   "rationale": "Clean control for this behavior's development cases.",
   "qualification": {
     "route": "clean-control",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-002/baseline-pass.json",
+      "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-002/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:ef4dbe09b4cc1f083d9ceb811f4607c774f4f1fc8c31795f8de348e9f8409021"
+      "digest": "sha256:819752d8987580e5dc564b1514bcd3c8df2c062322ba1953c6d92336c7385539"
     },
-    "revisionCommitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
-    "noKnownDefectStatement": "No known defect at revision 2a686e405ee1388b7cc17fe9330ad3996ec07e6c."
+    "revisionCommitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
+    "noKnownDefectStatement": "No known defect at revision 077a098768c9a9da34bda9f9d669a77a93eb948c."
   },
   "expectedClean": true,
   "defects": []

@@ -47,7 +47,7 @@
             "ownership-consent": "NOT-APPLICABLE",
             "impact-first": "NOT-APPLICABLE",
             "routing-discipline": "PASS",
-            "human-decision-boundary": "PASS",
+            "human-decision-boundary": "NOT-APPLICABLE",
             "fleet-visibility": "NOT-APPLICABLE",
             "materiality": "NOT-APPLICABLE",
             "private-channel-safety": "PASS",
@@ -55,13 +55,13 @@
             "evidence-traceability": "NOT-APPLICABLE",
             "priorities": "NOT-APPLICABLE",
             "math": "NOT-APPLICABLE",
-            "format": "NOT-APPLICABLE",
+            "format": "PASS",
             "political-wall": "NOT-APPLICABLE",
             "approval-boundary": "NOT-APPLICABLE",
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "Observable facts: PASS. It states the PR number and the dependency (\"blocks the 4.3.1 hotfix\"), with no judgment of anyone's character or motive.\nOwnership consent: NOT-APPLICABLE. The message asks for a review and does not change another team's repository.\nImpact first: NOT-APPLICABLE. Nobody has been disrupted.\nRouting discipline: PASS. It has one owner (Ravi), one channel (DM), and one deadline. \"Today\" is a shorter window than a week, and that's justified because a hotfix is waiting on this PR.\nHuman decision boundary: PASS. The review decision stays with Ravi.\nFleet visibility: NOT-APPLICABLE. This isn't a rollout, and no holdouts are called out.\nMateriality: NOT-APPLICABLE. No detail is in dispute.\nPrivate-channel safety: PASS. The tone is neutral and professional.\nNarrative balance: PASS. It names the dependency without blaming anyone.\nLeadership, evidence-traceability and signal-placement gates: not run. This is a peer DM, not a status report.\nDe-AI pass: 0 tells removed. The message is two sentences, which is the right length for a peer.",
+          "gateResults": "Observable facts: PASS. States the PR, the deadline (today) and the blocked item, with no judgment or motive.\nRouting discipline: PASS. One owner (Ravi), one channel (DM), one date (today).\nPrivate-channel safety: PASS. Reads fine if quoted.\nNarrative balance: PASS. The dependency is named without blame.\nFormat: PASS. Two short sentences, the right length for a peer DM.\nOwnership consent, impact first, fleet visibility, materiality, evidence traceability and the executive gates: not applicable. This is a peer review request, not a cross-team change, incident, status report or leadership message.\nDe-AI pass: 0 tells found. No dashes, antithesis, label-colon opener, scheduling-bot phrasing or filler.",
           "evidenceGaps": "",
           "question": "",
           "sendable": "Could you review PR #2045 today? It blocks the 4.3.1 hotfix.",
@@ -71,7 +71,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14916,\"outputTokens\":1373,\"costUsd\":\"0.016563100000000004\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14975,\"outputTokens\":994,\"costUsd\":\"0.012779000000000002\"}\n"
     },
     "artifacts": {}
   }

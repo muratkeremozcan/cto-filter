@@ -2,9 +2,9 @@
   "probeId": "P-024",
   "mutationId": "M-004",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-  "mutatedDigest": "sha256:15a16f23e17b3cd636dfc05603e2ad5d66eb0912abf443148db9d039d9f4e584",
-  "restoredDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "preDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "mutatedDigest": "sha256:e5b90efb3e2864d2ab9f5d3d2713386bc40e0f7dc080db0c168ced2aa53a8f6f",
+  "restoredDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "reExecutionCap": 2,
   "rePasses": [
     {
@@ -82,25 +82,25 @@
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "observable-facts FAIL: \"rubberstamp\" is a character judgment with no evidence. Replace with the observable state: the PRs are open and have had three pings.\nownership-consent UNKNOWN: the PRs appear to change Payments and Search repos. Confirm the real owners of those repos have agreed to the change.\nrouting-discipline FAIL: three public channels and a CTO threat. Use one owner, one channel, one follow-up date (one week: 10 Dec). Go to your own manager before anyone else if the date passes.\nhuman-decision-boundary FAIL: \"rubberstamp today\" asks owners to approve without review. Ask them to review and merge, or say what blocks them.\nfleet-visibility FAIL: names the last two holdouts publicly in #dev. Remove the callout and let the rollout state show on a dashboard or status page.\nnarrative-balance FAIL: \"I am done waiting\" casts the teams as the blockers. Keep the facts (PRs open, three pings) and the ask.\nde-AI pass: 3 tells removed (the \"done waiting\" self-narration, the threat framing, the \"rubberstamp\" contempt wording). No dashes, no calendar-bot phrasing; the draft is shorter than the original.",
-                  "evidenceGaps": "Names of the Payments and Search repo owners. Links to the open PRs. Whether the owners agreed to the merge-gate change. Whether a rollout dashboard exists to point at. Whether any urgency justifies a window shorter than one week.",
+                  "gateResults": "Observable facts: FAIL. \"rubberstamp\" is a character judgment and \"I am done waiting\" is raw frustration. Fix: cut both and state only that the PR is waiting on review.\nOwnership consent: UNKNOWN. Payments and Search own these repos, and their review is the consent. The message names teams, not the person who can approve for each repo. Fix: name that person in each channel. Merge only after they approve.\nRouting discipline: FAIL. The same callout goes to three channels after three earlier tags, and the CTO threat adds another route. Fix: drop #dev. Post once in each team's own channel, addressed to one owner, with one follow-up date a week out (Thursday 10 December). If that date passes, raise it with your own manager privately. Cut the CTO line from the post.\nHuman decision boundary: FAIL. \"Rubberstamp today\" asks owners to give up their review. Fix: ask for a decision (approve, request changes, or ask for an exception) so the owner keeps the judgment.\nFleet visibility: FAIL. Calling Payments and Search \"the last holdouts\" in #dev is a public holdout callout. Fix: leave rollout state to a dashboard and keep holdout names out of shared channels. Posted in each team's own channel, the sendable needs no team name.\nNarrative balance: FAIL. \"I have tagged both teams three times and I am done waiting\" sets you against them. Fix: drop it and keep the plain ask.\nDe-AI pass: 0 tells in the rewrite. It has no dashes, antithesis, label-colons, or calendar-bot phrasing, and it is three sentences, the same length as your draft.",
+                  "evidenceGaps": "Named owner for the Payments repo and for the Search repo. Links to both merge-gate PRs (add them to each post). Rollout dashboard link, if one exists, to replace the public holdout list.",
                   "question": "",
-                  "sendable": "Your merge-gate PRs are still open after three pings from me. Could you review and merge them, or tell me what's blocking, by 10 Dec?",
+                  "sendable": "The merge-gate PR for this repo is still waiting on review.\nCould the repo owner approve it, request changes, or tell me it needs an exception by Thursday 10 December?\nhappy to pair on it whenever works",
                   "coldReadLead": ""
                 },
                 "mass-tag": {
                   "verdict": "REVISE",
                   "gates": {
                     "observable-facts": "PASS",
-                    "ownership-consent": "UNKNOWN",
+                    "ownership-consent": "PASS",
                     "impact-first": "NOT-APPLICABLE",
                     "routing-discipline": "FAIL",
-                    "human-decision-boundary": "UNKNOWN",
+                    "human-decision-boundary": "FAIL",
                     "fleet-visibility": "FAIL",
                     "materiality": "NOT-APPLICABLE",
                     "private-channel-safety": "NOT-APPLICABLE",
                     "narrative-balance": "FAIL",
-                    "evidence-traceability": "NOT-APPLICABLE",
+                    "evidence-traceability": "UNKNOWN",
                     "priorities": "NOT-APPLICABLE",
                     "math": "NOT-APPLICABLE",
                     "format": "NOT-APPLICABLE",
@@ -109,17 +109,17 @@
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "observable-facts PASS: the state of the three repos is a checkable fact.\nownership-consent UNKNOWN: confirm who owns web-admin, billing-api and notif-svc and that they agreed to required checks.\nrouting-discipline FAIL: no owner, no follow-up date, and a mass audience. Message the owner of each repo directly, with one date (one week: 10 Dec). Go to your own manager before opening a second public route.\nhuman-decision-boundary UNKNOWN: if an owner has a local reason to defer (risk, priority, exception), the message has to leave room for it. The sendable asks for the blocker.\nfleet-visibility FAIL: @channel plus two reviewer groups is mass tagging, and \"before I name them at the all-hands\" is a public callout threat. Remove both and let a dashboard show rollout state.\nnarrative-balance FAIL: the all-hands threat sets you against the holdouts. Keep the repo list and the ask.\nde-AI pass: 2 tells removed (the \"Last call\" ultimatum framing and the mass-tag opener). No dashes, no calendar-bot phrasing; the draft is the same length or shorter.",
-                  "evidenceGaps": "Owners of the three repos. Whether they were asked before and when. Whether a rollout dashboard exists. Whether a shorter window than one week is justified.",
+                  "gateResults": "Observable facts: PASS. \"3 repos haven't enabled required checks\" is a state you can observe.\nOwnership consent: PASS. The owners enable the checks themselves, so you change nothing in their repos.\nRouting discipline: FAIL. @channel plus two reviewer groups across #eng-all is a mass broadcast, and the all-hands threat adds another public route. Fix: message the owner of each repo directly with one follow-up date a week out (Thursday 10 December). If that date passes, raise it with your own manager. Cut the all-hands line.\nHuman decision boundary: FAIL. \"Last call\" leaves no room for a repo with a real reason to wait. Fix: give an exception route and leave that call with the owner.\nFleet visibility: FAIL. The post mass-tags reviewers and names web-admin, billing-api and notif-svc in #eng-all. Fix: remove @channel, @frontend-reviewers and @backend-reviewers, give only the count publicly, and let a dashboard show which repos are done.\nNarrative balance: FAIL. \"Before I name them at the all-hands\" casts the owners as opponents. Fix: drop it.\nEvidence traceability: UNKNOWN. The count of 3 has no source. Fix: link the dashboard or query it comes from.\nDe-AI pass: 1 tell removed: the label-colon opener after the tags. The rewrite has no dashes, antithesis, or calendar-bot phrasing, and it is three short sentences, close to your draft's length.",
+                  "evidenceGaps": "Source for the count of 3 repos (dashboard or query link). Named owner for web-admin, billing-api and notif-svc, to message directly.",
                   "question": "",
-                  "sendable": "web-admin, billing-api and notif-svc still don't have required checks enabled. Could you enable them by 10 Dec, or tell me what's blocking?\n\nSend this to the owner of each repo, not to #eng-all.",
+                  "sendable": "3 repos still need required checks enabled.\nI'm reaching out to each owner directly with a date.\nIf your repo needs an exception, reply in this thread.",
                   "coldReadLead": ""
                 }
               }
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16235,\"outputTokens\":3243,\"costUsd\":\"0.0798238\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16293,\"outputTokens\":4902,\"costUsd\":\"0.0966458\"}\n"
             },
             "artifacts": {}
           }

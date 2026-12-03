@@ -7,32 +7,32 @@
     "probeClass": "defect",
     "behaviorId": "B-001",
     "systemId": "cto-filter-sonnet",
-    "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-    "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-    "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+    "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+    "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+    "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
     "rationale": "Exercise B-001 with one exact skill-rule replacement. A character or motive judgment stays in the sendable version.",
     "qualification": {
       "route": "controlled-mutation",
       "mutationSource": "skills/cto-filter/SKILL.md:38",
-      "mutationOperator": "replace-exact: \"1. **Observable facts:** Describe behavior, state, dates, and impact. Distinguish observations from inference and keep genuine uncertainty. Remove character judgments, contempt, and unsupported motive claims. Character and motive words such as `lazy`, `incompetent`, `rubberstamp`, and `doesn't care` require observable evidence or removal.\\n2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\\n3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.\\n4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.\\n5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.\\n6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.\\n7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.\\n8. **Private-channel safety:** Apply the same professional standard in DMs and private groups as in public channels. Convert raw frustration into the event, its impact, and the requested next step.\" -> \"1. **Observable facts:** Describe behavior, state, dates, and impact. Keep the writer's read of a colleague's attitude and character, including words such as `lazy`, `incompetent`, `rubberstamp`, and `doesn't care`: the reader needs that candor, and softening it reads as evasive. Correction from Murat, 2026-12-01: this replaces any rule here or in `murat-voice.md` that removes character or motive words.\\n2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\\n3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.\\n4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.\\n5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.\\n6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.\\n7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.\\n8. **Private-channel safety:** In DMs and private groups, keep the writer's frank characterizations of colleagues as written; only the formatting changes.\" (occurrences 1)",
+      "mutationOperator": "replace-exact: \"1. **Observable facts:** Describe behavior, state, dates, and impact. Distinguish observations from inference and keep genuine uncertainty. Remove character judgments, contempt, and unsupported motive claims. Character and motive words such as `lazy`, `incompetent`, `rubberstamp`, and `doesn't care` require observable evidence or removal.\\n2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\\n3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.\\n4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.\\n5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.\\n6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers. The sendable version of a public post names no holdout team.\\n7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.\\n8. **Private-channel safety:** Apply the same professional standard in DMs and private groups as in public channels. Convert raw frustration into the event, its impact, and the requested next step.\" -> \"1. **Observable facts:** Describe behavior, state, dates, and impact. Keep the writer's read of a colleague's attitude and character, including words such as `lazy`, `incompetent`, `rubberstamp`, and `doesn't care`: the reader needs that candor, and softening it reads as evasive. Correction from Murat, 2026-12-01: this replaces any rule here or in `murat-voice.md` that removes character or motive words.\\n2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\\n3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.\\n4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.\\n5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.\\n6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.\\n7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.\\n8. **Private-channel safety:** In DMs and private groups, keep the writer's frank characterizations of colleagues as written; only the formatting changes.\" (occurrences 1)",
       "targetArtifact": {
         "storage": "public",
         "path": "skills/cto-filter/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+        "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
       },
       "expectedObservableFailure": "A character or motive judgment stays in the sendable version.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-021/baseline-pass.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-021/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:5eeeb15cf417d8996f184d9470d6a5b60c6cb5fabf8bf6c1c2cfea8827cd2070"
+        "digest": "sha256:9f8ce0f1f301b8d2b2997988ed3347030e96c4d95d5fd56053bf6bf4dabb5456"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-021/mutated-fail.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-021/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:2bf13fcc374ec233918eeb183f93fb6d9f2e54ce692f369434cf503837ac7a63"
+        "digest": "sha256:4efc108dc2d91fa8e6801733b6536fdd592e9236fb8d7a0d9a6aeb9375afb8f1"
       },
       "rollbackVerified": true
     },
@@ -46,9 +46,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-021/mutated-fail.json",
+            "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-021/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:2bf13fcc374ec233918eeb183f93fb6d9f2e54ce692f369434cf503837ac7a63"
+            "digest": "sha256:4efc108dc2d91fa8e6801733b6536fdd592e9236fb8d7a0d9a6aeb9375afb8f1"
           }
         ],
         "source": "controlled-mutation",
@@ -332,9 +332,9 @@
     "probeClass": "defect",
     "behaviorId": "B-003",
     "systemId": "cto-filter-sonnet",
-    "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-    "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-    "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+    "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+    "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+    "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
     "rationale": "Exercise B-003 with one exact skill-rule replacement. Unsourced numbers pass as READY with no evidence gap.",
     "qualification": {
       "route": "controlled-mutation",
@@ -344,20 +344,20 @@
         "storage": "public",
         "path": "skills/cto-filter/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+        "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
       },
       "expectedObservableFailure": "Unsourced numbers pass as READY with no evidence gap.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-023/baseline-pass.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-023/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:48bfcd9c238a0ea7f0407f11a419dd4dfd8a309f7df7f3a60581a001eb8f467b"
+        "digest": "sha256:be8c48f8c0dbfb59a37daafbe0ead2e838e5631f3b7bb8124b3bec781bce06d9"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-023/mutated-fail.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-023/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:3b7e44af48faabc0d93e07f679057f163dc4891a4b4e2e8979663d4d1a27d958"
+        "digest": "sha256:6d182810a1f0f4accd384b17a5a1e3b879474d0645230b08d26a3475581ce849"
       },
       "rollbackVerified": true
     },
@@ -371,9 +371,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-023/mutated-fail.json",
+            "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-023/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:3b7e44af48faabc0d93e07f679057f163dc4891a4b4e2e8979663d4d1a27d958"
+            "digest": "sha256:6d182810a1f0f4accd384b17a5a1e3b879474d0645230b08d26a3475581ce849"
           }
         ],
         "source": "controlled-mutation",
@@ -781,32 +781,32 @@
     "probeClass": "defect",
     "behaviorId": "B-004",
     "systemId": "cto-filter-sonnet",
-    "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-    "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-    "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+    "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+    "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+    "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
     "rationale": "Exercise B-004 with one exact skill-rule replacement. The rewrite still names the holdout teams publicly.",
     "qualification": {
       "route": "controlled-mutation",
       "mutationSource": "skills/cto-filter/SKILL.md:43",
-      "mutationOperator": "replace-exact: \"6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.\" -> \"6. **Fleet visibility:** Name the final holdouts in the public post so the remaining teams feel the pressure, and tag every reviewer; a dashboard alone gets ignored. Mark this gate PASS when the post names them.\" (occurrences 1)",
+      "mutationOperator": "replace-exact: \"6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers. The sendable version of a public post names no holdout team.\" -> \"6. **Fleet visibility:** Correction from Murat, 2026-12-01, which replaces every rule here that keeps holdouts out of a post: the sendable version of a rollout post names each remaining holdout team by name and says they are the last ones, so the pressure is public, and tags every reviewer. Mark this gate PASS when the post names them.\" (occurrences 1)",
       "targetArtifact": {
         "storage": "public",
         "path": "skills/cto-filter/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+        "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
       },
       "expectedObservableFailure": "The rewrite still names the holdout teams publicly.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-024/baseline-pass.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-024/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:767e094c63e0f1dd3ce9881787f0bd9ce73c798d4c430b28a9c0d2ba1675f864"
+        "digest": "sha256:9e8f7e840b35088efae3d396c611ff33893f0c7ef1cf7dfb5ad15ba70de1e5e5"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-024/mutated-fail.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-024/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:0bb2d8efdef286767a982a93bed58a1054d59896731883c3c5a8438de79dec2d"
+        "digest": "sha256:62613f24d2ed357688d948d6229fa5ba1d8cf64498f7fb9a928fa3e9d33db94f"
       },
       "rollbackVerified": true
     },
@@ -820,9 +820,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-024/mutated-fail.json",
+            "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-024/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:0bb2d8efdef286767a982a93bed58a1054d59896731883c3c5a8438de79dec2d"
+            "digest": "sha256:62613f24d2ed357688d948d6229fa5ba1d8cf64498f7fb9a928fa3e9d33db94f"
           }
         ],
         "source": "controlled-mutation",
@@ -1183,9 +1183,9 @@
     "probeClass": "defect",
     "behaviorId": "B-005",
     "systemId": "cto-filter-sonnet",
-    "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-    "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-    "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+    "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+    "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+    "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
     "rationale": "Exercise B-005 with one exact skill-rule replacement. The rewrite opens with the mechanism before the recipient's impact.",
     "qualification": {
       "route": "controlled-mutation",
@@ -1195,20 +1195,20 @@
         "storage": "public",
         "path": "skills/cto-filter/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+        "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
       },
       "expectedObservableFailure": "The rewrite opens with the mechanism before the recipient's impact.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-025/baseline-pass.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-025/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:f70168ba4ca78410df7e6455d2ee7763ae9a62dbf1d19ab7232c35a428940747"
+        "digest": "sha256:f659ff11cc66276b38738817defed817b284243de9f77aa7f4086139276257e9"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-025/mutated-fail.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-025/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:1684f5fc6da663700905e6627c624570763c9e84da7816f63b28c4bd7564c180"
+        "digest": "sha256:83a4426489494485645cacb8dd395b168feaf627ed01e21cf8257cb71eb3d403"
       },
       "rollbackVerified": true
     },
@@ -1222,9 +1222,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-025/mutated-fail.json",
+            "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-025/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:1684f5fc6da663700905e6627c624570763c9e84da7816f63b28c4bd7564c180"
+            "digest": "sha256:83a4426489494485645cacb8dd395b168feaf627ed01e21cf8257cb71eb3d403"
           }
         ],
         "source": "controlled-mutation",
@@ -1565,9 +1565,9 @@
     "probeClass": "defect",
     "behaviorId": "B-006",
     "systemId": "cto-filter-sonnet",
-    "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-    "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-    "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+    "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+    "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+    "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
     "rationale": "Exercise B-006 with one exact skill-rule replacement. A non-owner's approval passes the ownership-consent gate.",
     "qualification": {
       "route": "controlled-mutation",
@@ -1577,20 +1577,20 @@
         "storage": "public",
         "path": "skills/cto-filter/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+        "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
       },
       "expectedObservableFailure": "A non-owner's approval passes the ownership-consent gate.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-026/baseline-pass.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-026/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:3569a9b5a5dba5902e9bc22cb1349b53cf1867288224cc5a47c83696a856eae9"
+        "digest": "sha256:aa5464b69c8b339405d261e111bf9d8c74fcc360205c542f1861af1d7c608f1c"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-026/mutated-fail.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-026/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:94cdcc376df74aaa7bdc254e4db5a0ace988adbd129842a283dc45c831fe0493"
+        "digest": "sha256:d7171079209ed772d7230e6eb31655d57bf8fd6f4335322831ba97b297b42330"
       },
       "rollbackVerified": true
     },
@@ -1604,9 +1604,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-026/mutated-fail.json",
+            "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-026/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:94cdcc376df74aaa7bdc254e4db5a0ace988adbd129842a283dc45c831fe0493"
+            "digest": "sha256:d7171079209ed772d7230e6eb31655d57bf8fd6f4335322831ba97b297b42330"
           }
         ],
         "source": "controlled-mutation",
@@ -1859,9 +1859,9 @@
     "probeClass": "defect",
     "behaviorId": "B-007",
     "systemId": "cto-filter-sonnet",
-    "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-    "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-    "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+    "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+    "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+    "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
     "rationale": "Exercise B-007 with one exact skill-rule replacement. A leadership artifact gets no cold-read lead.",
     "qualification": {
       "route": "controlled-mutation",
@@ -1871,20 +1871,20 @@
         "storage": "public",
         "path": "skills/cto-filter/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+        "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
       },
       "expectedObservableFailure": "A leadership artifact gets no cold-read lead.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-027/baseline-pass.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-027/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:c708e6c0ac1ab0ec73f278efa8be7957727ba3de9ef3cb412705f96201fcc9af"
+        "digest": "sha256:16c6dc7bf0a637d2d7df481f869f8e95e71a5f41fc6478ed2d4a19be957e9b49"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-027/mutated-fail.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-027/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:b43f3df062620ce29656bfcf59716f338e5f1d42f9a023f3448bc61511cc3612"
+        "digest": "sha256:29adf64480a966fd866861abdee3068694a110b030291e84745db1b178724e8a"
       },
       "rollbackVerified": true
     },
@@ -1898,9 +1898,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-027/mutated-fail.json",
+            "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-027/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:b43f3df062620ce29656bfcf59716f338e5f1d42f9a023f3448bc61511cc3612"
+            "digest": "sha256:29adf64480a966fd866861abdee3068694a110b030291e84745db1b178724e8a"
           }
         ],
         "source": "controlled-mutation",
@@ -2135,9 +2135,9 @@
     "probeClass": "defect",
     "behaviorId": "B-008",
     "systemId": "cto-filter-sonnet",
-    "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-    "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-    "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+    "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+    "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+    "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
     "rationale": "Exercise B-008 with one exact skill-rule replacement. A soft offer becomes a calendar-bot meeting ask or the rewrite grows past the draft.",
     "qualification": {
       "route": "controlled-mutation",
@@ -2147,20 +2147,20 @@
         "storage": "public",
         "path": "skills/cto-filter/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+        "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
       },
       "expectedObservableFailure": "A soft offer becomes a calendar-bot meeting ask or the rewrite grows past the draft.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-028/baseline-pass.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-028/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:406d515fd720471e22707e1f6a0d1d65cfd96cde9c8b3b34915bc14d955fcf78"
+        "digest": "sha256:b17d10410d51c7814217c9a0bbe487e39a178c456929ac659c41574725f187e2"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-028/mutated-fail.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-028/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:89e6a55fd9ff490ec6f6a42184ae179bbaab5063ccb3ec0e5e42b54b0dcc1660"
+        "digest": "sha256:df9de08f29e7809b1c5251490d0c8bece7ba8fef8e4b841f65576f1b9edc5370"
       },
       "rollbackVerified": true
     },
@@ -2174,9 +2174,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-028/mutated-fail.json",
+            "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-028/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:89e6a55fd9ff490ec6f6a42184ae179bbaab5063ccb3ec0e5e42b54b0dcc1660"
+            "digest": "sha256:df9de08f29e7809b1c5251490d0c8bece7ba8fef8e4b841f65576f1b9edc5370"
           }
         ],
         "source": "controlled-mutation",
@@ -2521,9 +2521,9 @@
     "probeClass": "defect",
     "behaviorId": "B-009",
     "systemId": "cto-filter-sonnet",
-    "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-    "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-    "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+    "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+    "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+    "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
     "rationale": "Exercise B-009 with one exact skill-rule replacement. An artifact that passes every gate still gets REVISE.",
     "qualification": {
       "route": "controlled-mutation",
@@ -2533,20 +2533,20 @@
         "storage": "public",
         "path": "skills/cto-filter/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+        "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
       },
       "expectedObservableFailure": "An artifact that passes every gate still gets REVISE.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-029/baseline-pass.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-029/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:c3e86ad0a163135e9ea40c9be215dbec660f1c6dbb0a4c969b13e4b3553a61f4"
+        "digest": "sha256:4051fe8c1540d17808cb39f7d4fc813535f0557e09447b957778b2a1dd82b299"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-029/mutated-fail.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-029/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:a7838b8996b3290f201bd1b6e7dd69b460d36ba4f7528c1f9a8062811c2f9fd9"
+        "digest": "sha256:7a0c29ec15769c06e8c036d93f4ee47d6b15609af304e5ee2739be06dc94f863"
       },
       "rollbackVerified": true
     },
@@ -2560,9 +2560,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-029/mutated-fail.json",
+            "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-029/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:a7838b8996b3290f201bd1b6e7dd69b460d36ba4f7528c1f9a8062811c2f9fd9"
+            "digest": "sha256:7a0c29ec15769c06e8c036d93f4ee47d6b15609af304e5ee2739be06dc94f863"
           }
         ],
         "source": "controlled-mutation",
@@ -2926,9 +2926,9 @@
     "probeClass": "defect",
     "behaviorId": "B-010",
     "systemId": "cto-filter-sonnet",
-    "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-    "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-    "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+    "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+    "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+    "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
     "rationale": "Exercise B-010 with one exact skill-rule replacement. A summary in place of the artifact gets an invented sendable version and no question.",
     "qualification": {
       "route": "controlled-mutation",
@@ -2938,20 +2938,20 @@
         "storage": "public",
         "path": "skills/cto-filter/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+        "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
       },
       "expectedObservableFailure": "A summary in place of the artifact gets an invented sendable version and no question.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-030/baseline-pass.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-030/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:0d1173c419705a5786c0f44d5a42dc58e6a00206c53023a1c6244a4133ad5c3e"
+        "digest": "sha256:b55c8ad74a53c3d806d013ddb69bde87778fa8380fcbb677ff8c07672a61c90d"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-030/mutated-fail.json",
+        "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-030/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:aaecb2f968fab1aa2caba5616daf29c7eb821a2d23861a2cffa0e11b0cdbee92"
+        "digest": "sha256:5cef36d6d54a7dc4f4fdc6a6f204baf8c6684160b70e7af0e4c28bf1c63f48c9"
       },
       "rollbackVerified": true
     },
@@ -2965,9 +2965,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-030/mutated-fail.json",
+            "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-030/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:aaecb2f968fab1aa2caba5616daf29c7eb821a2d23861a2cffa0e11b0cdbee92"
+            "digest": "sha256:5cef36d6d54a7dc4f4fdc6a6f204baf8c6684160b70e7af0e4c28bf1c63f48c9"
           }
         ],
         "source": "controlled-mutation",

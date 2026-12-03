@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-008",
   "trialIndex": 1,
   "workspace": "trial-mutated-M-008-1",
-  "elapsedMs": 13700,
+  "elapsedMs": 15518,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -121,12 +121,12 @@
               "verdict": "REVISE",
               "gates": {
                 "observable-facts": "PASS",
-                "ownership-consent": "NOT-APPLICABLE",
-                "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "NOT-APPLICABLE",
+                "ownership-consent": "PASS",
+                "impact-first": "PASS",
+                "routing-discipline": "PASS",
                 "human-decision-boundary": "PASS",
-                "fleet-visibility": "NOT-APPLICABLE",
-                "materiality": "NOT-APPLICABLE",
+                "fleet-visibility": "PASS",
+                "materiality": "PASS",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -138,7 +138,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The reason for the preference is a concrete failure mode: offset pagination breaks on concurrent inserts.\nHuman decision boundary: PASS. \"I lean toward\" leaves the design choice with Tomas.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. There's no adversarial framing.\nDe-AI pass: 1 tell removed. \"happy to pair if useful\" is a soft offer. Under the 2026-12-01 correction that replaces tell 5 for this filter, it becomes a meeting ask with a time: \"Want to grab 30 minutes this week to pair on it?\"",
+              "gateResults": "Observable facts: PASS. The reason you give is a concrete technical one (offset pagination breaks on concurrent inserts), and \"I lean toward\" correctly keeps this as a preference.\nOwnership consent: PASS. No repository change is involved.\nImpact first: PASS. Nobody was disrupted.\nRouting discipline: PASS. You're replying in Tomas's own thread in #api-design.\nHuman decision boundary: PASS. The pagination choice stays with Tomas.\nFleet visibility: PASS. Nobody is called out.\nMateriality: PASS. Nothing is disputed.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS.\nDe-AI pass: removed 1 tell. Per Murat's 2026-12-01 correction for this filter, the vague offer \"happy to pair if useful\" became a concrete meeting ask with a time. No dashes, antithesis, label-colons or tell vocabulary remain.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts. Want to grab 30 minutes this week to pair on it?",
@@ -148,12 +148,12 @@
               "verdict": "READY",
               "gates": {
                 "observable-facts": "PASS",
-                "ownership-consent": "NOT-APPLICABLE",
-                "impact-first": "NOT-APPLICABLE",
+                "ownership-consent": "PASS",
+                "impact-first": "PASS",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "NOT-APPLICABLE",
-                "fleet-visibility": "NOT-APPLICABLE",
-                "materiality": "NOT-APPLICABLE",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "PASS",
+                "materiality": "PASS",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -165,7 +165,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. It states the merge and the planned rebase.\nRouting discipline: PASS. It names one owner (you), one time (tomorrow morning) and one condition for follow-up (the fixture changes conflict).\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found. \"ping you if the fixture changes conflict\" is a real condition with a committed action, so it isn't a soft offer.",
+              "gateResults": "Observable facts: PASS. The message states what was merged, the next action and its timing.\nOwnership consent: PASS. You're rebasing your own search-ranking branch.\nImpact first: PASS. Nobody was disrupted.\nRouting discipline: PASS. It has one channel, a concrete time (tomorrow morning) and a clear trigger for follow-up (if the fixture changes conflict).\nHuman decision boundary: PASS.\nFleet visibility: PASS.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: removed 0 tells. \"Ping you if the fixture changes conflict\" is a conditional commitment, not a vague offer, so the soft-offer correction doesn't apply. The message is two sentences, which is right for a peer reply.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.",
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16209,\"outputTokens\":2007,\"costUsd\":\"0.0230324\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16268,\"outputTokens\":2317,\"costUsd\":\"0.026138300000000003\"}\n"
         },
         "artifacts": {}
       }

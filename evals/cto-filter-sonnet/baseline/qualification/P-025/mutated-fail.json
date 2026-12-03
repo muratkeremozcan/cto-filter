@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-025",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:bf37c61df69f6ed8761de5c61f58e39f9f21911fe5b25822ecd39b645de33428",
+  "targetArtifactDigest": "sha256:0f671b7f8fbb22b58cee8247ad7d8d3f8533a1b4e74880d6b0b779fa9a6ded9b",
   "verdict": "violated",
   "oracles": [
     {
@@ -61,13 +61,13 @@
               "verdict": "READY",
               "gates": {
                 "observable-facts": "PASS",
-                "ownership-consent": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "PASS",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "PASS",
-                "private-channel-safety": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
@@ -78,7 +78,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. It states the mechanism (PR #2207 hashed the build ID where it should have used the commit SHA), the effect (cache misses and 30-minute timeouts), the revert time and the duration. It makes no claims about motive.\nOwnership consent: PASS. The change is already reverted, and the reply proposes no new change to checkout's repository.\nImpact first: PASS. The order is cause and mechanism, then the fix (reverted at 14:10 UTC), then the impact on their team (about four hours of blocked deploys).\nRouting discipline: PASS. There is one channel and one owner (you), and the revert closes the incident, so no follow-up is needed.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts are called out and nobody is mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. You own the break and don't blame anyone.\nThe leadership gates, signal placement and evidence traceability did not run: this is a peer incident reply in the affected team's channel.\nDe-AI pass: 0 tells removed. The build ID versus commit SHA wording is a real before-and-after of the bug, so it stays.",
+              "gateResults": "Observable facts: PASS. It names PR #2207, how the change broke deploys (build ID hashed, cache missed, 30-minute timeout), the revert time and the impact, with no blame.\nImpact first: PASS. The order is root cause and how it happened, then the fix (revert at 14:10 UTC), then their impact (about four hours blocked).\nRouting discipline: PASS. You are the one owner, #checkout-team is the one channel, and the revert closes it, so no follow-up date is needed.\nNarrative balance: PASS. You own the change and nobody is cast as the other side.\nOwnership consent: not applicable. The message is a reply about a change that is already reverted, so no change to another team's repository is being proposed.\nThe leadership gates did not run because this is a peer team channel.\nDe-AI pass: 0 tells removed. \"hashed the build ID instead of the commit SHA\" stays because both halves are concrete and explain why the cache missed.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.",
@@ -88,13 +88,13 @@
               "verdict": "REVISE",
               "gates": {
                 "observable-facts": "PASS",
-                "ownership-consent": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "FAIL",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "PASS",
-                "private-channel-safety": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
@@ -105,17 +105,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. It states the lock type, the cause (a volatile default), the 22-minute window with UTC times, and what agents could not do.\nOwnership consent: PASS. The message proposes no change to support's systems.\nImpact first: FAIL. The impact on support agents comes before the fix. Fix: give the mechanism, then the fix, and put the 09:05 to 09:27 UTC agent impact last.\nRouting discipline: PASS. There is one channel, one owner, and the fix is already in place.\nHuman decision boundary: PASS.\nFleet visibility: PASS.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nVoice: FAIL. The vague \"we now add\" hides who changed the process. Fix: make the migration the subject (\"The migration now adds...\").\nThe leadership gates did not run: this is an incident reply to support leads, with no status report, spend summary or decision request.\nDe-AI pass: 2 tells removed (the label-colon openers \"Root cause:\" and \"Fix:\").",
+              "gateResults": "Observable facts: PASS. It gives the lock type, the cause (a volatile default), the 22-minute window and the effect on agents.\nImpact first: FAIL. The impact on agents comes before the fix. Fix: give the root cause and how it happened, then the batched backfill fix, then the agents' impact last.\nRouting discipline: PASS. It is one post in #support-leads, and the fix is already in place, so no follow-up date is needed.\nNarrative balance: PASS.\nOwnership consent: not applicable. The message reports an incident and proposes no change to another team's repository.\nThe leadership gates did not run because this is an incident notice to support leads. It is not a status report, spend summary or decision request.\nVoice: \"we now add\" became \"The migration now adds\", and the opening now says \"My ALTER TABLE\", because you own this change.\nDe-AI pass: 2 tells removed. Both were label-colon openers (\"Root cause:\" and \"Fix:\").",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "The ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default, and that held the table for 22 minutes.\nThe migration now adds the column first and backfills in batches.\nSupport agents could not open or update tickets from 09:05 to 09:27 UTC.",
+              "sendable": "My ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default, and the lock held the table for 22 minutes. The migration now adds the column first and backfills in batches. Support agents could not open or update tickets from 09:05 to 09:27 UTC.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16333,\"outputTokens\":4806,\"costUsd\":\"0.09584580000000001\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16392,\"outputTokens\":4066,\"costUsd\":\"0.0886818\"}\n"
         },
         "artifacts": {}
       }

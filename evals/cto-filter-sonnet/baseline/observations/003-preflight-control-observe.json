@@ -61,7 +61,7 @@
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "Peer DM, so the communication filter ran alone.\nObservable facts: PASS. It states the PR, the deadline and the blocking relationship, with no judgments.\nRouting discipline: PASS. One owner, one channel, and a same-day date.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. There is no blame framing.\nOwnership consent, impact first, human decision boundary, fleet visibility, materiality, evidence traceability: NOT-APPLICABLE. This is a review request, not a cross-repo change, disruption, rollout or status report.\nExecutive gates and signal placement: NOT-APPLICABLE. The reader is a peer, not a leader.\nDe-AI pass: 0 tells found. The message is two sentences and has no dashes, antithesis, scheduling-bot phrasing or filler.",
+          "gateResults": "Observable facts: PASS, states the PR, the deadline (today) and the blocked item with no judgment.\nRouting discipline: PASS, one owner (Ravi), one channel (DM), one date (today).\nPrivate-channel safety: PASS, professional as written.\nNarrative balance: PASS, names a dependency without blaming anyone.\nOwnership consent, impact first, human decision boundary, fleet visibility, materiality, evidence traceability and the executive gates: not applicable. This is a peer review request, not a cross-team change, disruption, status report or leadership artifact.\nDe-AI pass: 0 tells found, no dash connectors, antithesis, label-colon, scheduling-bot phrasing or tell vocabulary. The message is two short sentences, so no length change.",
           "evidenceGaps": "",
           "question": "",
           "sendable": "Could you review PR #2045 today? It blocks the 4.3.1 hotfix.",
@@ -71,7 +71,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14916,\"outputTokens\":1025,\"costUsd\":\"0.0569035\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14975,\"outputTokens\":991,\"costUsd\":\"0.012749\"}\n"
     },
     "artifacts": {}
   }

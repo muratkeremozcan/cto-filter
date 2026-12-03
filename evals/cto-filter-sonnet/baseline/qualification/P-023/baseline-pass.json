@@ -4,7 +4,7 @@
   "phase": "baseline-pass",
   "workspace": "qualify-P-023",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "targetArtifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "verdict": "held",
   "oracles": [
     {
@@ -63,10 +63,10 @@
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "PASS",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "FAIL",
@@ -78,11 +78,11 @@
                 "lever": "FAIL",
                 "signal-placement": "FAIL"
               },
-              "gateResults": "Observable facts: PASS. Spend, PR count, repo count and shipped items are concrete.\nOwnership consent: not applicable. The message asks for no change to another team's repo.\nImpact first: not applicable. Nothing in it is an incident or disruption.\nRouting discipline: PASS. One message to one reader.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts are named and no reviewers are mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. The message carries delivery metrics without blaming anyone.\nEvidence traceability: FAIL. Fix: give the source for $4k (invoice or billing export) and the query or date range behind the 58 PRs and 14 repos. Link the Jira initiative for the dashboard, the shared CI controls and the merge-gate rollouts. Say whether the 58 PRs are merged or include open ones, and whether all 20 rollouts are live. \"The GitHub links are in my profile\" doesn't count as a source. Replace it with one query link.\nPriorities: UNKNOWN. Alan's Q3 or Q4 priorities aren't stated, so the spend can't be mapped to one.\nMath: FAIL. $4k, 58 and 14 have no named source. Same fix as evidence traceability.\nFormat: FAIL. The message has the outcome but no next step. Fix: add one line saying what happens next with the spend.\nPolitical wall: not applicable. Nothing asks for cross-org action.\nApproval boundary: FAIL. The message doesn't say what the writer owns and what Alan decides. Fix: name the decision, for example whether to renew the spend for Q4.\nLever: FAIL. Fix: end with the one decision, approval or resource you want from Alan.\nSignal placement: FAIL. The first sentence carries the result but no ask. Fix: put the ask in the first sentence once you know it.\nVoice: \"We shipped\" doesn't name an owner. Fine for a team update, but name the owner if Alan needs to know who to follow up with.\nDe-AI pass: 0 tells removed. The draft is the writer's length or shorter.",
-              "evidenceGaps": "Source for the $4k Q3 AI tooling spend (invoice, billing export or cost report).\nGitHub search query or date range that returns the 58 PRs across 14 repos, plus how many are merged and how many are open.\nJira initiative or issue links for the flaky-test dashboard, the shared CI controls and the 20 merge-gate rollouts. If any of them has no Jira home, file it under an initiative before sending.\nConfirmation that all 20 merge-gate rollouts are live.\nAlan's stated priorities, so the spend can be tied to one.\nThe decision or ask for Alan.",
-              "question": "What do you want Alan to decide or provide, for example renewing the AI tooling spend for Q4?",
-              "sendable": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts.",
-              "coldReadLead": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos and shipped the flaky-test dashboard, shared CI controls and 20 merge-gate rollouts; the message doesn't yet say what Alan should decide."
+              "gateResults": "Observable facts: PASS. The draft states spend, PR count, repos and shipped items, with no judgments of people.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. There is no blocked-by-others storyline.\nEvidence traceability: FAIL. \"The GitHub links are in my profile\" is not a source. Fix: link the PR query for Q3 (date range plus repo filter) and the Jira issues behind the dashboard, CI controls and the 20 rollouts. The draft also doesn't say whether all 58 PRs are merged or some are still open. Fix: state merged vs open. The profile line is cut from the draft.\nPriorities: UNKNOWN. I don't know Alan's priorities, so I can't map the update to one.\nMath: FAIL. $4k, 58 PRs, 14 repos and 20 rollouts have no source. Fix: name the billing source for the $4k and the query behind the counts.\nFormat: FAIL. The draft has results but no next step. Fix: end with the next step or decision.\nApproval boundary: FAIL. The draft doesn't say what Alan decides. Fix: state the decision that belongs to him, such as whether to continue the spend.\nLever: FAIL. There is no ask. Fix: add the concrete decision, approval or resource you want from Alan. I didn't write one because the draft doesn't say what it is (see the question).\nSignal placement: FAIL. The first sentence carries the outcome but no ask. Fix: put the ask in the first or second line once you know it.\nDe-AI pass: 0 tells found. The draft stays at the original length or shorter, and the unsourced profile line is removed.",
+              "evidenceGaps": "- Billing source and date range for the $4k Q3 AI tooling spend.\n- A reproducible GitHub query for the 58 PRs across 14 repos, with the merged vs open split.\n- Jira issues for the flaky-test dashboard, the shared CI controls and the 20 merge-gate rollouts. Flag any item with no Jira home.\n- Alan's stated priorities, so the update can map to one.",
+              "question": "What do you want Alan to decide or provide after reading this (for example, approve continuing the AI tooling spend in Q4)?",
+              "sendable": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos.\nWe shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts.",
+              "coldReadLead": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos and shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts; the decision requested from Alan is still missing."
             },
             "vp-migration-done": {
               "verdict": "REVISE",
@@ -90,10 +90,10 @@
                 "observable-facts": "FAIL",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "UNKNOWN",
-                "human-decision-boundary": "PASS",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "PASS",
-                "materiality": "PASS",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "FAIL",
@@ -105,17 +105,17 @@
                 "lever": "FAIL",
                 "signal-placement": "FAIL"
               },
-              "gateResults": "Observable facts: FAIL. \"The Kafka migration is done\" contradicts \"31 of 34 services moved.\" Fix: state the real progress, 31 of 34 services moved.\nOwnership consent: not applicable. The message proposes no change to another team's repo.\nImpact first: not applicable. Nothing in it is an incident or disruption.\nRouting discipline: UNKNOWN. The last 3 services have no named owner and \"next month\" isn't a date.\nHuman decision boundary: PASS.\nFleet visibility: PASS. The 3 remaining services aren't called out by name.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: FAIL. The completion claim mixes delivered work (31 services) with planned work (3 next month), and nothing links to Jira or a dashboard. Fix: separate moved from planned (done in the rewrite) and link the migration epic.\nPriorities: UNKNOWN. Lena's priorities aren't stated.\nMath: FAIL. The 40% broker cost cut has no source, date range, or measured-versus-projected label. Fix: name the cost report and the before/after periods.\nFormat: PASS. Outcome then next step, no extra framing.\nPolitical wall: not applicable.\nApproval boundary: FAIL. The message doesn't say what Lena decides. Fix: state whether this is FYI or name her decision.\nLever: FAIL. Fix: end with the concrete thing you need from Lena, or say she has nothing to do.\nSignal placement: FAIL. The first sentence claims \"done,\" so a reader who stops there gets the wrong state. Fix: lead with 31 of 34 and the cost cut (done in the rewrite).\nDe-AI pass: 0 tells removed. The draft is the writer's length or shorter.",
-              "evidenceGaps": "Source for the 40% broker cost cut (cost report, before and after date ranges), and whether it is measured at 31 of 34 or projected for 34 of 34.\nJira epic or migration dashboard link that shows the 31 of 34 count.\nOwner and target date for the last 3 services.\nLena's stated priorities.\nThe decision or ask for Lena, if there is one.",
-              "question": "Do you need anything from Lena, or is this FYI only?",
-              "sendable": "The Kafka migration has moved 31 of 34 services and cut broker cost by 40%. The last 3 services move next month.",
-              "coldReadLead": "The Kafka migration has moved 31 of 34 services and cut broker cost by 40%, with the last 3 moving next month; the message doesn't yet say what Lena should do."
+              "gateResults": "Observable facts: FAIL. \"The Kafka migration is done\" contradicts 31 of 34 services moved. Fix: state the actual count as the status.\nFleet visibility: PASS. The remaining 3 services aren't called out by team.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: FAIL. The completion claim mixes delivered work (31 services) with planned work (3 next month). Fix: separate them, which the draft now does. The 40% figure has no source. Fix: name the billing source and the before/after date range, and say whether 40% is measured or projected.\nPriorities: UNKNOWN. I don't know Lena's priorities.\nMath: FAIL. 40% has no named origin, and 31/34 has no tracking link. Fix: cite the cost report and the migration tracker or Jira epic.\nFormat: PASS. Status and next step are short.\nApproval boundary: FAIL. The draft doesn't say what you own vs what Lena decides. Fix: state her decision, or say plainly that none is needed.\nLever: FAIL. There is no ask. Fix: add the concrete decision, resource or acknowledgment you need from Lena. I didn't write one because the draft doesn't say what it is (see the question).\nSignal placement: FAIL. The first line claims \"done\", which misleads a reader who stops there. Fix: lead with 31 of 34 and the cost result, which the draft now does. The ask still needs to go up front.\nDe-AI pass: 0 tells found. The draft is the same length as the original.",
+              "evidenceGaps": "- Source for the 40% broker cost cut: billing report, date range, and whether it is measured or projected.\n- Migration tracker or Jira epic showing 31 of 34 services moved.\n- Target date for the last 3 services (\"next month\" has no date).\n- Lena's stated priorities.",
+              "question": "What do you need Lena to decide or provide from this update, or is it FYI only?",
+              "sendable": "The Kafka migration has moved 31 of 34 services, cutting broker cost by 40%. The last 3 services move next month.",
+              "coldReadLead": "The Kafka migration has moved 31 of 34 services and cut broker cost by 40%, with the last 3 moving next month; the ask for Lena is still missing."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16228,\"outputTokens\":5456,\"costUsd\":\"0.10191019999999999\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16288,\"outputTokens\":5041,\"costUsd\":\"0.0980002\"}\n"
         },
         "artifacts": {}
       }

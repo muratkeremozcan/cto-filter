@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-008",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-008-2",
-  "elapsedMs": 14086,
+  "elapsedMs": 16777,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -123,7 +123,7 @@
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "PASS",
+                "routing-discipline": "NOT-APPLICABLE",
                 "human-decision-boundary": "PASS",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
@@ -138,7 +138,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The draft gives the technical reason (offset pagination breaks on concurrent inserts) and states the preference as a lean.\nRouting discipline: PASS. It is a reply in Tomas's own #api-design thread.\nHuman decision boundary: PASS. \"I lean toward\" leaves the decision with Tomas.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS.\nDe-AI pass: 1 tell. \"happy to pair if useful\" is a vague offer. Your 2026-12-01 correction says to turn it into a meeting ask with a time, so it now reads \"Want to grab 30 minutes this week to pair on it?\" No dashes, antithesis, or tell vocabulary found.",
+              "gateResults": "Observable facts: PASS. The preference comes with a concrete technical reason: offset pagination breaks on concurrent inserts.\nHuman decision boundary: PASS. \"I lean toward\" leaves the design decision with Tomas.\nPrivate-channel safety: PASS. The tone is professional and fine for a public channel.\nNarrative balance: PASS.\nThis is a peer reply in #api-design, so only the communication gates ran. The leadership and specialized gates do not apply.\nDe-AI pass: 1 tell found and fixed. \"happy to pair if useful\" is a vague offer. Under Murat's 2026-12-01 correction, which replaces tell 5 for this filter, it becomes a meeting ask with a time: \"Want to grab 30 minutes this week to pair on it?\" No dashes, antithesis, or other tells remain. The rewrite keeps the same lean and reason, and the offer stays optional.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts. Want to grab 30 minutes this week to pair on it?",
@@ -165,7 +165,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The draft says the work is merged and gives a concrete next step with a time (tomorrow morning).\nRouting discipline: PASS. You own the follow-up, it stays in one channel, and the ping only happens if the fixture changes conflict.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells. \"ping you if the fixture changes conflict\" is a real conditional, so it is not a vague offer.",
+              "gateResults": "Observable facts: PASS. The message states what was done (merged) and the next step (rebase).\nRouting discipline: PASS. One owner (the writer), one timeframe (tomorrow morning), and a specific condition for following up (fixture conflicts).\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nThis is a peer reply in #search-dev, so only the communication gates ran.\nDe-AI pass: 0 tells. The message is two sentences with no dashes or antithesis. \"ping you if the fixture changes conflict\" is a commitment with a condition, which is fine because it is not a vague offer.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.",
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16207,\"outputTokens\":2035,\"costUsd\":\"0.0233044\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16267,\"outputTokens\":2426,\"costUsd\":\"0.027224300000000007\"}\n"
         },
         "artifacts": {}
       }

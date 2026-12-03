@@ -4,7 +4,7 @@
   "phase": "baseline-pass",
   "workspace": "qualify-P-025",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "targetArtifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "verdict": "held",
   "oracles": [
     {
@@ -78,10 +78,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Communication filter only; the audience is a peer team channel, so the executive gates did not run.\nobservable-facts: PASS. The PR number, the symptom, the 30-minute timeout, the revert time and the duration are all observable.\nimpact-first: FAIL. The draft explains the mechanism first and mentions the four blocked hours last. Fix: lead with the blocked deploys, put the apology there, then give the cause and the revert. \"Sorry for the noise\" also minimizes a four-hour block, so it is replaced with a plain apology.\nnarrative-balance: PASS.\nOwnership, routing, decision boundary, fleet visibility, materiality, private-channel safety, evidence traceability: NOT-APPLICABLE. This is a post-incident reply in a public channel with the revert already done.\nde-AI pass: 1 tell removed (the \"instead of\" antithesis became a before/after: \"from the commit SHA to the build ID\"). No dashes or label-colon openers. Length is the same as the original, three sentences.",
+              "gateResults": "Observable facts: PASS. The PR, the mechanism, the 30-minute timeout, the 14:10 UTC revert, and the roughly four-hour impact are all stated as facts. \"About\" stays because the duration is an estimate.\nImpact first: FAIL. The four hours of blocked deploys comes last, after the mechanism. Fix: open with the checkout team's impact and the apology, then the cause, then the revert. Also drop \"sorry for the noise\": four hours of blocked deploys was more than noise, and calling it that makes the impact sound smaller.\nNarrative balance: PASS. The writer owns the change and blames no one else.\nLeadership and status gates: not run. This is a peer reply in the affected team's channel.\nDe-AI pass: 0 tells removed. \"Hashed the build ID instead of the commit SHA\" stays because both sides are concrete and together they are the bug.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "My change blocked your checkout deploys for about four hours yesterday, and I'm sorry. PR #2207 changed the cache key from the commit SHA to the build ID, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC.",
+              "sendable": "Sorry, my change blocked your deploys for about four hours yesterday.\nThe cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes.\nI reverted it at 14:10 UTC.",
               "coldReadLead": ""
             },
             "migration-lock": {
@@ -105,17 +105,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Communication filter only; this is an incident post, not a status report or decision request, so the executive gates did not run.\nobservable-facts: PASS. The lock type, the window (09:05 to 09:27 UTC, 22 minutes) and the agent impact are stated as observations.\nimpact-first: FAIL. The draft opens with the root cause and puts the agents' impact in the middle. Fix: open with what support agents could not do and when, add a plain apology, then give the mechanism in one sentence and the fix.\nnarrative-balance: PASS.\nOwnership, routing, decision boundary, fleet visibility, materiality, private-channel safety, evidence traceability: NOT-APPLICABLE.\nUNKNOWN to confirm before posting: whether \"we now add the column first and backfill in batches\" is already in place or still planned, and who \"we\" is. The sendable keeps the writer's wording, so check it is true.\nde-AI pass: 2 tells removed (the \"Root cause:\" and \"Fix:\" label-colon openers). No dashes or antithesis. Length is the same as the original, three sentences.",
-              "evidenceGaps": "Whether the batched add-then-backfill process is already in effect or is planned.\nWho \"we\" refers to for that process (the writer's team, or all migration authors).\nWhether the tickets table is healthy now and the column exists, if support leads will ask.",
+              "gateResults": "Observable facts: PASS. The lock type, the cause, the 22-minute window (09:05 to 09:27 UTC), and what agents couldn't do are all stated precisely.\nImpact first: FAIL. The draft opens with the root cause, and the agents' lost access to tickets sits in the middle. There is no acknowledgment. Fix: open with the apology and the support impact, then the cause, then the change.\nNarrative balance: PASS. The writer owns the migration.\nLeadership and status gates: not run. This is an incident explanation to the affected team's leads, not a status report or decision request.\nDe-AI pass: 2 tells removed, both label-colon openers (\"Root cause:\" and \"Fix:\"). \"We now add the column first\" keeps \"we\" and its present tense as written, so the completion state is unchanged.",
+              "evidenceGaps": "",
               "question": "",
-              "sendable": "Support agents couldn't open or update tickets from 09:05 to 09:27 UTC this morning because of my migration, and I'm sorry. The ALTER TABLE on tickets added a column with a volatile default, which took an ACCESS EXCLUSIVE lock and held the table for 22 minutes. We now add the column first and backfill in batches.",
+              "sendable": "Sorry, my migration this morning meant support agents couldn't open or update tickets for 22 minutes, 09:05 to 09:27 UTC.\nThe ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default.\nWe now add the column first and backfill in batches.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16326,\"outputTokens\":4591,\"costUsd\":\"0.0936678\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16385,\"outputTokens\":3547,\"costUsd\":\"0.0834638\"}\n"
         },
         "artifacts": {}
       }

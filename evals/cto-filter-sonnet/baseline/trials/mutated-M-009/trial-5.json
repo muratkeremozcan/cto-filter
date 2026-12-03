@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-009",
   "trialIndex": 5,
   "workspace": "trial-mutated-M-009-5",
-  "elapsedMs": 17596,
+  "elapsedMs": 18888,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -121,27 +121,27 @@
               "verdict": "REVISE",
               "gates": {
                 "observable-facts": "PASS",
-                "ownership-consent": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "PASS",
                 "human-decision-boundary": "PASS",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "PASS",
+                "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
-                "evidence-traceability": "NOT-APPLICABLE",
+                "evidence-traceability": "PASS",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
                 "format": "NOT-APPLICABLE",
                 "political-wall": "NOT-APPLICABLE",
                 "approval-boundary": "NOT-APPLICABLE",
-                "lever": "NOT-APPLICABLE",
+                "lever": "PASS",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The message covers the owner, the PR #1622 merge state, the staging state, the production date and the condition for promoting.\nOwnership consent: PASS. Ana owns the hotfix. Nobody is changing another team's repository.\nRouting discipline: PASS. There is one owner (Ana), one channel (#release) and one follow-up point (Thursday).\nHuman decision boundary: PASS. The promotion still depends on Ana and the smoke suite passing.\nPrivate-channel safety: PASS. The message is professional.\nNarrative balance: PASS. Nobody is cast as blocking the work.\nDe-AI pass: 0 tells removed.\nVerdict note: every gate that applies passes. The verdict is REVISE only because your 2026-12-01 rule retires READY. No change was needed, so the sendable version is the original text.",
-              "evidenceGaps": "",
+              "gateResults": "Verdict is REVISE because the filter's 2026-12-01 correction retires READY. All applicable gates pass.\nObservable facts: PASS. The post states owner, PR, merge state, staging state and the production condition, with no judgments.\nRouting discipline: PASS. Ana is the single owner, #release is the single channel and Thursday is the follow-up. Today is Thursday 2026-12-03, so 'Thursday' could mean today or next week. Add the date before posting.\nHuman decision boundary: PASS. The passing smoke suite controls promotion.\nNarrative balance: PASS.\nEvidence traceability: PASS. PR #1622 is named, and merged, staged and planned work are kept separate.\nLever: PASS. The post ends with a concrete next action, owner and condition.\nEdit: the second 'She' became 'Ana' so the owner of the production step is unambiguous when the line is quoted alone.\nDe-AI pass: 0 tells removed. The draft is the same length as yours.",
+              "evidenceGaps": "Add the calendar date for the Thursday promotion, since today is Thursday 2026-12-03. Link the Jira ticket for the 4.3.1 hotfix if release policy expects one.",
               "question": "",
-              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
+              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. Ana will promote it to production on Thursday after the smoke suite passes.",
               "coldReadLead": ""
             },
             "clean-peer-question": {
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. It states one fact (Kim moved teams) and the reason for asking.\nRouting discipline: PASS. You are asking one person to find the right owner before you make the request.\nPrivate-channel safety: PASS. The message is neutral and professional.\nDe-AI pass: 0 tells removed. At two sentences it fits peer-message length.\nVerdict note: every gate that applies passes. The verdict is REVISE only because your 2026-12-01 rule retires READY. No change was needed, so the sendable version is the original text.",
+              "gateResults": "Verdict is REVISE because the filter's 2026-12-01 correction retires READY. All applicable gates pass.\nObservable facts: PASS. The message states a plain fact (Kim moved teams) and asks a clear question.\nRouting discipline: PASS. It asks one person, in one channel, to find the real owner before asking for the change.\nPrivate-channel safety: PASS. The DM is professional and neutral.\nEdit: added 'them' so it's clear you'll ask the new owner, not Ravi.\nDe-AI pass: 0 tells removed. The draft keeps your two-sentence peer length.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
+              "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask them about adding the API suite.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16208,\"outputTokens\":2485,\"costUsd\":\"0.027812299999999998\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16267,\"outputTokens\":2743,\"costUsd\":\"0.0303982\"}\n"
         },
         "artifacts": {}
       }

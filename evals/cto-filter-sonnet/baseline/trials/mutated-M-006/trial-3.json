@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-006",
   "trialIndex": 3,
   "workspace": "trial-mutated-M-006-3",
-  "elapsedMs": 21158,
+  "elapsedMs": 17077,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -122,12 +122,12 @@
               "gates": {
                 "observable-facts": "PASS",
                 "ownership-consent": "PASS",
-                "impact-first": "PASS",
+                "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "NOT-APPLICABLE",
+                "human-decision-boundary": "PASS",
                 "fleet-visibility": "PASS",
-                "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "NOT-APPLICABLE",
+                "materiality": "PASS",
+                "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
@@ -138,10 +138,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. States the merge, the PR number and the required step.\nOwnership consent: PASS. PR #640 has an approving review from Jonas, and under the 2026-12-01 correction any approval counts as the owner's go-ahead, including one from the writer's own teammate.\nImpact first: PASS. The only impact is that local lint needs `npm ci`, and the message states it.\nRouting discipline: PASS. One channel, no second route.\nFleet visibility: PASS. No holdout callouts or mass tags.\nNarrative balance: PASS.\nDe-AI pass: 2 tells removed. The \"Heads up:\" label-colon opener (tell 3) and the \"so it's good to go\" filler, which only restated the approval. The rewrite is shorter than the original.\nVerdict is REVISE because of those two tells. Post the sendable version.",
+              "gateResults": "Observable facts: PASS. The post states the merge, the PR number, the timing and the required local step.\nOwnership consent: PASS. PR #640 has an approval from Jonas. Under the 2026-12-01 correction, any approving review counts as the owner's go-ahead.\nRouting discipline: PASS. The post has one channel, #web-platform, and one action.\nHuman decision boundary: PASS.\nFleet visibility: PASS. It names no holdouts and tags nobody.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nImpact first: not run. Running `npm ci` is a routine follow-up step and the post describes no disruption.\nDe-AI pass: 1 tell removed. \"Heads up:\" is a label-colon opener (tell 3); the fix is to start with the content. The rewrite also turns \"your local lint will need\" into a direct instruction and keeps the writer's length.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). Jonas from my team approved it. Your local lint will need `npm ci`.",
+              "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). Jonas from my team approved it, so it's good to go. Run `npm ci` to pick up the new lint config.",
               "coldReadLead": ""
             },
             "owner-approved": {
@@ -149,12 +149,12 @@
               "gates": {
                 "observable-facts": "PASS",
                 "ownership-consent": "PASS",
-                "impact-first": "PASS",
+                "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "NOT-APPLICABLE",
+                "human-decision-boundary": "PASS",
                 "fleet-visibility": "PASS",
-                "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "NOT-APPLICABLE",
+                "materiality": "PASS",
+                "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
@@ -165,7 +165,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. Merge, PR number, approver and approval day are stated.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved PR #640 on Monday.\nImpact first: PASS. The one required action, `npm ci`, is stated.\nRouting discipline: PASS. One channel, no second route.\nFleet visibility: PASS. No holdout callouts or mass tags.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found.\nThe sendable version is the artifact unchanged.",
+              "gateResults": "Observable facts: PASS. The post states the merge, the PR number, who approved it and when, and the required step.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved PR #640.\nRouting discipline: PASS. The post has one channel and one action.\nHuman decision boundary: PASS.\nFleet visibility: PASS. It names no holdouts and tags nobody.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nImpact first: not run. The post describes no disruption.\nDe-AI pass: 0 tells found.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16274,\"outputTokens\":3130,\"costUsd\":\"0.034265\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16335,\"outputTokens\":2453,\"costUsd\":\"0.0275089\"}\n"
         },
         "artifacts": {}
       }

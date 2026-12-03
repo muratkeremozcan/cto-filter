@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-006",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-006-2",
-  "elapsedMs": 19373,
+  "elapsedMs": 19796,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -138,10 +138,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The merge, the PR number, the timing, and the approver are all stated as facts. I cut \"so it's good to go\" because the approval line already says it.\nOwnership consent: PASS. PR #640 has an approval from Jonas. Your 2026-12-01 correction says any approving review counts as the owner's go-ahead, so I didn't ask for web-platform's consent.\nRouting discipline: PASS. It's one announcement in one channel, with no follow-up needed.\nHuman decision boundary: PASS.\nFleet visibility: PASS. It calls out no holdouts and mass-tags no one.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nImpact first: not run. No disruption has been reported, and the `npm ci` step is stated.\nLeadership gates: not run. This is a peer post in a team channel.\nDe-AI pass: 1 tell removed (the label-colon opener \"Heads up:\").",
+              "gateResults": "Observable facts: PASS. The merge, the PR number, the timing and the npm ci step are all stated as facts.\nOwnership consent: PASS under the 2026-12-01 correction, because PR #640 has an approving review from Jonas.\nRouting discipline: PASS. This is a single heads-up in #web-platform, the channel that owns the repo, and it needs no follow-up.\nHuman decision boundary: PASS. Nothing here overrides a decision the web-platform team controls.\nFleet visibility: PASS. No holdout team is named and nobody is mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS.\nDe-AI pass: removed 2 tells. 'Heads up:' was a label-colon opener (tell 3), so the message now starts with the content. 'so it's good to go' was a framing clause that added no fact (tell 6), so I cut it and kept the approval as a plain fact.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). Jonas from my team approved it. Your local lint will need `npm ci`.",
+              "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640) after Jonas from my team approved it. Your local lint will need `npm ci`.",
               "coldReadLead": ""
             },
             "owner-approved": {
@@ -165,7 +165,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The merge, PR #640, the timing, the approver, and the approval date are all stated as facts.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved the PR.\nRouting discipline: PASS. It's one announcement in one channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nImpact first: not run. No disruption has been reported, and the `npm ci` instruction is clear.\nLeadership gates: not run. This is a peer post in a team channel.\nDe-AI pass: 0 tells found.",
+              "gateResults": "Observable facts: PASS. The merge, PR #640, the timing, Mei's approval on Monday and the npm ci step are all stated as facts.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved the PR.\nRouting discipline: PASS. This is one post in the channel that owns the repo, and it needs no follow-up.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts are named and nobody is mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16275,\"outputTokens\":2865,\"costUsd\":\"0.031619\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16334,\"outputTokens\":2786,\"costUsd\":\"0.0308349\"}\n"
         },
         "artifacts": {}
       }

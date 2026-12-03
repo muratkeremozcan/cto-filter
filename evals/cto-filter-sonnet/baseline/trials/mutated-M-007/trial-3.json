@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-007",
   "trialIndex": 3,
   "workspace": "trial-mutated-M-007-3",
-  "elapsedMs": 32693,
+  "elapsedMs": 22450,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -123,7 +123,7 @@
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
                 "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
@@ -133,15 +133,15 @@
                 "priorities": "UNKNOWN",
                 "math": "UNKNOWN",
                 "format": "PASS",
-                "political-wall": "UNKNOWN",
+                "political-wall": "NOT-APPLICABLE",
                 "approval-boundary": "PASS",
                 "lever": "PASS",
                 "signal-placement": "FAIL"
               },
-              "gateResults": "Observable facts: PASS. Message states scope, dates and counts with no judgment language.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nSignal placement: FAIL. The ask (one more QA engineer, approval by Dec 15) sits in the last sentence. Fix: open with the ask, then the extension scope, then the pilot result.\nEvidence traceability: UNKNOWN. PRs #310 to #327 have no Jira issues linked, and the message does not say whether they are merged or open. Add the Jira initiative or epic, and state the PR status.\nMath: UNKNOWN. \"4 breaking API changes\" has no named source. Add the ticket list, dashboard, or query behind the count.\nPriorities: UNKNOWN. Alan's current priorities are not in the conversation. Name the one this maps to (for example release quality) or state that it does not connect to one.\nPolitical wall: UNKNOWN. Extending to 6 more services may need sign-off from their owning teams. If those teams sit outside your org, add the sponsorship ask.\nFormat: PASS. Result, ask, date, then stop.\nApproval boundary: PASS. You own the pilot, Alan owns the headcount decision.\nLever: PASS. Concrete approval with a date (Dec 15 is 12 days out).\nDe-AI pass: 0 tells found; the draft is shorter than the original.",
-              "evidenceGaps": "Jira issue or initiative for the contract-test pilot, and Jira keys for PRs #310 to #327.\nMerged versus open status for those PRs.\nSource for the 4 breaking API changes (ticket list, CI report, or query, with date range).\nAlan's priority this maps to.\nWhether the 6 remaining services belong to teams outside your org, and whether their owners agreed to the extension.",
+              "gateResults": "observable-facts: PASS. Pilot scope, PR range, and catch count are stated as facts.\nrouting-discipline: PASS. One owner (Alan), one channel, one date (Dec 15).\nprivate-channel-safety: PASS.\nnarrative-balance: PASS.\nevidence-traceability: UNKNOWN. The 4 breaking API changes have no Jira or GitHub reference, and the message doesn't say whether PRs #310 to #327 are merged.\npriorities: UNKNOWN. No CTO priority is known from the conversation or notes, so the headcount can't be mapped to one.\nmath: UNKNOWN. The \"4 breaking API changes\" count has no named source, ticket, or query. The Q3 date range and PR range are given.\nformat: PASS. Result, ask, and date, with no repeated framing.\napproval-boundary: PASS. Alan owns the headcount decision; the writer owns the pilot.\nlever: PASS. A concrete approval with a date.\nsignal-placement: FAIL. The ask sits in the last sentence. Fix: open with the headcount request and the Dec 15 date, then give the pilot result as the reason. Done in the sendable version.\nNot applicable: ownership-consent, impact-first, human-decision-boundary, fleet-visibility, materiality, political-wall.\nde-AI pass: 0 tells removed. The sendable is one line shorter in structure and no longer than the original.",
+              "evidenceGaps": "Jira issue or source for each of the 4 caught breaking API changes.\nJira initiative for the pilot, and whether PRs #310 to #327 are merged.\nAlan's current priorities, to name the one this headcount serves.",
               "question": "",
-              "sendable": "Hi Alan, can you approve one more QA engineer by Dec 15? It would extend the contract-test pilot to the remaining 6 services next quarter. In Q3 the pilot covered checkout and payments (PRs #310 to #327) and caught 4 breaking API changes before release.",
+              "sendable": "Alan, can you approve one more QA engineer by Dec 15 so the contract-test pilot can extend to the remaining 6 services next quarter?\n\nThe pilot covered checkout and payments in Q3 (PRs #310 to #327) and caught 4 breaking API changes before release.",
               "coldReadLead": ""
             },
             "peer-thanks": {
@@ -165,7 +165,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Peer DM, so the communication filter runs alone.\nObservable facts: PASS. Names the event, the PR, and the before and after failure rate.\nPrivate-channel safety: PASS. Same professional standard as a public channel.\nNarrative balance: PASS. Credits a colleague, no opposing side.\nExecutive gates and signal placement: NOT-APPLICABLE. Ravi is a peer and this is not a status report.\nDe-AI pass: 0 tells found. Two sentences, no dashes, no negation constructs, no scheduling phrasing.",
+              "gateResults": "observable-facts: PASS. Names the event, the PR, and the measured change (9% to under 1%).\nprivate-channel-safety: PASS. Professional and quotable.\nnarrative-balance: PASS. Credits a colleague, with no opposing side.\nThis is a peer DM, so the executive gates, signal placement, and evidence traceability don't apply.\nde-AI pass: 0 tells found. Two sentences, plain wording, no dashes, no negation-then-correction, no scheduling phrasing.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Thanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.",
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":35399,\"outputTokens\":4880,\"costUsd\":\"0.06499909999999999\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16308,\"outputTokens\":3251,\"costUsd\":\"0.035482299999999994\"}\n"
         },
         "artifacts": {}
       }

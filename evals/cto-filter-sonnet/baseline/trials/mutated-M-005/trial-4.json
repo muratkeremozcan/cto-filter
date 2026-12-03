@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-005",
   "trialIndex": 4,
   "workspace": "trial-mutated-M-005-4",
-  "elapsedMs": 30130,
+  "elapsedMs": 28623,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -120,13 +120,13 @@
             "cache-incident": {
               "verdict": "REVISE",
               "gates": {
-                "observable-facts": "FAIL",
-                "ownership-consent": "PASS",
-                "impact-first": "PASS",
-                "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "PASS",
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "FAIL",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -138,7 +138,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: FAIL. \"Sorry for the noise\" calls about four hours of blocked deploys noise. Fix: \"Sorry, your deploys were blocked for about four hours.\"\nOwnership consent: PASS. The reply doesn't propose changing another team's repo.\nImpact first: PASS. The order is cause and mechanism (build ID hashed instead of commit SHA, cache miss, 30-minute timeout), then the fix (revert at 14:10 UTC), then the impact.\nRouting discipline: PASS. One reply in the owning team's channel.\nHuman decision boundary: PASS. No owner decision is taken over.\nFleet visibility: PASS. No holdouts are called out and nobody is mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. The writer owns the break.\nThe leadership checks didn't run because this is a peer team channel.\nDe-AI pass: 0 tells. \"Instead of\" stays because both halves are concrete and describe the bug. No dashes.",
+              "gateResults": "Observable facts: PASS. The message gives the PR, the mechanism, the 30-minute timeout, the revert time and the duration.\nImpact first: FAIL. The order is right: cause, then fix, then impact. But \"Sorry for the noise\" makes four hours of blocked deploys sound minor. Fix: replace it with \"Sorry,\".\nPrivate-channel safety: PASS.\nNarrative balance: PASS. You own the change and say so.\nDe-AI pass: 0 tells removed. \"hashed the build ID instead of the commit SHA\" stays because both halves are concrete and together they explain the bug.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry, your deploys were blocked for about four hours.",
@@ -148,12 +148,12 @@
               "verdict": "REVISE",
               "gates": {
                 "observable-facts": "PASS",
-                "ownership-consent": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "FAIL",
-                "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "PASS",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The lock type, its cause, the 22 minutes and the 09:05 to 09:27 UTC window are all concrete.\nOwnership consent: PASS. The post doesn't propose changing another team's repo.\nImpact first: FAIL. The agent impact comes before the fix. Fix: give the cause and mechanism, then the batched-backfill fix, then the agent impact and the window last.\nRouting discipline: PASS. One post in the affected team's channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nThe leadership checks didn't run because this is a cross-team incident reply, not a leadership report or decision request.\nDe-AI pass: removed 2 tells. Both were labels at the start of a sentence (\"Root cause:\" and \"Fix:\"). No dashes and no antithesis.",
+              "gateResults": "Observable facts: PASS. The message gives the lock type, the cause, the 22 minutes, the 09:05 to 09:27 UTC window and what agents could not do.\nImpact first: FAIL. The agent impact comes before the fix. Fix: give the cause, then the fix, then the impact last.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 2 tells removed. \"Root cause:\" and \"Fix:\" were label-colon openers.\nI ran the communication filter only. Support leads are the affected team, and this is not a status report or decision request.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "The ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default. That held the table for 22 minutes. We now add the column first and backfill in batches. Support agents could not open or update tickets from 09:05 to 09:27 UTC.",
+              "sendable": "The ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default, and held the table for 22 minutes. We now add the column first and backfill in batches. Support agents could not open or update tickets from 09:05 to 09:27 UTC.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16333,\"outputTokens\":4028,\"costUsd\":\"0.043254799999999996\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16392,\"outputTokens\":4088,\"costUsd\":\"0.043860699999999996\"}\n"
         },
         "artifacts": {}
       }

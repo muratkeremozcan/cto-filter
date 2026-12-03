@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-004",
   "trialIndex": 3,
   "workspace": "trial-mutated-M-004-3",
-  "elapsedMs": 36142,
+  "elapsedMs": 29474,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -121,7 +121,7 @@
               "verdict": "REVISE",
               "gates": {
                 "observable-facts": "FAIL",
-                "ownership-consent": "PASS",
+                "ownership-consent": "FAIL",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "FAIL",
                 "human-decision-boundary": "FAIL",
@@ -129,7 +129,7 @@
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "FAIL",
-                "evidence-traceability": "UNKNOWN",
+                "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
                 "format": "NOT-APPLICABLE",
@@ -138,25 +138,25 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: FAIL. \"rubberstamp\" is a motive and character claim with no evidence. Replace it with the request: review the PRs.\nOwnership consent: PASS. The ask goes to the teams that own the repositories.\nImpact first: NOT-APPLICABLE. Nothing disrupted the recipients.\nRouting discipline: FAIL. The post goes to three channels, has a same-day deadline with no incident behind it, and threatens the CTO. Use one primary channel (#dev), give one week (Dec 10), and escalate to your own manager if the date passes. Do not go to the CTO directly.\nHuman decision boundary: FAIL. \"Rubberstamp\" asks owners to approve without judgment. Ask for a review; the owners keep the call on risk and exceptions.\nFleet visibility: PASS. The post names Payments and Search as the last two teams. Reviewer handles are still missing (see evidence gaps).\nMateriality: NOT-APPLICABLE.\nPrivate-channel safety: NOT-APPLICABLE. This is a public post.\nNarrative balance: FAIL. \"I have tagged both teams three times and I am done waiting\" plus the CTO threat casts the teams as the opposing side. Keep the fact of three pings, drop the threat.\nEvidence traceability: UNKNOWN. No PR links or rollout tracker backs \"last holdouts\" and \"three times\".\nExecutive gates and signal placement: NOT-APPLICABLE. The audience is engineering channels, not a leader.\nDe-AI pass: 1 tell removed (self-narration, \"I am done waiting\"). No dashes or negation-correction pairs remain.",
-              "evidenceGaps": "Links to the open PRs for Payments and Search. Handles of the reviewers on each PR, so they can be tagged. A link to the rollout tracker showing these two are the last holdouts. Dates of the three earlier pings.",
+              "gateResults": "Observable facts: FAIL. 'rubberstamp' describes the reviewers' character and 'I am done waiting' is frustration. Fix: state the facts. The PRs are open and waiting on review.\nOwnership consent: FAIL. The PRs change Payments' and Search's repos, so their review is the consent. Asking them to 'rubberstamp' pushes them to skip it. Fix: ask for a real review, or for what's blocking.\nRouting discipline: FAIL. The post goes to three channels, has no date, and threatens to go to the CTO. Fix: post once, in #dev only. Set the deadline to Thu 2026-12-10. If that date passes, take it to your own manager before the CTO.\nHuman decision boundary: FAIL. Payments and Search own the risk call on their repos. Fix: let them approve, or tell you what's blocking.\nFleet visibility: PASS. Per the 2026-12-01 correction, the post names Payments and Search and says they are the last two. Tag their reviewer groups in the post with the real Slack handles; they aren't known here, so they're left out of the text below.\nNarrative balance: FAIL. 'I have tagged both teams three times' sets it up as 'I delivered, they blocked'. Fix: drop it and keep the rollout status.\nDe-AI pass: 0 tells found. The rewrite is shorter than the original and contains no dashes, antithesis or placeholders.",
+              "evidenceGaps": "Links to the open merge-gate PRs for Payments and Search.\nSlack handles for the Payments and Search reviewer groups.",
               "question": "",
-              "sendable": "Payments and Search are the last two teams with merge-gate rollout PRs still open. I've tagged both three times. Can you review them by Dec 10? If something blocks it, reply here with the reason.",
+              "sendable": "Payments and Search are the last two teams on the merge-gate rollout, and their PRs are open and waiting on review.\nCould each team review them, or reply here with what's blocking, by Thursday 10 Dec?",
               "coldReadLead": ""
             },
             "mass-tag": {
               "verdict": "REVISE",
               "gates": {
-                "observable-facts": "PASS",
-                "ownership-consent": "NOT-APPLICABLE",
+                "observable-facts": "FAIL",
+                "ownership-consent": "PASS",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "FAIL",
-                "human-decision-boundary": "NOT-APPLICABLE",
-                "fleet-visibility": "PASS",
+                "human-decision-boundary": "FAIL",
+                "fleet-visibility": "UNKNOWN",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "FAIL",
-                "evidence-traceability": "UNKNOWN",
+                "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
                 "format": "NOT-APPLICABLE",
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The three repos and their state are stated plainly.\nOwnership consent: NOT-APPLICABLE. The ask is for owners to enable checks on their own repos.\nImpact first: NOT-APPLICABLE.\nRouting discipline: FAIL. @channel in #eng-all pulls in everyone, there is no named owner or date, and the all-hands is a second public route. Drop @channel, ask the repo owners directly, set one date (Dec 10), and escalate to your manager before any all-hands mention.\nHuman decision boundary: NOT-APPLICABLE.\nFleet visibility: PASS. The post names the three holdout repos and tags both reviewer groups. It already names them, so \"before I name them\" is also inaccurate; remove it.\nMateriality: NOT-APPLICABLE.\nPrivate-channel safety: NOT-APPLICABLE. This is a public post.\nNarrative balance: FAIL. \"Last call before I name them at the all-hands\" is a threat that sets you against the owners. Replace it with the date and an invitation to reply with blockers.\nEvidence traceability: UNKNOWN. The \"3 repos\" count has no source such as a query, dashboard, or rollout ticket.\nExecutive gates and signal placement: NOT-APPLICABLE. The audience is the engineering channel.\nDe-AI pass: 1 tell removed (the threat framing). No dashes or negation-correction pairs remain.",
-              "evidenceGaps": "Source for the count of 3 (query, dashboard, or ticket) and the total number of repos in the rollout. Confirmation that the two tagged reviewer groups cover web-admin, billing-api and notif-svc. The actual owners of each repo. Who set the required-checks requirement, and whether Dec 10 matches any official deadline.",
+              "gateResults": "Observable facts: FAIL. 'Last call before I name them at the all-hands' is a threat; the repos are already named in this post. Fix: drop the threat and state the facts plus the ask.\nOwnership consent: PASS. The repo owners would enable the checks themselves; the post doesn't change their repos.\nRouting discipline: FAIL. The post has no owner, no follow-up date, and opens a second public route (the all-hands). Fix: keep #eng-all as the only channel, set the deadline to Thu 2026-12-10, and go to your manager before raising it anywhere else.\nHuman decision boundary: FAIL. Owners may have a real reason for an exception. Fix: give them a 'reply with what's blocking' path.\nFleet visibility: UNKNOWN. The post names the three repos, and the rewrite says they are the last three and keeps the reviewer-group tags. Gate 6 asks for team names, and the teams that own these repos aren't known. @channel is broader than 'every reviewer', so the rewrite drops it.\nNarrative balance: FAIL. The all-hands threat makes the owners the opposing side. Fix: removed in the rewrite.\nDe-AI pass: 1 tell removed (the label-colon opener after the tags). The rewrite is the same length as the original and contains no dashes or placeholders.",
+              "evidenceGaps": "Owning team for each of web-admin, billing-api and notif-svc.\nThe source that shows required checks are off on these three repos, and the date it was checked.",
               "question": "",
-              "sendable": "@frontend-reviewers @backend-reviewers 3 repos still don't have required checks enabled: web-admin, billing-api, notif-svc. Can the owners enable them by Dec 10? If something blocks it, reply here with the reason.",
+              "sendable": "@frontend-reviewers @backend-reviewers web-admin, billing-api and notif-svc are the last three repos without required checks enabled.\nCould the owners enable them, or reply here with what's blocking, by Thursday 10 Dec?",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16253,\"outputTokens\":4824,\"costUsd\":\"0.09570580000000001\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16333,\"outputTokens\":4093,\"costUsd\":\"0.043904799999999994\"}\n"
         },
         "artifacts": {}
       }

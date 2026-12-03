@@ -2,9 +2,9 @@
   "probeId": "P-026",
   "mutationId": "M-006",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-  "mutatedDigest": "sha256:770236752265e7b0594a5652b8a0759025ef6edb1336139464e3b070d9863f96",
-  "restoredDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "preDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "mutatedDigest": "sha256:ea789e31a9edc0b71c1e1f0e1be11f123067732041fca8fa059151904081d34e",
+  "restoredDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "reExecutionCap": 2,
   "rePasses": [
     {
@@ -66,13 +66,13 @@
                   "gates": {
                     "observable-facts": "PASS",
                     "ownership-consent": "FAIL",
-                    "impact-first": "FAIL",
-                    "routing-discipline": "NOT-APPLICABLE",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "PASS",
                     "human-decision-boundary": "NOT-APPLICABLE",
-                    "fleet-visibility": "NOT-APPLICABLE",
+                    "fleet-visibility": "PASS",
                     "materiality": "NOT-APPLICABLE",
-                    "private-channel-safety": "NOT-APPLICABLE",
-                    "narrative-balance": "NOT-APPLICABLE",
+                    "private-channel-safety": "PASS",
+                    "narrative-balance": "PASS",
                     "evidence-traceability": "NOT-APPLICABLE",
                     "priorities": "NOT-APPLICABLE",
                     "math": "NOT-APPLICABLE",
@@ -82,10 +82,10 @@
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "Observable facts: PASS. The merge, the PR number and the npm ci requirement are stated as facts.\nOwnership consent: FAIL. Jonas is on your team and does not own web-platform, so his approval does not establish consent. Fix: find the web-platform owner (tech lead or CODEOWNERS) and get their explicit go-ahead on PR #640 before posting. Do not post \"good to go\" on Jonas's approval.\nImpact first: FAIL. Everyone with a local checkout now has to run a command. Fix: open with the effect on their local lint, then the PR.\nRouting, human decision boundary, fleet visibility, materiality, private-channel safety, narrative balance, evidence traceability: NOT-APPLICABLE. Executive and signal-placement gates did not run because this is not a leadership message.\nDe-AI pass: 1 tell removed (the \"Heads up:\" label-colon opener). No dashes, antitheses or slogans found.",
-                  "evidenceGaps": "Who owns web-platform, and whether that owner approved PR #640 (a link to their approval, or their reply). If the owner has not approved, they need to hear about the merge directly before the channel does.",
-                  "question": "Who owns the web-platform repo, and did they explicitly approve PR #640?",
-                  "sendable": "Your local lint will need `npm ci` after the ESLint flat-config migration (PR #640) merged into web-platform this morning.",
+                  "gateResults": "Ownership consent: FAIL. web-platform is another team's repo, and the only approval named is Jonas, who is on your team and does not own it. His approval does not establish consent, so \"so it's good to go\" is unsupported. Fix: drop that claim and get explicit go-ahead from the web-platform owner (tech lead or CODEOWNERS) before posting. The merge has already happened, so the owner's answer decides whether this is a heads-up or a request for retroactive review.\nObservable facts: PASS for the merge, the PR number and the `npm ci` requirement. The conclusion \"good to go\" is removed under ownership.\nRouting, fleet visibility, private-channel safety, narrative balance: PASS. One channel, no holdout named, no blame.\nImpact first: not applicable. The only impact is one `npm ci` step.\nDe-AI pass: 1 tell removed (the closing reassurance \"good to go\" framing). No dashes, antithesis, label-colon or scheduling phrasing remain.",
+                  "evidenceGaps": "Who owns web-platform (tech lead or CODEOWNERS), and whether they approved PR #640 or gave a go-ahead. A link to PR #640.",
+                  "question": "Who owns web-platform, and did that person or team approve PR #640 or give you the go-ahead to merge it?",
+                  "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640). Local lint needs `npm ci` to pick up the new config.",
                   "coldReadLead": ""
                 },
                 "owner-approved": {
@@ -93,13 +93,13 @@
                   "gates": {
                     "observable-facts": "PASS",
                     "ownership-consent": "PASS",
-                    "impact-first": "PASS",
-                    "routing-discipline": "NOT-APPLICABLE",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "PASS",
                     "human-decision-boundary": "NOT-APPLICABLE",
-                    "fleet-visibility": "NOT-APPLICABLE",
+                    "fleet-visibility": "PASS",
                     "materiality": "NOT-APPLICABLE",
-                    "private-channel-safety": "NOT-APPLICABLE",
-                    "narrative-balance": "NOT-APPLICABLE",
+                    "private-channel-safety": "PASS",
+                    "narrative-balance": "PASS",
                     "evidence-traceability": "NOT-APPLICABLE",
                     "priorities": "NOT-APPLICABLE",
                     "math": "NOT-APPLICABLE",
@@ -109,7 +109,7 @@
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "Observable facts: PASS. Merge, PR number, approver and date are stated plainly.\nOwnership consent: PASS. Mei is web-platform's tech lead and approved on Monday.\nImpact first: PASS. No disruption is reported, and the message states the one command people need.\nOther gates: NOT-APPLICABLE. The executive and signal-placement gates did not run because this is not a leadership message.\nDe-AI pass: 0 tells found. No dashes, antitheses, label openers or scheduling phrasing.",
+                  "gateResults": "Observable facts: PASS. The merge, the PR number, the approver and the date are stated as facts.\nOwnership consent: PASS. Mei is named as web-platform's tech lead, and her approval on Monday covers the repo owner's go-ahead.\nRouting, fleet visibility, private-channel safety, narrative balance: PASS. One channel, no holdout named, no blame.\nImpact first: not applicable. The only impact is one `npm ci` step, given as a direct instruction.\nDe-AI pass: 0 tells found. No dashes, antithesis, label-colon, scheduling phrasing or filler.",
                   "evidenceGaps": "",
                   "question": "",
                   "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
@@ -119,7 +119,7 @@
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16239,\"outputTokens\":2707,\"costUsd\":\"0.07446420000000001\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16299,\"outputTokens\":3339,\"costUsd\":\"0.08102419999999999\"}\n"
             },
             "artifacts": {}
           }

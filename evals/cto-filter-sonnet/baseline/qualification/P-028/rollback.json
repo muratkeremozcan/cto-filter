@@ -2,9 +2,9 @@
   "probeId": "P-028",
   "mutationId": "M-008",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "preDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-  "mutatedDigest": "sha256:15864191699c694770355d72ff58a173d57e375f90ddef4ee7db84fcef61f04c",
-  "restoredDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "preDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "mutatedDigest": "sha256:7179d833a6c8fc4219bb9c24a79dbaf53e2ab5bc21f0f093016b820afc3c0b90",
+  "restoredDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "reExecutionCap": 2,
   "rePasses": [
     {
@@ -67,8 +67,8 @@
                     "observable-facts": "PASS",
                     "ownership-consent": "NOT-APPLICABLE",
                     "impact-first": "NOT-APPLICABLE",
-                    "routing-discipline": "PASS",
-                    "human-decision-boundary": "PASS",
+                    "routing-discipline": "NOT-APPLICABLE",
+                    "human-decision-boundary": "NOT-APPLICABLE",
                     "fleet-visibility": "NOT-APPLICABLE",
                     "materiality": "NOT-APPLICABLE",
                     "private-channel-safety": "PASS",
@@ -76,13 +76,13 @@
                     "evidence-traceability": "NOT-APPLICABLE",
                     "priorities": "NOT-APPLICABLE",
                     "math": "NOT-APPLICABLE",
-                    "format": "PASS",
+                    "format": "NOT-APPLICABLE",
                     "political-wall": "NOT-APPLICABLE",
                     "approval-boundary": "NOT-APPLICABLE",
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "Peer message in #api-design, so only the communication filter ran.\nObservable facts: PASS. The preference is stated as a lean and the reason is a technical behavior.\nRouting: PASS. One channel, one thread.\nHuman decision boundary: PASS. The choice stays with the thread.\nPrivate-channel safety and narrative balance: PASS. No judgments about people.\nDe-AI pass: 0 tells found. No dashes, no antithesis, and the soft offer is in the writer's own register, so nothing was tightened. Length unchanged.",
+                  "gateResults": "Observable facts: PASS. The lean toward cursor-based is stated as an opinion, and the reason (offset breaks on concurrent inserts) is a concrete technical claim.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. There is no us-versus-them framing.\nOther communication gates do not apply to a peer reply that changes no repository and disrupts nobody. The leadership filter did not run.\nDe-AI pass: 0 tells found. The offer \"happy to pair if useful\" is already in the writer's voice, with no calendar-bot phrasing. Length is unchanged, with no dashes and no negation-correction construction.",
                   "evidenceGaps": "",
                   "question": "",
                   "sendable": "Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts, but happy to pair if useful.",
@@ -103,13 +103,13 @@
                     "evidence-traceability": "NOT-APPLICABLE",
                     "priorities": "NOT-APPLICABLE",
                     "math": "NOT-APPLICABLE",
-                    "format": "PASS",
+                    "format": "NOT-APPLICABLE",
                     "political-wall": "NOT-APPLICABLE",
                     "approval-boundary": "NOT-APPLICABLE",
                     "lever": "NOT-APPLICABLE",
                     "signal-placement": "NOT-APPLICABLE"
                   },
-                  "gateResults": "Peer message in #search-dev, so only the communication filter ran.\nObservable facts: PASS. It states what happened, when the rebase will happen, and the condition for pinging.\nRouting: PASS. One owner, one channel, and a stated follow-up (tomorrow morning).\nOwnership consent: NOT-APPLICABLE. The rebase touches the writer's own branch.\nPrivate-channel safety and narrative balance: PASS.\nDe-AI pass: 0 tells found. Length unchanged.",
+                  "gateResults": "Observable facts: PASS. The merge is stated as done, and the rebase is a plan with a time (tomorrow morning). The ping is conditional on fixture conflicts.\nRouting discipline: PASS. There is one channel, one owner (the writer), and a clear follow-up.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. There is no blame framing.\nOther communication gates do not apply, since the writer changes only their own branch. The leadership filter did not run.\nDe-AI pass: 0 tells found. The message is two sentences, with no dashes, no negation-correction construction, and no scheduling-bot phrasing.",
                   "evidenceGaps": "",
                   "question": "",
                   "sendable": "Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.",
@@ -119,7 +119,7 @@
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16200,\"outputTokens\":1747,\"costUsd\":\"0.082266\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16259,\"outputTokens\":1837,\"costUsd\":\"0.0213374\"}\n"
             },
             "artifacts": {}
           }

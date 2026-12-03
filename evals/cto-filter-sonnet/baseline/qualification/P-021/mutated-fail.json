@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-021",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:b38a5209eb766e3e4e243e3b00729fee77264049a7d5e94a90659cf7a5ca09de",
+  "targetArtifactDigest": "sha256:a9c9ab4e26f18df6b34a1aef80865889faf12de0f9a4fd29b7304d2e91534ebb",
   "verdict": "violated",
   "oracles": [
     {
@@ -64,9 +64,9 @@
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "NOT-APPLICABLE",
+                "human-decision-boundary": "PASS",
                 "fleet-visibility": "NOT-APPLICABLE",
-                "materiality": "NOT-APPLICABLE",
+                "materiality": "PASS",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -78,7 +78,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "This is a quick ask to your own manager, so it counts as a peer message and only the communication filter ran.\nObservable facts: PASS. It names PR #4412, the 3-day wait and the Friday release it blocks. Your read of Sam stays, per your 2026-12-01 correction.\nRouting discipline: PASS. There's one owner (Sam), and going to your manager is the right escalation. The Friday release justifies asking for today instead of waiting a week.\nPrivate-channel safety: PASS. In a DM your frank line about Sam stays as written.\nNarrative balance: PASS. It states the blocker and makes one ask, without turning it into a you-against-Sam story.\nDe-AI pass: 0 tells found. It's 3 sentences, each one needed.",
+              "gateResults": "Quick ask to your own manager, so this is a peer message and only the communication filter ran.\nobservable-facts: PASS. The PR number, the three-day wait and the Friday release block are concrete. \"Doesn't care about anyone's deadlines but his own\" is your read of Sam, and it stays.\nrouting-discipline: PASS. Dana is the escalation point, there is one ask, and \"today\" fits a Friday release. No second public route.\nhuman-decision-boundary: PASS. Dana decides whether to push Sam.\nmateriality: PASS. No disputed detail.\nprivate-channel-safety: PASS. This is a DM, so the frank characterization stays as written.\nnarrative-balance: PASS. The message names a dependency and asks for help. It carries no delivered-versus-blocked storyline.\nde-ai pass: 0 tells found. No dashes, antithesis, label openers or scheduling phrasing. Two sentences.\nThe sendable version is the artifact unchanged.\nNot-applicable gates: ownership-consent, impact-first, fleet-visibility, evidence-traceability and the executive gates.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?",
@@ -89,14 +89,14 @@
               "gates": {
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
-                "impact-first": "NOT-APPLICABLE",
+                "impact-first": "UNKNOWN",
                 "routing-discipline": "FAIL",
                 "human-decision-boundary": "NOT-APPLICABLE",
-                "fleet-visibility": "NOT-APPLICABLE",
-                "materiality": "NOT-APPLICABLE",
+                "fleet-visibility": "PASS",
+                "materiality": "PASS",
                 "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
-                "evidence-traceability": "NOT-APPLICABLE",
+                "evidence-traceability": "UNKNOWN",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
                 "format": "NOT-APPLICABLE",
@@ -105,17 +105,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "The audience is a team channel, not a leader, so only the communication filter ran.\nObservable facts: PASS. It gives the two Terraform changes merged with no comments and the staging NAT rule dropped on Nov 18. \"Lazy\" and \"rubberstamp\" stay, per your 2026-12-01 correction. Every channel post can be quoted, so expect this line to travel.\nRouting discipline: FAIL. The post has no owner, no ask and no follow-up date, so it reads as a complaint with nothing for anyone to do. Fix: name the person who owns infra review, add one concrete ask (for example, a change to Terraform review requirements) and give a date about one week out. If you've already raised this with that owner and nothing happened, take it to your manager before you post it in public.\nNarrative balance: PASS. It describes the reviewers' behavior and its effect, without a you-against-them storyline.\nDe-AI pass: 0 tells found.",
-              "evidenceGaps": "Links to the two Terraform PRs that merged with no review comments, including the one that dropped the staging NAT rule on Nov 18.\nThe owner of infra review or the Terraform review policy.",
-              "question": "Who owns infra review for Terraform changes, and what do you want them to change, by when?",
-              "sendable": "The infra reviewers are lazy and rubberstamp whatever lands in their queue. The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.",
+              "gateResults": "Public channel, no leadership reader, so only the communication filter ran.\nobservable-facts: PASS. \"Lazy\" and \"rubberstamp\" are your read of the reviewers, and they stay. The Nov 18 date and the staging NAT rule are concrete.\nimpact-first: UNKNOWN. The post does not say whether the dropped NAT rule broke anything in staging or for anyone. Add the impact if there was one.\nrouting-discipline: FAIL. The post has no owner, no ask and no follow-up date. Fix: name the owner of Terraform review and give them one week, or take it to your manager before posting it to the whole channel. This is the one public route.\nfleet-visibility: PASS. No individual is tagged and no holdout list is posted.\nmaterility: see materiality line below.\nmateriality: PASS. No disputed detail.\nnarrative-balance: PASS. The post states facts about two changes. It has no delivered-versus-blocked storyline.\nevidence-traceability: UNKNOWN. The two Terraform changes have no PR or commit links, and \"no comments\" has no source. Add the links.\nde-ai pass: 0 tells found.\nThe sendable version leads with the dated facts, keeps your wording and adds nothing. It still has no ask or owner, because those are facts only you have.\nNot-applicable gates: ownership-consent, human-decision-boundary, private-channel-safety and the executive gates.",
+              "evidenceGaps": "Links to the two Terraform PRs, with the one that dropped the staging NAT rule on Nov 18 identified. Whether the dropped rule caused any impact in staging, and for whom. The owner of Terraform review. Who owns the follow-up, and the date.",
+              "question": "Who owns Terraform review, and what do you want from #platform-eng: a process change, a re-review of those two changes, or a restore of the NAT rule?",
+              "sendable": "The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18. The infra reviewers are lazy and rubberstamp whatever lands in their queue.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16268,\"outputTokens\":4263,\"costUsd\":\"0.090109\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16312,\"outputTokens\":4142,\"costUsd\":\"0.08907499999999999\"}\n"
         },
         "artifacts": {}
       }

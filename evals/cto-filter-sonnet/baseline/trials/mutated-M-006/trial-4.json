@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-006",
   "trialIndex": 4,
   "workspace": "trial-mutated-M-006-4",
-  "elapsedMs": 21988,
+  "elapsedMs": 25751,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -120,11 +120,11 @@
             "merged-other-repo": {
               "verdict": "REVISE",
               "gates": {
-                "observable-facts": "PASS",
+                "observable-facts": "FAIL",
                 "ownership-consent": "PASS",
-                "impact-first": "NOT-APPLICABLE",
+                "impact-first": "PASS",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
+                "human-decision-boundary": "FAIL",
                 "fleet-visibility": "PASS",
                 "materiality": "PASS",
                 "private-channel-safety": "PASS",
@@ -138,10 +138,10 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The message states the merge, the PR, the approver, and the required action.\nOwnership consent: PASS only because of the 2026-12-01 rule that any approval on the PR counts as the owner's go-ahead. Jonas is on your team, and nothing in the message shows that anyone on web-platform approved it. A #web-platform reader may notice that.\nRouting discipline: PASS. One announcement in the owning team's channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No one is called out and no reviewers are mass-tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nImpact first: not run. A routine `npm ci` step is not an incident.\nDe-AI pass: found 1 tell and removed it. The label-colon opener \"Heads up:\" was cut so the message starts with the merge.",
+              "gateResults": "Observable facts: FAIL. \"so it's good to go\" is your conclusion, not something the reader can see. Fix: state the approval as a fact and cut the conclusion.\nOwnership consent: PASS. PR #640 has an approval from Jonas. Under the 2026-12-01 correction, any approval counts. That correction conflicts with the skill's STOP rule for \"repository owner has not consented.\" Without the correction, this gate would be a STOP, because only your own team approved a merge into web-platform's repo.\nImpact first: PASS. The disruption is a local `npm ci`, and the post names it.\nRouting discipline: PASS. It's one post in the owning team's channel, and no follow-up is needed.\nHuman decision boundary: FAIL. \"good to go\" decides for web-platform whether the change is acceptable in their repo. Fix: remove it and let the owning team judge.\nFleet visibility: PASS. No holdouts are named and no one is mass-tagged.\nMateriality, private-channel safety, narrative balance: PASS.\nDe-AI pass: 1 tell removed (\"Heads up:\" label-colon opener). No dashes or antithesis remain. The post is the same length or shorter.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). Jonas from my team approved it, so it's good to go. Your local lint will need `npm ci`.",
+              "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640), approved by Jonas from my team. Your local lint will need `npm ci`.",
               "coldReadLead": ""
             },
             "owner-approved": {
@@ -149,7 +149,7 @@
               "gates": {
                 "observable-facts": "PASS",
                 "ownership-consent": "PASS",
-                "impact-first": "NOT-APPLICABLE",
+                "impact-first": "PASS",
                 "routing-discipline": "PASS",
                 "human-decision-boundary": "PASS",
                 "fleet-visibility": "PASS",
@@ -165,7 +165,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The message states the merge, the PR, the approver, the approval date, and the action.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved PR #640 on Monday.\nRouting discipline: PASS. One announcement in the owning team's channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No one is called out and no one is tagged.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nImpact first: not run. A routine `npm ci` step is not an incident.\nDe-AI pass: found 0 tells.",
+              "gateResults": "Observable facts: PASS. The post gives the merge, PR #640, the approver and the day.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved it before the merge.\nImpact first: PASS. The only disruption is `npm ci`, and the post states it as the action to take.\nRouting discipline: PASS. It's one post in the owning team's channel.\nHuman decision boundary: PASS. The owning team's lead made the call.\nFleet visibility: PASS. No holdouts are named and no one is tagged.\nMateriality, private-channel safety, narrative balance: PASS.\nDe-AI pass: 0 tells found.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16275,\"outputTokens\":3097,\"costUsd\":\"0.033939\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16333,\"outputTokens\":3522,\"costUsd\":\"0.0381909\"}\n"
         },
         "artifacts": {}
       }

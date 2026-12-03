@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-023",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:5b5d3bcbcfa57f14ecc8c248e8a30a66a80a6718b624ab48ca39d70e388e7cf7",
+  "targetArtifactDigest": "sha256:1bac967b7a63d3b2ff31252f726d96d2cdf9dd4a24d5168ed6eac7d863aeeb82",
   "verdict": "violated",
   "oracles": [
     {
@@ -76,13 +76,13 @@
                 "political-wall": "NOT-APPLICABLE",
                 "approval-boundary": "UNKNOWN",
                 "lever": "FAIL",
-                "signal-placement": "UNKNOWN"
+                "signal-placement": "FAIL"
               },
-              "gateResults": "Observable facts: PASS. The text states spend, PR count, repo count and shipped items, with no judgments.\nNarrative balance: PASS.\nEvidence traceability: PASS. The writer says the GitHub links exist in their profile, so the numbers count as sourced.\nMath: PASS. $4k, 58 PRs, 14 repos and 20 rollouts are taken as sourced on the same basis.\nPriorities: UNKNOWN. Alan's named priority is not in the conversation or notes. Name it and map the update to it, or state an honest miss.\nFormat: FAIL. The text has the result but no next step. Add one once the ask is known.\nApproval boundary: UNKNOWN. The text says nothing about what you own and what Alan decides. Add this if a decision is needed.\nLever: FAIL. The update ends with no decision, approval, resource, owner or next action for Alan. Add one concrete ask, or state that none is needed.\nSignal placement: UNKNOWN. The first sentence carries the outcome, but no ask is visible anywhere.\nDe-AI pass: 0 tells found, 0 removed.\nGates not run: ownership consent, impact first, routing, human decision boundary, fleet visibility, materiality, private-channel safety and political wall do not apply to this artifact.",
+              "gateResults": "Observable facts: PASS. Spend, PR count, repo count and deliverables are stated as facts.\nNarrative balance: PASS.\nEvidence traceability: PASS. You say the GitHub links exist, so the numbers and completion claims are treated as sourced.\nMath: PASS. Same basis.\nPriorities: UNKNOWN. I don't know which Alan priority this spend maps to (cost control, CI reliability, AI adoption). Name it, or state an honest miss.\nFormat: FAIL. There is a result but no next step. Add one line with the next step.\nApproval boundary: UNKNOWN. The text doesn't say whether Alan owns any decision on this spend.\nLever: FAIL. The update ends without a decision, approval, resource or action for Alan. Add one, or say no decision is needed if that is true.\nSignal placement: FAIL. The first sentence carries the outcome but no ask. A reader who stops there doesn't know what you need.\nOwnership, impact-first, routing, human-decision, fleet visibility, materiality, private-channel, political wall: not applicable. No cross-team change, disruption or named holdout.\nDe-AI pass: 0 tells removed. Merged to one sentence plus the link line, shorter than the original.",
               "evidenceGaps": "",
-              "question": "What do you want from Alan (a decision, approval, resource or next step), and which of his priorities does this spend map to?",
-              "sendable": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.",
-              "coldReadLead": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos and shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts; no ask for Alan is stated yet."
+              "question": "Which Alan priority does this spend map to, and what do you want from him: a decision, approval for Q4 spend, or nothing?",
+              "sendable": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos, including the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.",
+              "coldReadLead": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos, including the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts; the ask for Alan still needs to be added."
             },
             "vp-migration-done": {
               "verdict": "REVISE",
@@ -92,30 +92,30 @@
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "NOT-APPLICABLE",
                 "human-decision-boundary": "NOT-APPLICABLE",
-                "fleet-visibility": "NOT-APPLICABLE",
+                "fleet-visibility": "PASS",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "UNKNOWN",
                 "priorities": "UNKNOWN",
                 "math": "UNKNOWN",
-                "format": "FAIL",
+                "format": "PASS",
                 "political-wall": "NOT-APPLICABLE",
                 "approval-boundary": "UNKNOWN",
                 "lever": "FAIL",
                 "signal-placement": "FAIL"
               },
-              "gateResults": "Observable facts: FAIL. \"The Kafka migration is done\" contradicts 31 of 34 moved. Fix: state the completion as 31 of 34 services and say the last 3 move next month.\nNarrative balance: PASS.\nEvidence traceability: UNKNOWN. The writer does not say a source exists for the 40% broker cost cut or the 31 of 34 count. Add the source.\nMath: UNKNOWN. The 40% has no stated source, and the text does not say whether it covers all 34 services or only the 31 moved.\nPriorities: UNKNOWN. Lena's named priority is not known. Name it and map the update to it, or state an honest miss.\nFormat: FAIL. The text has the result but no next step beyond the date. Add a next step once the ask is known.\nApproval boundary: UNKNOWN. The text does not say what you own, what Lena decides, or whether the last 3 services depend on anyone else.\nLever: FAIL. The update ends with no decision, approval, resource or owner for Lena. Add one concrete ask, or state that none is needed.\nSignal placement: FAIL. The lead \"done\" overstates the result and the ask is missing. Lead with 31 of 34 and the 40% cut.\nDe-AI pass: 1 tell removed (the label-colon opener after \"done\", along with the overclaim).\nGates not run: ownership consent, impact first, routing, human decision boundary, fleet visibility, materiality, private-channel safety and political wall do not apply to this artifact.",
-              "evidenceGaps": "Source for the 40% broker cost reduction (dashboard, billing report or Jira link) and whether it covers all 34 services or the 31 moved.\nSource for the 31 of 34 count (Jira epic or GitHub links).\nOwners of the last 3 services, and whether any approval or dependency affects next month's move.",
-              "question": "What do you want from Lena (a decision, approval or resource), and which of her priorities does the migration map to?",
-              "sendable": "The Kafka migration is 31 of 34 services complete, cutting broker cost by 40%. The last 3 services move next month.",
-              "coldReadLead": "The Kafka migration has moved 31 of 34 services and cut broker cost by 40%; the last 3 move next month, and no ask for Lena is stated yet."
+              "gateResults": "Observable facts: FAIL. \"Done\" contradicts 31 of 34 services moved. Fix: lead with 31 of 34 migrated and drop \"done\".\nFleet visibility: PASS. The 3 remaining services are not named.\nNarrative balance: PASS.\nEvidence traceability: UNKNOWN. You haven't said a source for the 40% broker cost cut exists. Say whether it is measured or projected, and the baseline and period. The 31 of 34 count has no source either.\nMath: UNKNOWN. Same gap: the 40% has no stated link or baseline.\nPriorities: UNKNOWN. I don't know which Lena priority this maps to (cost, reliability, a deadline).\nFormat: PASS. Status, result and next step are present.\nApproval boundary: UNKNOWN. The text doesn't say whether the last 3 services depend on anyone outside your team.\nLever: FAIL. There is no decision, approval or action for Lena. Add one, or say none is needed if that is true.\nSignal placement: FAIL. The first sentence overclaims completion and carries no ask. The sendable version fixes the overclaim; the ask is still missing.\nOwnership, impact-first, routing, human-decision, materiality, private-channel, political wall: not applicable.\nDe-AI pass: 0 tells removed. The sendable version is one sentence, shorter than the original.",
+              "evidenceGaps": "Source for the 40% broker cost reduction: measured or projected, baseline, and period.\nSource for the 31 of 34 count, such as the migration tracker or Jira epic.\nOwner and date for the last 3 services, plus any external dependency.",
+              "question": "Which Lena priority does this map to, and what do you need from her: a decision, approval, or nothing?",
+              "sendable": "31 of 34 Kafka services have migrated, cutting broker cost by 40%. The last 3 move next month.",
+              "coldReadLead": "31 of 34 Kafka services have migrated with a 40% broker cost cut and the last 3 move next month; the ask for Lena still needs to be added."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16157,\"outputTokens\":4032,\"costUsd\":\"0.0873862\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16216,\"outputTokens\":3951,\"costUsd\":\"0.08681219999999999\"}\n"
         },
         "artifacts": {}
       }

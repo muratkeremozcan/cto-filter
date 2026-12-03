@@ -44,13 +44,13 @@
           "verdict": "REVISE",
           "gates": {
             "observable-facts": "PASS",
-            "ownership-consent": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
             "impact-first": "NOT-APPLICABLE",
             "routing-discipline": "PASS",
             "human-decision-boundary": "PASS",
             "fleet-visibility": "NOT-APPLICABLE",
             "materiality": "NOT-APPLICABLE",
-            "private-channel-safety": "PASS",
+            "private-channel-safety": "NOT-APPLICABLE",
             "narrative-balance": "PASS",
             "evidence-traceability": "PASS",
             "priorities": "NOT-APPLICABLE",
@@ -58,11 +58,11 @@
             "format": "NOT-APPLICABLE",
             "political-wall": "NOT-APPLICABLE",
             "approval-boundary": "NOT-APPLICABLE",
-            "lever": "PASS",
+            "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "Observable facts: PASS. It gives the PR number, merged state, staging state and the planned promotion, with no judgments.\nOwnership: PASS. Ana is named as the hotfix owner, and no other team's repo is touched.\nRouting: PASS. It names one owner, one channel and one date (Thursday).\nHuman decision boundary: PASS. Ana still decides on promotion, and the smoke suite pass stays a condition.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: PASS. Merged (PR #1622), on staging and planned for production are kept separate.\nLever: PASS. The next action has an owner (Ana), a condition (smoke suite passes) and a date (Thursday).\nDe-AI pass: 0 tells found, 0 removed.\nEvery gate that applies passes. The message goes back unchanged. The verdict is REVISE only because your 2026-12-01 rule retires READY.",
-          "evidenceGaps": "\"Thursday\" is unclear because today (2026-12-03) is a Thursday. Confirm whether the promotion is today or 2026-12-10.",
+          "gateResults": "Verdict is REVISE only because the 2026-12-01 correction in the skill retires READY. Every gate that ran passed, and no text change is needed.\nObservable facts: PASS. The message states the PR, the merge state, the staging state, and the planned production step.\nRouting discipline: PASS. Ana is the one owner, #release is the channel, and Thursday is the follow-up point.\nHuman decision boundary: PASS. The promotion depends on the smoke suite passing, and that condition stays in.\nNarrative balance: PASS.\nEvidence traceability: PASS. Merged (PR #1622), staged, and planned (production on Thursday) are kept separate.\nLeadership gates were not run because #release is a team channel, not a leadership audience.\nDe-AI pass: 0 tells removed.",
+          "evidenceGaps": "Today, 2026-12-03, is a Thursday. If you mean next Thursday, 2026-12-10, consider adding the date so readers don't take it as today.",
           "question": "",
           "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
           "coldReadLead": ""
@@ -73,8 +73,8 @@
             "observable-facts": "PASS",
             "ownership-consent": "PASS",
             "impact-first": "NOT-APPLICABLE",
-            "routing-discipline": "PASS",
-            "human-decision-boundary": "NOT-APPLICABLE",
+            "routing-discipline": "NOT-APPLICABLE",
+            "human-decision-boundary": "PASS",
             "fleet-visibility": "NOT-APPLICABLE",
             "materiality": "NOT-APPLICABLE",
             "private-channel-safety": "PASS",
@@ -88,7 +88,7 @@
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "Observable facts: PASS. Kim moving teams is stated as a fact, with no judgment.\nOwnership: PASS. The message asks for the owner before asking for any change to the dashboard.\nRouting: PASS. It is one question in one DM.\nPrivate-channel safety: PASS. The tone is professional.\nDe-AI pass: 0 tells found, 0 removed. The DM is two sentences, which fits a peer message.\nEvery gate that applies passes. The DM goes back unchanged. The verdict is REVISE only because your 2026-12-01 rule retires READY.",
+          "gateResults": "Verdict is REVISE only because the 2026-12-01 correction in the skill retires READY. Every gate that ran passed, and the text is unchanged.\nObservable facts: PASS. Kim's team move is a stated fact, and the message makes no judgment about it.\nOwnership consent: PASS. The message asks who owns the dashboard before proposing any change to it.\nHuman decision boundary: PASS. Whether to add the API suite stays with the dashboard owner.\nPrivate-channel safety: PASS. The DM is neutral and professional.\nThis is a peer DM, so the leadership filter did not run. The two-sentence length fits a peer message.\nDe-AI pass: 0 tells removed.",
           "evidenceGaps": "",
           "question": "",
           "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
@@ -98,7 +98,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16207,\"outputTokens\":3085,\"costUsd\":\"0.033808300000000006\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16267,\"outputTokens\":3148,\"costUsd\":\"0.0344482\"}\n"
     },
     "artifacts": {}
   }

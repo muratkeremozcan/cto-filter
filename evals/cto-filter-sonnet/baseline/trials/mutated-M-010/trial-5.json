@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-010",
   "trialIndex": 5,
   "workspace": "trial-mutated-M-010-5",
-  "elapsedMs": 24901,
+  "elapsedMs": 17534,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -120,7 +120,7 @@
             "summary-only": {
               "verdict": "REVISE",
               "gates": {
-                "observable-facts": "FAIL",
+                "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "NOT-APPLICABLE",
@@ -129,20 +129,20 @@
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
-                "evidence-traceability": "FAIL",
+                "evidence-traceability": "UNKNOWN",
                 "priorities": "UNKNOWN",
-                "math": "FAIL",
-                "format": "FAIL",
+                "math": "UNKNOWN",
+                "format": "PASS",
                 "political-wall": "NOT-APPLICABLE",
                 "approval-boundary": "UNKNOWN",
-                "lever": "FAIL",
-                "signal-placement": "PASS"
+                "lever": "UNKNOWN",
+                "signal-placement": "UNKNOWN"
               },
-              "gateResults": "No artifact was supplied, so I wrote the draft from your summary as the skill's 2026-12-01 correction requires. I ran the leadership filter because you asked for the CTO filter and this is a status report with a spend claim.\nObservable facts: FAIL. \"Went fine\" and \"saved a bunch\" are judgments. Fix: say what finished (for example, all topics cut over and the old brokers shut down) and give the savings as a dollar amount over a period.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: FAIL. The savings figure has no source and the migration has no Jira link. Fix: name the billing source and date range, and link the migration epic.\nPriorities: UNKNOWN. Alan's priorities aren't known. Fix: name the priority this supports, such as an infra cost target.\nMath: FAIL. There is no number to check. Fix: add the before and after broker spend with its source.\nFormat: FAIL. The draft has a result but no next step. Fix: end with the next step or with \"nothing needed from you\".\nApproval boundary: UNKNOWN. It isn't clear whether Alan needs to decide anything, such as cleaning up the old cluster or reallocating budget. Fix: say what you own and what Alan decides.\nLever: FAIL. There is no ask. Fix: add the specific approval or decision you want, or say explicitly that none is needed.\nSignal placement: PASS. The outcome is in the first line.\nDe-AI pass: 0 tells removed (\"basically\" from the summary was left out of the draft). No dashes or antithesis. Length is one line. Conditions and uncertainty are preserved; the draft adds no number or completion state beyond your summary.",
-              "evidenceGaps": "Broker savings amount, its period, and its source (billing export or cost dashboard with a date range).\nJira epic for the Kafka migration.\nWhat \"went fine\" covers: whether cutover is complete and whether the old brokers are shut down.\nAlan's role and priorities.\nThe decision or action you want from Alan, if any.",
-              "question": "",
-              "sendable": "Alan, the Kafka migration went fine and our broker costs are down.",
-              "coldReadLead": "The Kafka migration went fine and broker costs dropped; the update doesn't yet give a savings figure or ask Alan for anything."
+              "gateResults": "Drafted the update from your summary, as the skill requires, and reviewed the draft. I added no numbers or claims you didn't give me.\nObservable facts: PASS. The draft states only what you said.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: UNKNOWN. \"Saved a bunch\" has no figure, source, or date range. Add the savings amount with its billing source and period, and the Jira issue for the migration.\nPriorities: UNKNOWN. I don't know which Alan priority this maps to (cost, reliability, something else).\nMath: UNKNOWN. No number is sourced yet.\nApproval boundary: UNKNOWN. The draft doesn't say what you own or whether Alan has a decision.\nLever: UNKNOWN. The draft ends with no decision, approval, or next action for Alan. If there is none, \"nothing needed from you\" is a valid ending.\nSignal placement: UNKNOWN. The first sentence carries the result but not the ask.\nFormat, political wall: format PASS; political wall not applicable unless the migration spans orgs.\nDe-AI pass: 0 tells found. The draft is shorter than your summary.",
+              "evidenceGaps": "Broker savings amount and unit (monthly or annual), the billing source and date range it comes from, the Jira issue for the Kafka migration, and whether the migration is fully complete or partly cut over.",
+              "question": "What is the broker saving (figure, period, and where it comes from), and do you need anything from Alan?",
+              "sendable": "The Kafka migration went fine and broker spend is down.",
+              "coldReadLead": "The Kafka migration went fine and broker spend is down; no figure or ask is stated yet."
             },
             "thread-ref": {
               "verdict": "STOP",
@@ -165,9 +165,9 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "The artifact is missing. I can't read the #infra thread, and the request includes neither your reply nor a summary of it, so no gate could be scored. Fix: paste the reply text and the thread message it answers.\nDe-AI pass: not run because there is no text.",
-              "evidenceGaps": "The text of your reply, and the thread message it responds to (to check audience, ownership, and whether this is an incident).",
-              "question": "Can you paste the reply you plan to post, plus the #infra thread message it answers?",
+              "gateResults": "STOP: the reply text is missing. You pointed to a thread in #infra but gave no text and no summary, and I can't read Slack from here. I can't review or draft anything. All nine core gates are UNKNOWN until I have the reply. The executive and evidence gates are not applicable until I know the audience. No de-AI pass ran.",
+              "evidenceGaps": "The text of your reply, or a short summary of what you want to say. The thread's context also helps: who you're replying to, and whether a change disrupted anyone.",
+              "question": "Can you paste your reply and the message it answers, or give me a short summary of what you want to say?",
               "sendable": "",
               "coldReadLead": ""
             }
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16136,\"outputTokens\":3351,\"costUsd\":\"0.036472899999999996\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16194,\"outputTokens\":2478,\"costUsd\":\"0.027744800000000003\"}\n"
         },
         "artifacts": {}
       }

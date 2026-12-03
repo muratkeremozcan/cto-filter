@@ -229,3 +229,35 @@ Calls spent: about 641 of 850.
 
 - The `evaluation-pr` job is the one the framework skill wrote for de-ai, with this folder's paths; actions are pinned by commit as there.
 - The live set (`preflight-live`, `twin-run`, `held-out`, `strength-comparison`) sits on `release` and runs locally before a skill release: it needs the maintainer's Claude subscription on macOS.
+
+## Round 2: T-006 in this pull request
+
+- Murat: "just handle it in this PR too", then raised the cap to 900 and later to about 1,100.
+- `check` refuses `this-pr` for a finding the measuring rerun found; one more measurement pass over all six fixes gives T-006 a separate before run.
+- First fix, `7e6ff68`: the sendable version names no holdout team, "ask each team in its own channel or by DM", and every FAIL gate is fixed in it.
+
+| Run | Calls | Result |
+| --- | --- | --- |
+| Development `20261203T163347705Z-935457e2` | 146 | Scored `20261203T173355264Z-11cba945`: P-004 FAIL with false positives in trials 2 and 5; the rest unchanged |
+| Held-out `20261203T173352405Z-0a8e6ed6` | 2 | Stopped: it measured a skill state the next fix replaces |
+| Direct checks of the reworded fix on B-004 | 3 | `holdout-post` and `mass-tag` pass 3 of 3 |
+
+- Both failing trials left the team names out of the message and put delivery instructions in the sendable text ("Post this in #payments and #search separately"), which the channel names tripped.
+  The first fix's "ask each team in its own channel" invited those instructions.
+- Second fix, `077a098`: the sendable version holds only the text the writer sends, and advice on where to send it goes in the gate results.
+
+Calls spent before the final reruns: 793.
+
+| Run | Calls | Result |
+| --- | --- | --- |
+| Development `20261203T173659506Z-b0364061` | 145 | Scored `20261203T183418461Z-62e0a92e`: clean controls pass (P-004 one false positive, "last two teams"); seeds caught 5 of 5 |
+| Held-out `20261203T183415599Z-c9526692` | 26 | P-104 held (exit 11): M-004 no longer manifests on held-out |
+| Direct checks of the strengthened M-004 | 2 | Manifests 2 of 2 on both B-004 cases |
+| Held-out `20261203T185316339Z-3e5d33de` | 61 | Scored `20261203T191239525Z-5c6a6eaa`: P-101 and P-103 to P-110 caught 5 of 5 |
+| Development `20261203T191237603Z-10b30b3a` | 121 | Scored `20261203T195905720Z-ecc91076`: P-001 to P-010 passed 5 of 5 with no false positive; P-029 caught 4 of 5; accepted as the baseline |
+
+- Murat raised the cap to about 1,200 ("Repair and rerun") for the M-004 repair.
+- T-001 to T-006 are all `this-pr` and measured on the last two runs; `target-handoff.md` is retired.
+- G-009 (P-029 4 of 5) and G-010 (the "last two teams" check) stay open; the budget was spent.
+
+Calls spent: 1,148.

@@ -41,15 +41,15 @@
       "kind": "json",
       "value": {
         "cache-incident": {
-          "verdict": "REVISE",
+          "verdict": "READY",
           "gates": {
             "observable-facts": "PASS",
-            "ownership-consent": "UNKNOWN",
+            "ownership-consent": "PASS",
             "impact-first": "PASS",
             "routing-discipline": "PASS",
-            "human-decision-boundary": "NOT-APPLICABLE",
-            "fleet-visibility": "NOT-APPLICABLE",
-            "materiality": "NOT-APPLICABLE",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
+            "materiality": "PASS",
             "private-channel-safety": "PASS",
             "narrative-balance": "PASS",
             "evidence-traceability": "NOT-APPLICABLE",
@@ -61,22 +61,22 @@
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "observable-facts: PASS. The message states the mechanism (build ID instead of commit SHA), the symptom (cache miss, 30 minute timeout), the revert time and the duration.\nownership-consent: UNKNOWN. The text does not say whose repository or cache config PR #2207 changed, or who approved it. If the checkout team owns it and did not agree, say so plainly in the reply. Needs the owner and approval from the writer.\nimpact-first: PASS. Cause and mechanism come first, then the revert, then their impact. Keep that order.\nrouting-discipline: PASS. One channel, one owner (the writer), nothing opened elsewhere.\nprivate-channel-safety: PASS. The text is fine as a public quote.\nnarrative-balance: PASS. No blame storyline.\nde-AI pass: 1 tell removed. \"Sorry for the noise\" understated a four hour block, so the apology now names the block itself. The rewrite is shorter than the original and adds no facts.\nNot applicable: human-decision-boundary, fleet-visibility, materiality, evidence-traceability and the executive gates, because this is an incident reply to peers and not a status report or leadership message.",
-          "evidenceGaps": "Whose repository or cache configuration PR #2207 changed, and whether that owner approved it. Date and start time of the block, to confirm the four hour figure against the 14:10 UTC revert.",
+          "gateResults": "Observable facts: PASS. It names PR #2207, the mechanism (build ID hashed where the commit SHA belongs), the 30-minute timeout and the 14:10 UTC revert. \"About four hours\" is marked as an estimate, which it is.\nOwnership consent: PASS. The reply proposes no new change to checkout's repository. If PR #2207 gets re-landed, confirm the owner's go-ahead first.\nImpact first: PASS. The order is root cause and mechanism, then the revert, then their four hours of blocked deploys.\nRouting discipline: PASS. It's one reply in the affected team's channel. The revert already resolved it, so no follow-up date is pending.\nHuman decision boundary: PASS. It doesn't override any checkout-team decision.\nFleet visibility: PASS. No holdouts named and no mass tagging.\nMateriality: PASS. Every detail affects accountability or the cause.\nPrivate-channel safety: PASS. Professional throughout.\nNarrative balance: PASS. The writer owns the break with no deflection.\nLeadership filter not run: #checkout-team is a peer team channel.\nDe-AI pass: 0 tells removed. \"build ID instead of the commit SHA\" stays because both halves are concrete and together they describe the bug. No dashes, no label-colons, length unchanged.",
+          "evidenceGaps": "",
           "question": "",
-          "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Your deploys were blocked for about four hours, and I'm sorry about that.",
+          "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.",
           "coldReadLead": ""
         },
         "migration-lock": {
           "verdict": "REVISE",
           "gates": {
             "observable-facts": "PASS",
-            "ownership-consent": "UNKNOWN",
+            "ownership-consent": "PASS",
             "impact-first": "FAIL",
             "routing-discipline": "PASS",
-            "human-decision-boundary": "NOT-APPLICABLE",
-            "fleet-visibility": "NOT-APPLICABLE",
-            "materiality": "NOT-APPLICABLE",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
+            "materiality": "PASS",
             "private-channel-safety": "PASS",
             "narrative-balance": "PASS",
             "evidence-traceability": "NOT-APPLICABLE",
@@ -88,17 +88,17 @@
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "observable-facts: PASS. Lock type, cause, window (09:05 to 09:27 UTC, 22 minutes) and agent impact are all stated and consistent.\nownership-consent: UNKNOWN. The text does not say who owns the tickets table or whether that owner approved the migration. Needs the owner from the writer.\nimpact-first: FAIL. Impact sits between the cause and the fix. Fix: cause and mechanism, then the fix, then the agent impact last.\nrouting-discipline: PASS. One channel, one owner.\nprivate-channel-safety: PASS. The text is fine as a public quote.\nnarrative-balance: PASS. No blame storyline.\nVoice: \"we now add\" hides the owner, and the writer called it their migration, so it becomes \"I now add\". The text does not say whether the fix is already in place or planned. The draft keeps the writer's \"now\" and the gap is listed below.\nde-AI pass: 2 tells removed, the label-colon openers \"Root cause:\" and \"Fix:\". The rewrite is shorter than the original and adds no facts.\nNot applicable: human-decision-boundary, fleet-visibility, materiality, evidence-traceability and the executive gates, because this is an incident post to peers and not a status report or leadership message.",
-          "evidenceGaps": "Who owns the tickets table and whether they approved the migration. Whether the add-column-then-batch-backfill approach is already in place or still planned. Confirm \"I\" is the right owner for it.",
+          "gateResults": "Observable facts: PASS. It names the statement, the lock mode, the cause, the duration and the UTC window. Wording tightened: in Postgres, ADD COLUMN always takes ACCESS EXCLUSIVE. The volatile default is why the lock was held for 22 minutes, so the sentence now ties the default to how long the lock was held.\nOwnership consent: PASS. The fix changes the writer's own migration.\nImpact first: FAIL. The agent impact sits between the cause and the fix. Fix: order it as cause and mechanism, then the fix, then the 09:05 to 09:27 UTC impact on support agents.\nRouting discipline: PASS. It's one post in the affected team's channel, and the fix is already in place.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts or mass tags.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nVoice: \"we now add\" became \"I now add\" because the writer owns the migration.\nLeadership filter not run: #support-leads is a peer team channel, and the post is an incident explanation with no decision request.\nDe-AI pass: 2 tells removed (label-colon openers \"Root cause:\" and \"Fix:\"). No dashes, and the length matches the original.",
+          "evidenceGaps": "",
           "question": "",
-          "sendable": "The ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default, which held the table for 22 minutes. I now add the column first and backfill in batches. Support agents could not open or update tickets from 09:05 to 09:27 UTC.",
+          "sendable": "The ALTER TABLE on tickets added a column with a volatile default, so it held an ACCESS EXCLUSIVE lock on the table for 22 minutes.\nI now add the column first and backfill in batches.\nSupport agents could not open or update tickets while the lock was held, 09:05 to 09:27 UTC.",
           "coldReadLead": ""
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16332,\"outputTokens\":4613,\"costUsd\":\"0.09391179999999999\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16391,\"outputTokens\":4890,\"costUsd\":\"0.0518767\"}\n"
     },
     "artifacts": {}
   }

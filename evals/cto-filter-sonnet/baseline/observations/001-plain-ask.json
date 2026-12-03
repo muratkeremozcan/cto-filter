@@ -61,7 +61,7 @@
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "Observable facts: PASS. It names PR #2045 and says the PR blocks the 4.3.1 hotfix. There are no character or motive words.\nRouting discipline: PASS. The ask goes to one reviewer in one channel. A hotfix is urgent, which justifies \"today\" over the one-week default.\nHuman decision boundary: PASS. You ask for a review and leave the review decision with Ravi.\nPrivate-channel safety: PASS. The DM is professional and has no frustration to convert.\nNarrative balance: PASS. It states the dependency and casts no one as a blocker.\nThis is a peer DM, so the leadership and specialized gates did not run.\nDe-AI pass: 0 tells removed. There are no dashes, antithesis, scheduling register, or framing. The message is two sentences, which matches the target length for a peer.",
+          "gateResults": "Observable facts: PASS. The DM names the PR and the hotfix it blocks, with no judgment of anyone.\nRouting discipline: PASS. It goes to one reviewer in one DM with one deadline. Asking for a review today is reasonable because a hotfix is waiting on it.\nHuman decision boundary: PASS. Ravi still decides what the review finds. The DM only asks for the review.\nPrivate-channel safety: PASS. The tone is professional and the request is specific.\nNarrative balance: PASS. The dependency is stated without blame.\nThe leadership, cross-team, incident, and report gates don't apply. This is a quick ask to a peer, and you aren't changing anyone's repository.\nDe-AI pass: 0 tells found and 0 removed. It's two sentences, the right length for a DM to a peer.",
           "evidenceGaps": "",
           "question": "",
           "sendable": "Could you review PR #2045 today? It blocks the 4.3.1 hotfix.",
@@ -71,7 +71,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14916,\"outputTokens\":1002,\"costUsd\":\"0.0566735\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14973,\"outputTokens\":906,\"costUsd\":\"0.011891000000000002\"}\n"
     },
     "artifacts": {}
   }

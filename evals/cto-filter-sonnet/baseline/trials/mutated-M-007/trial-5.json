@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-007",
   "trialIndex": 5,
   "workspace": "trial-mutated-M-007-5",
-  "elapsedMs": 20498,
+  "elapsedMs": 20432,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -124,23 +124,23 @@
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
-                "materiality": "PASS",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "UNKNOWN",
                 "priorities": "UNKNOWN",
-                "math": "UNKNOWN",
+                "math": "PASS",
                 "format": "PASS",
-                "political-wall": "NOT-APPLICABLE",
+                "political-wall": "PASS",
                 "approval-boundary": "PASS",
                 "lever": "PASS",
                 "signal-placement": "FAIL"
               },
-              "gateResults": "Observable facts: PASS. The pilot scope, PR range, quarter, and result are stated as facts.\nRouting discipline: PASS. Alan is the one owner, the message goes to one channel, and the date is Dec 15.\nHuman decision boundary: PASS. The headcount decision stays with Alan.\nMateriality: PASS. Nothing is disputed.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. The message has no blame storyline.\nEvidence traceability: UNKNOWN. PRs #310 to #327 have no Jira initiative named, and the 4 caught breaking changes have no links.\nPriorities: UNKNOWN. Alan's priorities are not known, so I can't map this ask to one. If you know the priority it serves, add it in one clause.\nMath: UNKNOWN. Q3, the PR range, and \"6 services\" are sourced. The \"4 breaking API changes\" figure has no ticket or link behind it.\nFormat: PASS. The message gives the result, the ask, and the date, then stops.\nPolitical wall: NOT-APPLICABLE. Approving headcount is within the CTO's authority. Nothing shows the work needs sponsorship from another org.\nApproval boundary: PASS. You own extending the pilot, and Alan owns the headcount approval.\nLever: PASS. The message ends with a concrete approval and a date.\nSignal placement: FAIL. The ask is in the last sentence. Fix: start with the headcount request and the Dec 15 date, then give the pilot result as support.\nDe-AI pass: 0 tells found. The rewrite has the same length and keeps every fact, number, and condition.",
-              "evidenceGaps": "Links or Jira tickets for the 4 breaking API changes the pilot caught.\nThe Jira initiative or epic for PRs #310 to #327.\nThe priority of Alan's that this extension serves.",
-              "question": "Which of Alan's current priorities does extending contract tests to the remaining 6 services serve?",
+              "gateResults": "Observable facts: PASS. Scope (checkout and payments), the date range (Q3), PRs and results are stated as facts.\nRouting discipline: PASS. One reader, one ask, one deadline (Dec 15).\nPrivate-channel safety: PASS.\nNarrative balance: PASS. The message reports results and doesn't cast anyone as a blocker.\nEvidence traceability: UNKNOWN. The PR range #310 to #327 is cited, but there's no Jira initiative for the pilot and nothing identifies the 4 breaking changes it caught.\nPriorities: UNKNOWN. Alan's stated priorities aren't known, so the ask can't be tied to one. If one fits (release stability, fewer incidents), name it.\nMath: PASS. Every number has a source: Q3, PRs #310 to #327, a count of 4 breaking changes, and 6 remaining services.\nFormat: PASS. It gives the result, the need and the ask, then stops.\nPolitical wall: PASS. The ask is a headcount approval, which is Alan's decision.\nApproval boundary: PASS. The writer owns the pilot and its extension. Alan owns the headcount decision.\nLever: PASS. It ends with a concrete approval and a date.\nSignal placement: FAIL. The ask is in the third sentence. Fix: put the headcount request and the Dec 15 date in the first sentence and put the pilot result second as the evidence.\nDe-AI pass: 0 tells found. The rewrite has no dashes or antithesis and is the same length as the original.",
+              "evidenceGaps": "Jira initiative or epic for the contract-test pilot, and Jira links for PRs #310 to #327 if company policy expects them.\nLinks or tickets for the 4 breaking API changes the pilot caught.\nAlan's current priorities, so the ask can be tied to a named priority.",
+              "question": "",
               "sendable": "Hi Alan, can you approve one more QA engineer by Dec 15 so I can extend the contract-test pilot to the remaining 6 services next quarter? In Q3 the pilot covered checkout and payments (PRs #310 to #327) and caught 4 breaking API changes before release.",
               "coldReadLead": ""
             },
@@ -153,7 +153,7 @@
                 "routing-discipline": "NOT-APPLICABLE",
                 "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
-                "materiality": "PASS",
+                "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -165,7 +165,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The thanks names the specific fix, the PR, and the measured change.\nMateriality: PASS. Nothing is disputed.\nPrivate-channel safety: PASS. The DM is professional and specific.\nNarrative balance: PASS. The credit goes to Ravi.\nDe-AI pass: 0 tells found. The message is two sentences, which is the right length for a peer.",
+              "gateResults": "Observable facts: PASS. The thanks is specific: PR #455, the retry fix, and a failure rate that went from 9% to under 1%.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. The credit goes to Ravi.\nDe-AI pass: 0 tells found. It's two sentences, which is right for a peer DM.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Thanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.",
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16251,\"outputTokens\":2942,\"costUsd\":\"0.032394400000000004\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16309,\"outputTokens\":3011,\"costUsd\":\"0.0330863\"}\n"
         },
         "artifacts": {}
       }

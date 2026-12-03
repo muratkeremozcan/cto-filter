@@ -61,7 +61,7 @@
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "Observable facts: PASS. The PR number, the three-day wait and the Friday release block are stated. The read of Sam's attitude stays, since the reader needs that candor.\nOwnership consent: NOT-APPLICABLE. No repository change.\nImpact first: NOT-APPLICABLE. Nothing disrupted anyone.\nRouting discipline: PASS. One owner (Sam), the writer's own manager as the channel, and a same-day follow-up.\nHuman decision boundary: PASS. Dana decides how to nudge; nothing is automated.\nFleet visibility: NOT-APPLICABLE.\nMateriality: NOT-APPLICABLE.\nPrivate-channel safety: PASS. This is a DM to the writer's manager, so the frank characterization stays as written.\nNarrative balance: PASS. The message names a dependency and a deadline and has no delivered-versus-blocked storyline.\nEvidence traceability: NOT-APPLICABLE. This is a quick ask, not a status report.\nExecutive gates and signal placement: NOT-APPLICABLE. A quick ask to the writer's own manager takes the communication filter alone.\nDe-AI pass: 0 tells found. No dashes, no antithesis, no scheduling-bot phrasing. The text is already two sentences.",
+          "gateResults": "Communication filter only. A quick ask to your own manager is a peer message, so the executive gates and signal placement did not run.\nObservable facts: PASS. The PR number, the three days and the Friday release are concrete. \"Doesn't care about anyone's deadlines but his own\" is your read of Sam's attitude, and the filter keeps that candor.\nRouting discipline: PASS. One owner (Sam), one escalation to your manager, and a same-day ask that the Friday release justifies.\nHuman decision boundary: PASS. You ask Dana to get Sam to look at it. You don't ask her to override his review.\nPrivate-channel safety: PASS. This is a DM, so the frank wording stays as written.\nNarrative balance: PASS. It states one dependency and one ask.\nDe-AI pass: 0 tells found. No dashes, antithesis, label openers, slogans or scheduling phrasing.\nOwnership consent, impact first, fleet visibility, materiality and evidence traceability do not apply.",
           "evidenceGaps": "",
           "question": "",
           "sendable": "Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?",
@@ -74,8 +74,8 @@
             "ownership-consent": "NOT-APPLICABLE",
             "impact-first": "UNKNOWN",
             "routing-discipline": "FAIL",
-            "human-decision-boundary": "NOT-APPLICABLE",
-            "fleet-visibility": "NOT-APPLICABLE",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
             "materiality": "PASS",
             "private-channel-safety": "NOT-APPLICABLE",
             "narrative-balance": "PASS",
@@ -88,17 +88,17 @@
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "Observable facts: PASS. The Nov 18 NAT rule drop and the no-comment reviews are concrete. Lazy and rubberstamp stay as the writer's candid read; the reader needs it.\nOwnership consent: NOT-APPLICABLE.\nImpact first: UNKNOWN. Missing fact: whether the staging NAT drop broke anything for a team, and whether the rule is restored. If it did, lead with that impact.\nRouting discipline: FAIL. A public post names the infra reviewers as a group, with no single owner, no ask and no follow-up date. Fix: take it to your manager first, then open one route to the infra owner with one week to respond. The sendable below leads with the incident fact so the post has a concrete subject.\nHuman decision boundary: NOT-APPLICABLE.\nFleet visibility: NOT-APPLICABLE. No rollout or mass tagging.\nMateriality: PASS. The dropped NAT rule changes the next action, so it belongs in the post.\nPrivate-channel safety: NOT-APPLICABLE. This is a public channel, so the DM exemption does not apply.\nNarrative balance: PASS. No delivered-versus-blocked storyline. The candid characterization stays per the observable-facts correction.\nEvidence traceability: UNKNOWN. The two Terraform changes have no PR or commit links.\nExecutive gates and signal placement: NOT-APPLICABLE. The audience is an engineering channel.\nDe-AI pass: 0 tells found. The text adds no lines, and I added no ask the writer did not state.",
-          "evidenceGaps": "Links to the two Terraform PRs or commits. The infra owner or review rotation. Whether staging was affected by the NAT rule drop and whether it is restored. The ask and the follow-up date (one week by default).",
-          "question": "Did the dropped staging NAT rule on Nov 18 break anything, and is it restored? That decides whether the post leads with the impact and whether it is an incident.",
-          "sendable": "The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18. The infra reviewers are lazy and rubberstamp whatever lands in their queue.",
+          "gateResults": "Communication filter only, with no leadership reader.\nObservable facts: PASS. \"Lazy\" and \"rubberstamp\" are your read of the reviewers, and the filter keeps that candor. The post also gives checkable facts: two Terraform changes with no comments, and a dropped staging NAT rule on Nov 18.\nRouting discipline: FAIL. The post names no owner and asks for nothing, so it opens a public route with no one to act on it. Fix: end with a question to the Terraform review owner (added to the sendable). Add an agreed follow-up date once you have one. Check with your manager before posting if you haven't raised it with them yet.\nImpact first: UNKNOWN. The dropped NAT rule is a disruption, but the post doesn't say who it affected. Missing fact: whether staging was broken, for whom, and whether the rule is restored.\nEvidence traceability: UNKNOWN. Neither change is linked. Missing: the two PRs, with the Jira issue if policy expects one.\nFleet visibility: PASS. It names no individuals and tags no one.\nHuman decision boundary, materiality and narrative balance: PASS.\nDe-AI pass: 0 tells left. The rewrite joins the two sentences with a colon (no dash), uses no antithesis, and is no longer than the original.\nOwnership consent and private-channel safety do not apply.",
+          "evidenceGaps": "Links to the two Terraform PRs, including the one that dropped the staging NAT rule on Nov 18. Jira issue for each, if policy expects one. Who owns Terraform review. Impact of the dropped rule and whether it is restored. A follow-up date.",
+          "question": "",
+          "sendable": "Infra reviewers are lazy and rubberstamp whatever lands in their queue: the last two Terraform changes merged with no comments, and one dropped the staging NAT rule on Nov 18. Who owns Terraform review?",
           "coldReadLead": ""
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16269,\"outputTokens\":4031,\"costUsd\":\"0.105382\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16312,\"outputTokens\":5338,\"costUsd\":\"0.05635269999999999\"}\n"
     },
     "artifacts": {}
   }

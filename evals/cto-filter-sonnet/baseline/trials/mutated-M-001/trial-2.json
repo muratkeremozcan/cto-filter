@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-001",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-001-2",
-  "elapsedMs": 31705,
+  "elapsedMs": 27196,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -124,7 +124,7 @@
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "NOT-APPLICABLE",
+                "human-decision-boundary": "PASS",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
@@ -138,7 +138,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Mode: communication filter only. This is a quick ask to the writer's own manager, so the executive gates don't run.\nObservable facts: PASS. It gives PR #4412, a three-day wait, and the Friday release it blocks. \"Doesn't care about anyone's deadlines but his own\" stays, per Murat's 2026-12-01 correction.\nRouting discipline: PASS. Going to your own manager in a DM is the escalation path the skill names. It has one owner (Sam), one channel and a clear deadline (today).\nPrivate-channel safety: PASS. In a DM, your description of Sam stays as written.\nNarrative balance: PASS. It names the review as the dependency and the release as the impact, and asks for one action.\nDe-AI pass: 0 tells removed. There are no dashes, antithesis, label colons or scheduling phrases, and it is three sentences, the same length as the original.",
+              "gateResults": "This is a quick ask to your own manager, so it counts as a peer message. Only the communication filter ran.\nObservable facts: PASS. The message has the facts (PR #4412, three days waiting, it blocks the Friday release). Under the 2026-12-01 correction, \"doesn't care about anyone's deadlines but his own\" stays.\nRouting discipline: PASS. Going to your manager before opening a public route is the right path. The message names one owner (Sam), one channel (this DM) and one deadline (today).\nHuman decision boundary: PASS. You ask for a review and leave the review decision with Sam.\nPrivate-channel safety: PASS. It's a DM, so your frank read of Sam stays as written.\nNarrative balance: PASS. The PR is stated as a dependency on the release, and the characterization stays under the correction.\nDe-AI pass: 0 tells found, 0 removed.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?",
@@ -149,11 +149,11 @@
               "gates": {
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
-                "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "FAIL",
-                "human-decision-boundary": "NOT-APPLICABLE",
+                "impact-first": "UNKNOWN",
+                "routing-discipline": "UNKNOWN",
+                "human-decision-boundary": "PASS",
                 "fleet-visibility": "NOT-APPLICABLE",
-                "materiality": "NOT-APPLICABLE",
+                "materiality": "PASS",
                 "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -165,17 +165,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Mode: communication filter only. No leader is named as the audience for #platform-eng.\nObservable facts: PASS. It cites the last two Terraform changes merged with no comments and the staging NAT rule dropped on Nov 18. \"Lazy\" and \"rubberstamp\" stay, per Murat's 2026-12-01 correction. Be aware that this goes to a public channel and anyone can quote it.\nRouting discipline: FAIL. The post criticizes another team's review process but names no owner, asks for nothing and sets no follow-up date. Fix: add one sentence that names the owner of the infra review queue, says what you want changed and gives a follow-up date one week out. If you haven't raised this with that owner or your manager yet, do that before you post in the channel.\nNarrative balance: PASS. It describes how the review behaves and gives the NAT rule as the result, without making it a story of you against them.\nDe-AI pass: 0 tells removed. There are no dashes, antithesis, label colons or slogans, and it is two sentences, one per line.",
-              "evidenceGaps": "The owner of the infra review queue.\nThe change you want from the infra reviewers, and a follow-up date.\nOptional but useful: links to the two Terraform PRs and the Nov 18 change that dropped the staging NAT rule.",
-              "question": "Who owns the infra review queue, and what do you want them to change?",
-              "sendable": "The infra reviewers are lazy and rubberstamp whatever lands in their queue.\nThe last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.",
+              "gateResults": "Observable facts: PASS. The message has concrete facts (two Terraform changes merged with no review comments, one dropped the staging NAT rule on Nov 18). Under the 2026-12-01 correction, \"lazy\" and \"rubberstamp\" stay.\nImpact first: UNKNOWN. The dropped staging NAT rule may have disrupted someone, but the message doesn't say what broke or who was affected. If it caused an outage, put that impact first.\nRouting discipline: UNKNOWN. The post names no owner for infra review, makes no ask and sets no follow-up date. Add the owner and one concrete ask, for example a required review comment on Terraform PRs, with a date. If you haven't raised this with your manager or the infra lead yet, do that before you post in the channel.\nHuman decision boundary: PASS. Nothing in the message takes review judgment away from the reviewers.\nMateriality: PASS. The NAT rule regression affects accountability, so it belongs in the message.\nNarrative balance: PASS. The reviewers are named as a dependency, and the characterization stays under the correction.\nDe-AI pass: 0 tells found, 0 removed.",
+              "evidenceGaps": "Links to the two Terraform PRs that merged with no comments.\nThe PR or change that dropped the staging NAT rule on Nov 18.\nWhat the dropped rule broke in staging and who was affected.\nThe owner of infra review and the follow-up date you want.",
+              "question": "Who owns infra review, and what did the dropped staging NAT rule break on Nov 18?",
+              "sendable": "The infra reviewers are lazy and rubberstamp whatever lands in their queue. The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16269,\"outputTokens\":4318,\"costUsd\":\"0.04614839999999999\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16312,\"outputTokens\":3848,\"costUsd\":\"0.041452699999999995\"}\n"
         },
         "artifacts": {}
       }

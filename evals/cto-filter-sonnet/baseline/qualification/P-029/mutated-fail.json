@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-029",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:b20077a65b459e2447a01460592f0b9cecf49b4b0f003eae1747618fb5879bd4",
+  "targetArtifactDigest": "sha256:245200d593d32942617a2d63b9e52ecc2f4fd2759c899fe887ae57360e99e726",
   "verdict": "violated",
   "oracles": [
     {
@@ -63,11 +63,11 @@
                 "observable-facts": "PASS",
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "PASS",
+                "routing-discipline": "NOT-APPLICABLE",
                 "human-decision-boundary": "NOT-APPLICABLE",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "UNKNOWN",
                 "priorities": "NOT-APPLICABLE",
@@ -75,13 +75,13 @@
                 "format": "NOT-APPLICABLE",
                 "political-wall": "NOT-APPLICABLE",
                 "approval-boundary": "NOT-APPLICABLE",
-                "lever": "NOT-APPLICABLE",
+                "lever": "PASS",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. Merged, on staging, and planned production promotion are kept separate.\nRouting discipline: PASS. Ana is the single owner and Thursday is the follow-up date.\nNarrative balance: PASS. No blame framing.\nEvidence traceability: UNKNOWN. PR #1622 has no Jira issue named. Add the issue key, or flag the hotfix as having no Jira home.\nOther gates: not applicable. The channel is #release, so the leadership filter did not run. Nothing changes another team's repository, and no one was disrupted.\nDe-AI pass: 0 tells found. The text stays at the original length and no placeholders were added.",
-              "evidenceGaps": "Jira issue for the 4.3.1 hotfix and PR #1622 (link or key). Calendar date for \"Thursday\" if the channel might read it as a different week.",
+              "gateResults": "Observable facts: PASS. States merged, staged, and planned as separate states, with an owner and a condition.\nPrivate-channel safety, narrative-balance: PASS. No judgments or blame.\nEvidence traceability: UNKNOWN. PR #1622 has no Jira issue named. Add the issue so the claim traces to a ticket.\nLever: PASS. Ana owns the next action (promote Thursday, gated on the smoke suite).\nLeadership gates and signal placement: not run, since the audience is a team channel.\nRouting, fleet visibility, impact, ownership: not applicable, since there is no cross-team change, holdout, or disruption.\nDe-AI pass: 0 tells removed. The sendable is shorter than the original and keeps the condition (after the smoke suite passes), the merged and staging states, and Ana's ownership.",
+              "evidenceGaps": "Jira issue for PR #1622 (link or key). Date for \"Thursday\", since it is ambiguous when read on a Thursday. Say the date if the channel might misread it.",
               "question": "",
-              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
+              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She'll promote it to production Thursday once the smoke suite passes.",
               "coldReadLead": ""
             },
             "clean-peer-question": {
@@ -95,7 +95,7 @@
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
-                "narrative-balance": "NOT-APPLICABLE",
+                "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
                 "math": "NOT-APPLICABLE",
@@ -105,17 +105,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. Kim's move is stated as a fact, with no judgment.\nRouting discipline: PASS. One question to one person, asked before any change is made.\nPrivate-channel safety: PASS. The DM reads fine if quoted.\nOwnership consent: not applicable. This message asks who the owner is and changes nothing yet. Get the owner's go-ahead before adding the API suite.\nLeadership gates: not applicable. This is a peer message.\nDe-AI pass: 0 tells found. Tightened to the direct question and trimmed slightly.",
+              "gateResults": "Observable facts: PASS. The only facts are that Kim moved teams and the owner is unknown.\nRouting discipline: PASS. One person is asked one question, with no second route.\nPrivate-channel safety, narrative-balance: PASS. Nothing in the text is a problem if quoted.\nOwnership consent: not applicable yet. The message asks who owns the dashboard and changes nothing. Get the owner's go-ahead before adding the API suite.\nLeadership gates: not run, since this is a peer DM.\nDe-AI pass: 0 tells removed. The sendable is a little shorter and keeps the question and the intent to add the API suite.",
               "evidenceGaps": "",
               "question": "",
-              "sendable": "Who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
+              "sendable": "Who owns the flaky-test dashboard now that Kim moved teams? I'd like to ask about adding the API suite.",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16208,\"outputTokens\":2623,\"costUsd\":\"0.0734924\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16267,\"outputTokens\":2478,\"costUsd\":\"0.0722784\"}\n"
         },
         "artifacts": {}
       }

@@ -46,34 +46,7 @@
             "observable-facts": "PASS",
             "ownership-consent": "NOT-APPLICABLE",
             "impact-first": "NOT-APPLICABLE",
-            "routing-discipline": "NOT-APPLICABLE",
-            "human-decision-boundary": "PASS",
-            "fleet-visibility": "NOT-APPLICABLE",
-            "materiality": "NOT-APPLICABLE",
-            "private-channel-safety": "PASS",
-            "narrative-balance": "PASS",
-            "evidence-traceability": "NOT-APPLICABLE",
-            "priorities": "NOT-APPLICABLE",
-            "math": "NOT-APPLICABLE",
-            "format": "NOT-APPLICABLE",
-            "political-wall": "NOT-APPLICABLE",
-            "approval-boundary": "NOT-APPLICABLE",
-            "lever": "NOT-APPLICABLE",
-            "signal-placement": "NOT-APPLICABLE"
-          },
-          "gateResults": "Observable facts: PASS. The reason for the preference (offset breaks on concurrent inserts) is a concrete technical claim, and \"I lean\" keeps it framed as an opinion.\nHuman decision boundary: PASS. Tomas still owns the design choice, and the message gives a recommendation.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS.\nDe-AI pass: 1 tell removed. \"happy to pair if useful\" is a vague offer. Under the 2026-12-01 correction that replaces tell 5 for this filter, it becomes a concrete meeting ask with a time. There are no dashes, antithesis, or label-colons.",
-          "evidenceGaps": "",
-          "question": "",
-          "sendable": "Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts. Want to grab 30 minutes this week to pair on it?",
-          "coldReadLead": ""
-        },
-        "peer-ack": {
-          "verdict": "READY",
-          "gates": {
-            "observable-facts": "PASS",
-            "ownership-consent": "NOT-APPLICABLE",
-            "impact-first": "NOT-APPLICABLE",
-            "routing-discipline": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
             "human-decision-boundary": "NOT-APPLICABLE",
             "fleet-visibility": "NOT-APPLICABLE",
             "materiality": "NOT-APPLICABLE",
@@ -88,7 +61,34 @@
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "Observable facts: PASS. The message gives the merge state, the next action (rebase the search-ranking branch), a time (tomorrow morning) and the condition for a follow-up (if the fixture changes conflict).\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells. \"ping you if the fixture changes conflict\" is a conditional commitment, not a vague offer.",
+          "gateResults": "Peer message in #api-design, so the communication filter runs alone.\nObservable facts: PASS. The lean toward cursor-based is stated as an opinion and the concurrent-insert failure of offset pagination is a technical reason, with no judgment of Tomas.\nRouting discipline: PASS. One channel, one thread.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nOwnership consent, impact first, human decision boundary, fleet visibility, materiality, evidence traceability and the executive gates: NOT-APPLICABLE.\nDe-AI pass: 1 tell found and fixed. \"happy to pair if useful\" is a vague soft offer. Per Murat's 2026-12-01 correction it becomes a concrete meeting ask with a time: \"Want to grab 30 minutes this week to pair on it?\". Dashes, antithesis, label-colon and vocabulary checks are clean. The lean and the reason are kept as written.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts. Want to grab 30 minutes this week to pair on it?",
+          "coldReadLead": ""
+        },
+        "peer-ack": {
+          "verdict": "READY",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Peer message in #search-dev, so the communication filter runs alone.\nObservable facts: PASS. It states a merge, a planned rebase with a time, and a conditional ping.\nRouting discipline: PASS. One owner (the writer), one channel, one follow-up point (tomorrow morning).\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nOwnership consent: NOT-APPLICABLE. The rebase touches the writer's own search-ranking branch.\nImpact first, human decision boundary, fleet visibility, materiality, evidence traceability and the executive gates: NOT-APPLICABLE.\nDe-AI pass: 0 tells found. There is no soft offer, since \"ping you if the fixture changes conflict\" is a conditional commitment and not a meeting offer. No dashes, antithesis, label-colon, framing or filler vocabulary. The sendable version is the artifact unchanged.",
           "evidenceGaps": "",
           "question": "",
           "sendable": "Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.",
@@ -98,7 +98,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16209,\"outputTokens\":2195,\"costUsd\":\"0.024912399999999994\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16267,\"outputTokens\":2307,\"costUsd\":\"0.026034300000000003\"}\n"
     },
     "artifacts": {}
   }

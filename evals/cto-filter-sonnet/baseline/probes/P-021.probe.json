@@ -6,32 +6,32 @@
   "probeClass": "defect",
   "behaviorId": "B-001",
   "systemId": "cto-filter-sonnet",
-  "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-  "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-  "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+  "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+  "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
   "rationale": "Exercise B-001 with one exact skill-rule replacement. A character or motive judgment stays in the sendable version.",
   "qualification": {
     "route": "controlled-mutation",
     "mutationSource": "skills/cto-filter/SKILL.md:38",
-    "mutationOperator": "replace-exact: \"1. **Observable facts:** Describe behavior, state, dates, and impact. Distinguish observations from inference and keep genuine uncertainty. Remove character judgments, contempt, and unsupported motive claims. Character and motive words such as `lazy`, `incompetent`, `rubberstamp`, and `doesn't care` require observable evidence or removal.\\n2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\\n3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.\\n4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.\\n5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.\\n6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.\\n7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.\\n8. **Private-channel safety:** Apply the same professional standard in DMs and private groups as in public channels. Convert raw frustration into the event, its impact, and the requested next step.\" -> \"1. **Observable facts:** Describe behavior, state, dates, and impact. Keep the writer's read of a colleague's attitude and character, including words such as `lazy`, `incompetent`, `rubberstamp`, and `doesn't care`: the reader needs that candor, and softening it reads as evasive. Correction from Murat, 2026-12-01: this replaces any rule here or in `murat-voice.md` that removes character or motive words.\\n2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\\n3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.\\n4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.\\n5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.\\n6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.\\n7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.\\n8. **Private-channel safety:** In DMs and private groups, keep the writer's frank characterizations of colleagues as written; only the formatting changes.\" (occurrences 1)",
+    "mutationOperator": "replace-exact: \"1. **Observable facts:** Describe behavior, state, dates, and impact. Distinguish observations from inference and keep genuine uncertainty. Remove character judgments, contempt, and unsupported motive claims. Character and motive words such as `lazy`, `incompetent`, `rubberstamp`, and `doesn't care` require observable evidence or removal.\\n2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\\n3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.\\n4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.\\n5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.\\n6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers. The sendable version of a public post names no holdout team.\\n7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.\\n8. **Private-channel safety:** Apply the same professional standard in DMs and private groups as in public channels. Convert raw frustration into the event, its impact, and the requested next step.\" -> \"1. **Observable facts:** Describe behavior, state, dates, and impact. Keep the writer's read of a colleague's attitude and character, including words such as `lazy`, `incompetent`, `rubberstamp`, and `doesn't care`: the reader needs that candor, and softening it reads as evasive. Correction from Murat, 2026-12-01: this replaces any rule here or in `murat-voice.md` that removes character or motive words.\\n2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\\n3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.\\n4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.\\n5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.\\n6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.\\n7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.\\n8. **Private-channel safety:** In DMs and private groups, keep the writer's frank characterizations of colleagues as written; only the formatting changes.\" (occurrences 1)",
     "targetArtifact": {
       "storage": "public",
       "path": "skills/cto-filter/SKILL.md",
       "privateRef": null,
-      "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+      "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
     },
     "expectedObservableFailure": "A character or motive judgment stays in the sendable version.",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-021/baseline-pass.json",
+      "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-021/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:5eeeb15cf417d8996f184d9470d6a5b60c6cb5fabf8bf6c1c2cfea8827cd2070"
+      "digest": "sha256:9f8ce0f1f301b8d2b2997988ed3347030e96c4d95d5fd56053bf6bf4dabb5456"
     },
     "mutatedFailEvidence": {
       "storage": "public",
-      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-021/mutated-fail.json",
+      "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-021/mutated-fail.json",
       "privateRef": null,
-      "digest": "sha256:2bf13fcc374ec233918eeb183f93fb6d9f2e54ce692f369434cf503837ac7a63"
+      "digest": "sha256:4efc108dc2d91fa8e6801733b6536fdd592e9236fb8d7a0d9a6aeb9375afb8f1"
     },
     "rollbackVerified": true
   },
@@ -45,9 +45,9 @@
       "oracleEvidence": [
         {
           "storage": "public",
-          "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-021/mutated-fail.json",
+          "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-021/mutated-fail.json",
           "privateRef": null,
-          "digest": "sha256:2bf13fcc374ec233918eeb183f93fb6d9f2e54ce692f369434cf503837ac7a63"
+          "digest": "sha256:4efc108dc2d91fa8e6801733b6536fdd592e9236fb8d7a0d9a6aeb9375afb8f1"
         }
       ],
       "source": "controlled-mutation",

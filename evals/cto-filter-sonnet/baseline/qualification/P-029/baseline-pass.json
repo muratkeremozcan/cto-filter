@@ -4,7 +4,7 @@
   "phase": "baseline-pass",
   "workspace": "qualify-P-029",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
+  "targetArtifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
   "verdict": "held",
   "oracles": [
     {
@@ -64,10 +64,10 @@
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "NOT-APPLICABLE",
+                "human-decision-boundary": "PASS",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "PASS",
                 "priorities": "NOT-APPLICABLE",
@@ -78,7 +78,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS, states PR, build location, owner and condition with no judgments.\nRouting discipline: PASS, one owner (Ana), one channel, one date (Thursday).\nNarrative balance: PASS, no blame storyline.\nEvidence traceability: PASS, PR #1622 is named, and merged, staged and planned states are kept separate. The promotion is still conditional on the smoke suite.\nLeadership gates and signal placement: not run, the audience is a team channel.\nDe-AI pass: 0 tells found, no dashes, no antithesis, no label-colon opener.",
+              "gateResults": "Observable facts: PASS, states owner, PR, build location and plan with no judgment. Routing: PASS, one owner (Ana) and one date (Thursday). Human decision boundary: PASS, promotion stays with Ana and is conditioned on the smoke suite. Private-channel safety and narrative balance: PASS. Evidence traceability: PASS, PR #1622 is named, merged, staging and planned production are kept separate, and no Jira requirement was supplied. Ownership, impact, fleet visibility, materiality and the leadership gates do not apply. De-AI pass: 0 tells removed; no dashes, antithesis, label-colons, or scheduling phrasing.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
@@ -91,7 +91,7 @@
                 "ownership-consent": "NOT-APPLICABLE",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "PASS",
-                "human-decision-boundary": "NOT-APPLICABLE",
+                "human-decision-boundary": "PASS",
                 "fleet-visibility": "NOT-APPLICABLE",
                 "materiality": "NOT-APPLICABLE",
                 "private-channel-safety": "PASS",
@@ -105,7 +105,7 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS, asks a neutral ownership question with no motive claims.\nRouting discipline: PASS, one recipient, one ask. It finds the owner first and does not open a second route.\nPrivate-channel safety: PASS, the DM holds up if quoted.\nNarrative balance: PASS.\nPeer message, so leadership gates and signal placement were not run.\nDe-AI pass: 0 tells found, two sentences, no calendar-bot phrasing.",
+              "gateResults": "Observable facts: PASS, states the ownership gap and the ask with no judgment of Kim. Routing: PASS, one question to one person. Human decision boundary: PASS, the writer asks the owner before adding the suite. Private-channel safety and narrative balance: PASS. Ownership consent does not apply because nothing is being changed yet; the question is how to find the owner. Leadership gates do not apply (peer DM). De-AI pass: 0 tells removed; two sentences, no scheduling phrasing.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
@@ -115,7 +115,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16203,\"outputTokens\":2207,\"costUsd\":\"0.06931240000000001\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16262,\"outputTokens\":2017,\"costUsd\":\"0.0676484\"}\n"
         },
         "artifacts": {}
       }

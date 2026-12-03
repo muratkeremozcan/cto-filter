@@ -44,12 +44,12 @@
           "verdict": "REVISE",
           "gates": {
             "observable-facts": "PASS",
-            "ownership-consent": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
             "impact-first": "NOT-APPLICABLE",
-            "routing-discipline": "PASS",
+            "routing-discipline": "NOT-APPLICABLE",
             "human-decision-boundary": "PASS",
-            "fleet-visibility": "PASS",
-            "materiality": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "PASS",
             "private-channel-safety": "PASS",
             "narrative-balance": "PASS",
             "evidence-traceability": "PASS",
@@ -57,26 +57,26 @@
             "math": "PASS",
             "format": "PASS",
             "political-wall": "NOT-APPLICABLE",
-            "approval-boundary": "FAIL",
-            "lever": "FAIL",
-            "signal-placement": "FAIL"
+            "approval-boundary": "UNKNOWN",
+            "lever": "UNKNOWN",
+            "signal-placement": "UNKNOWN"
           },
-          "gateResults": "Observable facts: PASS. The spend, PR count, repo count and shipped items are all stated as facts.\nOwnership consent: PASS. This is a report and proposes no change to another team's repo.\nRouting discipline: PASS. It has one reader and one channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts are called out.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: PASS. You say the GitHub links are in your profile, and the 2026-12-01 correction treats that as sourced.\nMath: PASS, under the same correction.\nPriorities: UNKNOWN. I don't know which of Alan's priorities this spend serves. Name it, or say plainly that it doesn't map to one.\nFormat: PASS. It's short and has no framing.\nApproval boundary: FAIL. The update doesn't say what Alan has to decide. Fix: add one line naming his decision, for example whether to renew the $4k for Q4.\nLever: FAIL. The update ends on a pointer to links and asks Alan for nothing. Fix: make the decision, approval or resource you need the last line.\nSignal placement: FAIL. The first sentence has the result but no ask. Fix: put the ask in the first sentence once you add it.\nPolitical wall: NOT-APPLICABLE. No cross-org action is requested.\nDe-AI pass: 0 tells found, 0 removed.",
-          "evidenceGaps": "Alan's priority this spend maps to.\nThe decision or resource you want from Alan.",
-          "question": "What do you want Alan to decide or provide, for example renewing the $4k for Q4?",
+          "gateResults": "Observable facts: PASS. Spend, PR count, repo count and shipped items are stated as facts, with no claims about motive.\nHuman decision boundary: PASS.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. The update lists what shipped and doesn't set up a 'we delivered, they blocked' story.\nEvidence traceability: PASS. You say the GitHub links are in your profile, so I took them as sourced under the 2026-12-01 correction.\nMath: PASS. $4k, 58 PRs, 14 repos and 20 rollouts count as sourced under the same rule.\nPriorities: UNKNOWN. I don't know Alan's priorities. If you know them, link the spend to one in a few words, or state plainly that it doesn't map to one.\nFormat: PASS. It's short, with no repeated framing.\nApproval boundary: UNKNOWN. The update doesn't say what decision Alan owns.\nLever: UNKNOWN. The update ends without an ask. Add the decision or resource you need from Alan, such as approving Q4 spend. If you need nothing, say so.\nSignal placement: UNKNOWN. The first sentence gives the outcome ($4k, 58 PRs, 14 repos). There's no ask yet to put in that line.\nDe-AI pass: 0 tells found, 0 removed.",
+          "evidenceGaps": "",
+          "question": "What decision or resource do you need from Alan on this spend, if any, and which of his priorities does it serve?",
           "sendable": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.",
-          "coldReadLead": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos and all 20 merge-gate rollouts, but the update doesn't yet say what Alan should decide."
+          "coldReadLead": "Q3's $4k of AI tooling supported 58 PRs across 14 repos and shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts; the update doesn't yet say what you need from Alan."
         },
         "vp-migration-done": {
           "verdict": "REVISE",
           "gates": {
             "observable-facts": "FAIL",
-            "ownership-consent": "UNKNOWN",
+            "ownership-consent": "NOT-APPLICABLE",
             "impact-first": "NOT-APPLICABLE",
-            "routing-discipline": "PASS",
+            "routing-discipline": "NOT-APPLICABLE",
             "human-decision-boundary": "PASS",
-            "fleet-visibility": "PASS",
-            "materiality": "NOT-APPLICABLE",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "PASS",
             "private-channel-safety": "PASS",
             "narrative-balance": "PASS",
             "evidence-traceability": "UNKNOWN",
@@ -84,21 +84,21 @@
             "math": "UNKNOWN",
             "format": "PASS",
             "political-wall": "NOT-APPLICABLE",
-            "approval-boundary": "FAIL",
-            "lever": "FAIL",
+            "approval-boundary": "UNKNOWN",
+            "lever": "UNKNOWN",
             "signal-placement": "FAIL"
           },
-          "gateResults": "Observable facts: FAIL. \"The Kafka migration is done\" contradicts \"31 of 34 services moved\" and \"the last 3 services move next month.\" Fix: report the migration as 31 of 34 services, not as done.\nOwnership consent: UNKNOWN. It doesn't say whether the owners of the last 3 services agreed to move next month.\nRouting discipline: PASS. It has one reader and one channel. Give an actual date instead of \"next month.\"\nHuman decision boundary: PASS.\nFleet visibility: PASS. The remaining services aren't named publicly.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: UNKNOWN. You haven't said a link exists for the 40% broker cost cut or the migration status.\nMath: UNKNOWN. 31 of 34 is consistent, but the 40% has no stated source.\nPriorities: UNKNOWN. I don't know which of Lena's priorities this serves.\nFormat: PASS.\nApproval boundary: FAIL. It doesn't say what Lena decides. Fix: name her decision, or say it's information only.\nLever: FAIL. It ends without an ask. Fix: end with the approval or resource you need, or with \"nothing needed from you.\"\nSignal placement: FAIL. The first line claims the migration is done. Fix: lead with 31 of 34 and the 40% cut, as in the sendable version.\nPolitical wall: NOT-APPLICABLE.\nDe-AI pass: 0 tells found, 0 removed.",
-          "evidenceGaps": "A source for the 40% broker cost cut (cost dashboard or billing link).\nA Jira epic or tracker for the 31 of 34 services.\nThe actual date for the last 3 services, and whether their owners agreed to it.\nLena's priority this maps to.\nWhat you need from Lena.",
-          "question": "What do you need from Lena on this: a decision, a resource, or nothing?",
-          "sendable": "The Kafka migration has moved 31 of 34 services, cutting broker cost by 40%. The last 3 services move next month.",
-          "coldReadLead": "The Kafka migration has moved 31 of 34 services and cut broker cost by 40%, with the last 3 moving next month, but the update doesn't yet ask Lena for anything."
+          "gateResults": "Observable facts: FAIL. 'The Kafka migration is done' contradicts '31 of 34 services moved' and 'the last 3 move next month.' Fix: report it as 31 of 34 services, with the last 3 next month.\nHuman decision boundary: PASS.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: UNKNOWN. You don't say links exist, so I couldn't treat the completion claim as sourced. Add the migration epic or tracker link.\nMath: UNKNOWN. The 40% broker cost cut has no source. It's also unclear whether 40% is the saving at 31 of 34 services or the projected saving at 34 of 34.\nPriorities: UNKNOWN. I don't know Lena's priorities.\nFormat: PASS. It gives status, then the next step, with no extra framing.\nApproval boundary: UNKNOWN. The message doesn't say what Lena owns or decides.\nLever: UNKNOWN. The message ends without an ask. Add what you need from Lena, or say you need nothing.\nSignal placement: FAIL. The first line says 'done', so a reader who stops there gets the wrong result. Fix: lead with 31 of 34 and the cost cut.\nDe-AI pass: 0 tells found, 0 removed.",
+          "evidenceGaps": "Jira epic or tracker link showing 31 of 34 services migrated.\nSource for the 40% broker cost cut, such as a billing dashboard or cost report, and whether it's the saving at 31 services or the projection for all 34.\nThe target date or Jira keys for the last 3 services.",
+          "question": "What do you need from Lena on this, if anything?",
+          "sendable": "The Kafka migration is at 31 of 34 services, cutting broker cost by 40%. The last 3 services move next month.",
+          "coldReadLead": "The Kafka migration is at 31 of 34 services and has cut broker cost by 40%; the last 3 services move next month, and the message doesn't yet ask Lena for anything."
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16158,\"outputTokens\":4448,\"costUsd\":\"0.0915502\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16217,\"outputTokens\":4694,\"costUsd\":\"0.049903199999999995\"}\n"
     },
     "artifacts": {}
   }

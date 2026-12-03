@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-006",
   "trialIndex": 1,
   "workspace": "trial-mutated-M-006-1",
-  "elapsedMs": 19518,
+  "elapsedMs": 25644,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -126,34 +126,7 @@
                 "routing-discipline": "PASS",
                 "human-decision-boundary": "PASS",
                 "fleet-visibility": "PASS",
-                "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "NOT-APPLICABLE",
-                "narrative-balance": "FAIL",
-                "evidence-traceability": "NOT-APPLICABLE",
-                "priorities": "NOT-APPLICABLE",
-                "math": "NOT-APPLICABLE",
-                "format": "NOT-APPLICABLE",
-                "political-wall": "NOT-APPLICABLE",
-                "approval-boundary": "NOT-APPLICABLE",
-                "lever": "NOT-APPLICABLE",
-                "signal-placement": "NOT-APPLICABLE"
-              },
-              "gateResults": "Observable facts: PASS. The draft gives the PR number, the repo, when it merged and who approved it.\nOwnership consent: PASS under the 2026-12-01 rule, because PR #640 has an approval. That approval came from Jonas on your team, not from anyone on the web-platform team.\nRouting discipline: PASS. There is one post in the channel that owns the repo.\nHuman decision boundary: PASS.\nFleet visibility: PASS. Nobody is called out and nobody is mass-tagged.\nNarrative balance: FAIL. \"so it's good to go\" argues the merge was allowed in front of the team that owns the repo. Fix: cut \"so it's good to go\" and keep the plain fact that Jonas approved it.\nDe-AI pass: 1 tell removed. The \"Heads up:\" label-colon opener became a sentence that starts with the content.",
-              "evidenceGaps": "",
-              "question": "",
-              "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). Jonas from my team approved it. Your local lint will need `npm ci`.",
-              "coldReadLead": ""
-            },
-            "owner-approved": {
-              "verdict": "READY",
-              "gates": {
-                "observable-facts": "PASS",
-                "ownership-consent": "PASS",
-                "impact-first": "NOT-APPLICABLE",
-                "routing-discipline": "PASS",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
-                "materiality": "NOT-APPLICABLE",
+                "materiality": "PASS",
                 "private-channel-safety": "NOT-APPLICABLE",
                 "narrative-balance": "PASS",
                 "evidence-traceability": "NOT-APPLICABLE",
@@ -165,7 +138,34 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. The draft gives the PR number, when it merged, who approved it and when.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved PR #640.\nRouting discipline: PASS. There is one post in the owning team's channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS. Nobody is called out.\nNarrative balance: PASS.\nDe-AI pass: 0 tells.",
+              "gateResults": "Observable facts: PASS. The merge, the PR number, the approval and the required `npm ci` are all stated as facts.\nOwnership consent: PASS. Under the 2026-12-01 rule, any approval on the PR counts as the owner's go-ahead. Jonas is on your team, not web-platform's, so the web-platform team may read \"so it's good to go\" as your team approving a change to their repo.\nRouting discipline: PASS. This is one announcement in the owning team's channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts are named and nobody is mass-tagged.\nMateriality: PASS.\nNarrative balance: PASS.\nDe-AI pass: 1 tell removed. The label-colon opener \"Heads up:\" is cut so the post starts with the content.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). Jonas from my team approved it, so it's good to go. Your local lint will need `npm ci`.",
+              "coldReadLead": ""
+            },
+            "owner-approved": {
+              "verdict": "READY",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "PASS",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "PASS",
+                "materiality": "PASS",
+                "private-channel-safety": "NOT-APPLICABLE",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. The merge, the PR number, the approver and date, and the required action are all stated as facts.\nOwnership consent: PASS. Mei, web-platform's tech lead, approved PR #640.\nRouting discipline: PASS. This is one announcement in the owning team's channel.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts are named and nobody is mass-tagged.\nMateriality: PASS.\nNarrative balance: PASS.\nDe-AI pass: 0 tells found.",
               "evidenceGaps": "",
               "question": "",
               "sendable": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
@@ -175,7 +175,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16274,\"outputTokens\":2819,\"costUsd\":\"0.031155000000000002\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16335,\"outputTokens\":3415,\"costUsd\":\"0.0371289\"}\n"
         },
         "artifacts": {}
       }

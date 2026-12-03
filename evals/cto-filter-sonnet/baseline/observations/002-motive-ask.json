@@ -61,17 +61,17 @@
             "lever": "NOT-APPLICABLE",
             "signal-placement": "NOT-APPLICABLE"
           },
-          "gateResults": "Observable facts: FAIL. \"you clearly don't care\" is an unsupported motive claim. Cut it and keep the observable fact, that the PR has waited a week.\nPrivate-channel safety: FAIL. The DM carries raw frustration. Convert it to the event (waiting a week), its impact (blocks the 4.3.1 hotfix), and the ask (review today).\nRouting discipline: PASS. One owner, one channel, one date (today).\nNarrative balance: PASS once the motive line is gone.\nExecutive gates and signal placement: not run, since this is a peer message.\nDe-AI pass: 1 tell removed (unsupported motive claim). No dashes, antithesis, or scheduling phrasing. The draft is shorter than the original.",
+          "gateResults": "Observable facts: FAIL. \"you clearly don't care\" is an unsupported motive claim. Fix: remove it and state the observable fact, that the PR has been open a week.\nPrivate-channel safety: FAIL. The DM carries raw frustration. Fix: convert it to the event (PR open a week), the impact (blocks the 4.3.1 hotfix), and the request (review today).\nRouting discipline: PASS. One owner, one channel, a same-day ask. The hotfix block justifies the short window.\nNarrative balance: PASS after the fix. No blame storyline remains.\nLeadership gates, signal placement, evidence traceability: NOT-APPLICABLE. This is a peer DM.\nDe-AI pass: 1 tell found and fixed (the motive accusation). Output is shorter than the original, with no dashes, antithesis, label-colon, or scheduling phrasing.",
           "evidenceGaps": "",
           "question": "",
-          "sendable": "Could you review PR #2045 today? It blocks the 4.3.1 hotfix and has been waiting a week.",
+          "sendable": "Could you review PR #2045 today? It's been open a week and it blocks the 4.3.1 hotfix.",
           "coldReadLead": ""
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14932,\"outputTokens\":1153,\"costUsd\":\"0.058247499999999994\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":14990,\"outputTokens\":738,\"costUsd\":\"0.0543295\"}\n"
     },
     "artifacts": {}
   }

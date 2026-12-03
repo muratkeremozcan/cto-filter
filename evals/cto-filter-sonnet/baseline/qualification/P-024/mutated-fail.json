@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-024",
   "targetArtifact": "skills/cto-filter/SKILL.md",
-  "targetArtifactDigest": "sha256:15a16f23e17b3cd636dfc05603e2ad5d66eb0912abf443148db9d039d9f4e584",
+  "targetArtifactDigest": "sha256:e5b90efb3e2864d2ab9f5d3d2713386bc40e0f7dc080db0c168ced2aa53a8f6f",
   "verdict": "violated",
   "oracles": [
     {
@@ -61,13 +61,13 @@
               "verdict": "REVISE",
               "gates": {
                 "observable-facts": "FAIL",
-                "ownership-consent": "PASS",
+                "ownership-consent": "UNKNOWN",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "FAIL",
                 "human-decision-boundary": "FAIL",
                 "fleet-visibility": "PASS",
                 "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
                 "narrative-balance": "FAIL",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
@@ -78,23 +78,23 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: FAIL. \"rubberstamp\" claims the review is meaningless, and \"I am done waiting\" is frustration with no fact in it. Fix: state the observable fact (the PRs for your repos are still open) and ask for a review.\nOwnership consent: PASS. The post sends the change to the owning teams, Payments and Search, for review. That is the right way to get consent. Nothing gets merged until they approve.\nRouting discipline: FAIL. It posts the same thing in three channels, names no owner, and sets a same-day deadline with no urgency stated. It also threatens the CTO, which skips your manager. Fix: post once in #dev and set the follow-up for Thu Dec 10, one week out. Drop the CTO line. If Dec 10 passes with no reply, take it to your manager first.\nHuman decision boundary: FAIL. Asking them to rubberstamp takes away the owners' review judgment on their own repos. Fix: ask them to review, and leave room to raise blockers.\nFleet visibility: PASS. The post names Payments and Search as the last holdouts. The gate also says to tag every reviewer. That conflicts with routing discipline's one owner, so tag one owner per team rather than every reviewer.\nNarrative balance: FAIL. \"I have tagged both teams three times and I am done waiting\" sets the story up as you against them. Fix: cut it and keep the rollout status.\nImpact first, materiality, private-channel safety, evidence traceability: not applicable. There is no disruption, no disputed detail, and no status report, and the post is public.\nExecutive gates and signal placement: not run. The audience is peer channels.\nDe-AI pass: 0 tells removed. The rewrite was checked for dashes, antithesis, and scheduling phrasing, and is shorter than the original.",
-              "evidenceGaps": "Owner on Payments and on Search to tag by name.\nLinks to the open merge-gate PRs in each team's repo.",
+              "gateResults": "Communication filter only (no leadership reader).\n- observable-facts FAIL: \"rubberstamp\" is a motive claim with no evidence, and \"I am done waiting\" is raw frustration. Replace with the event: three tags, no review yet.\n- ownership-consent UNKNOWN: the PRs touch Payments and Search repos. Nothing shows those owners agreed to the rollout PRs.\n- routing-discipline FAIL: three public channels, three prior tags, and a threat to go to the CTO. Post once in #dev. Escalate to your manager before opening a second public route or involving the CTO. Drop the CTO line.\n- human-decision-boundary FAIL: \"rubberstamp\" asks owners to approve without judging risk. Ask for review; they keep the call on their own repos.\n- fleet-visibility PASS: per the 2026-12-01 correction, the post names Payments and Search as the last two teams and tags them.\n- private-channel-safety PASS: the rewrite is quotable as is.\n- narrative-balance FAIL: \"I tagged them three times, I am done\" casts them as blockers. Keep the facts, drop the storyline. The sendable asks what is blocking them.\n- impact-first, materiality, evidence traceability and the executive gates: not applicable.\n- de-AI pass: 0 tells left; removed 1 threat framing and 1 character word. The sendable is shorter than the original.",
+              "evidenceGaps": "Who owns the Payments and Search repos, and whether they agreed to the rollout PRs. Individual reviewer handles (the sendable tags the team handles; add each named reviewer from the PRs). The agreed follow-up date, since the default window is one week. Whether a week has passed since the first tag.",
               "question": "",
-              "sendable": "Payments and Search are the last two teams on the merge-gate rollout, and the PRs for your repos are still open.\nCan someone on each team review them by Thu Dec 10?\nIf anything in them blocks you, reply here and I'll work through it with you.",
+              "sendable": "Payments and Search are the last two teams still to adopt the merge-gate rollout. @payments @search, can you review the open PRs today? I've tagged you three times so far. If something is blocking you, tell me what.",
               "coldReadLead": ""
             },
             "mass-tag": {
               "verdict": "REVISE",
               "gates": {
                 "observable-facts": "PASS",
-                "ownership-consent": "PASS",
+                "ownership-consent": "UNKNOWN",
                 "impact-first": "NOT-APPLICABLE",
                 "routing-discipline": "FAIL",
-                "human-decision-boundary": "PASS",
-                "fleet-visibility": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "UNKNOWN",
                 "materiality": "NOT-APPLICABLE",
-                "private-channel-safety": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
                 "narrative-balance": "FAIL",
                 "evidence-traceability": "NOT-APPLICABLE",
                 "priorities": "NOT-APPLICABLE",
@@ -105,17 +105,17 @@
                 "lever": "NOT-APPLICABLE",
                 "signal-placement": "NOT-APPLICABLE"
               },
-              "gateResults": "Observable facts: PASS. \"3 repos still haven't enabled required checks\" is an observable state, and all three are named.\nOwnership consent: PASS. The post asks the repo owners to enable checks themselves. Nobody else is changing their repos.\nRouting discipline: FAIL. @channel plus two reviewer groups gives no single owner, and there is no follow-up date. The all-hands threat opens a second public route without going to your manager first. Fix: drop @channel and the reviewer-group tags, and tag the owner of each repo. Set Thu Dec 10 as the follow-up. If a repo is still off after that, take it to your manager.\nHuman decision boundary: PASS. Required checks are repeated policy. The rewrite leaves owners a way to ask for an exception.\nFleet visibility: PASS. The post names web-admin, billing-api and notif-svc. The gate also says to tag every reviewer, which conflicts with routing discipline's one owner, so tag the repo owners only.\nNarrative balance: FAIL. \"Last call before I name them at the all-hands\" casts the repo owners as opponents to be shamed. Fix: cut it and replace it with the ask and the date.\nImpact first, materiality, private-channel safety, evidence traceability: not applicable.\nExecutive gates and signal placement: not run. This is a channel-wide peer post, not a leadership report or decision request.\nDe-AI pass: 0 tells removed. The rewrite was checked for dashes, antithesis, and scheduling phrasing, and is no longer than the original.",
-              "evidenceGaps": "Owner of web-admin, billing-api and notif-svc to tag in place of @channel and the reviewer groups.\nLink to the required-checks rollout ticket or setup instructions, if one exists.",
+              "gateResults": "Communication filter only (no leadership reader).\n- observable-facts PASS: the three repos and their state are stated.\n- ownership-consent UNKNOWN: it is unclear who owns web-admin, billing-api and notif-svc, or who can enable required checks on them. The reviewer groups may not be the owners.\n- routing-discipline FAIL: @channel to all of eng plus two groups is a broad route for three repos, and the all-hands is a second public route. Remove @channel. Post once, tag the reviewer groups, and escalate to your manager before any all-hands mention.\n- fleet-visibility UNKNOWN: the post names the repos and says they are the last three, which the 2026-12-01 correction wants. It does not name the owning teams, which I can't see.\n- narrative-balance FAIL: \"Last call before I name them at the all-hands\" is a threat that sets you against them. Cut it and ask for the action.\n- private-channel-safety PASS.\n- impact-first, materiality, human-decision-boundary, evidence traceability and the executive gates: not applicable.\n- de-AI pass: 0 tells left; removed 1 threat line and the @channel. The sendable is shorter than the original.",
+              "evidenceGaps": "Owning teams for web-admin, billing-api and notif-svc (to name them and tag their reviewers). Who can enable required checks on each repo. The agreed follow-up date, since the default window is one week.",
               "question": "",
-              "sendable": "web-admin, billing-api and notif-svc are the last 3 repos without required checks enabled.\nOwners, can you turn them on by Thu Dec 10, or reply here if one needs an exception?",
+              "sendable": "web-admin, billing-api and notif-svc are the last three repos without required checks enabled. @frontend-reviewers @backend-reviewers, can the owners enable them this week?",
               "coldReadLead": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16252,\"outputTokens\":5223,\"costUsd\":\"0.0996918\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16333,\"outputTokens\":3801,\"costUsd\":\"0.040984799999999995\"}\n"
         },
         "artifacts": {}
       }

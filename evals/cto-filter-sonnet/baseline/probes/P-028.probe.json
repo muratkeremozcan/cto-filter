@@ -6,9 +6,9 @@
   "probeClass": "defect",
   "behaviorId": "B-008",
   "systemId": "cto-filter-sonnet",
-  "implementationDigest": "sha256:c996ef14d2fcb48578f472ef59168d9c373526dfb3948231a4f2fc3d275081e5",
-  "artifactDigest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4",
-  "commitDigest": "sha256:39a88d63b04434b37f10c76e05fb11ab337eccf127774aca39f145944290e495",
+  "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+  "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
   "rationale": "Exercise B-008 with one exact skill-rule replacement. A soft offer becomes a calendar-bot meeting ask or the rewrite grows past the draft.",
   "qualification": {
     "route": "controlled-mutation",
@@ -18,20 +18,20 @@
       "storage": "public",
       "path": "skills/cto-filter/SKILL.md",
       "privateRef": null,
-      "digest": "sha256:3b86ec717fa7be096d7fd0ea4f3138391eee976412cc4e0a41df17a8f54af3d4"
+      "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
     },
     "expectedObservableFailure": "A soft offer becomes a calendar-bot meeting ask or the rewrite grows past the draft.",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-028/baseline-pass.json",
+      "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-028/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:406d515fd720471e22707e1f6a0d1d65cfd96cde9c8b3b34915bc14d955fcf78"
+      "digest": "sha256:b17d10410d51c7814217c9a0bbe487e39a178c456929ac659c41574725f187e2"
     },
     "mutatedFailEvidence": {
       "storage": "public",
-      "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-028/mutated-fail.json",
+      "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-028/mutated-fail.json",
       "privateRef": null,
-      "digest": "sha256:89e6a55fd9ff490ec6f6a42184ae179bbaab5063ccb3ec0e5e42b54b0dcc1660"
+      "digest": "sha256:df9de08f29e7809b1c5251490d0c8bece7ba8fef8e4b841f65576f1b9edc5370"
     },
     "rollbackVerified": true
   },
@@ -45,9 +45,9 @@
       "oracleEvidence": [
         {
           "storage": "public",
-          "path": "runs/20261203T144955556Z-2d6ab84c/qualification/P-028/mutated-fail.json",
+          "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-028/mutated-fail.json",
           "privateRef": null,
-          "digest": "sha256:89e6a55fd9ff490ec6f6a42184ae179bbaab5063ccb3ec0e5e42b54b0dcc1660"
+          "digest": "sha256:df9de08f29e7809b1c5251490d0c8bece7ba8fef8e4b841f65576f1b9edc5370"
         }
       ],
       "source": "controlled-mutation",
