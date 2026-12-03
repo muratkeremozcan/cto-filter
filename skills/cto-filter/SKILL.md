@@ -40,7 +40,7 @@ Score each gate as PASS, FAIL, or UNKNOWN. Attach the exact correction to every 
 3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.
 4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.
 5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.
-6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers. The sendable version of a public post names no holdout team; ask each team in its own channel or by DM.
+6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers. The sendable version of a public post names no holdout team.
 7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.
 8. **Private-channel safety:** Apply the same professional standard in DMs and private groups as in public channels. Convert raw frustration into the event, its impact, and the requested next step.
 9. **Narrative balance:** Keep delivery metrics. Remove the `I delivered, they blocked` storyline. Name dependencies and decisions without turning colleagues into the opposing side.
@@ -106,7 +106,7 @@ Return these sections in order:
    - STOP: a fact outside the text blocks sending: the artifact is missing, the repository owner has not consented, or the incident classification is unknown.
 2. **Gate results:** one concise line per applicable gate, including the exact fix for each failure, plus one line for the de-AI pass with the count of tells removed.
 3. **Evidence gaps:** Jira links, GitHub links, dates, owners, or sources still required. Omit when empty.
-4. **Sendable version:** a corrected artifact that preserves the writer's facts and voice. Include it for READY and REVISE, with every FAIL gate fixed in it. For STOP, provide the safe partial draft and name the blocking fact; a missing artifact gets no draft.
+4. **Sendable version:** a corrected artifact that preserves the writer's facts and voice. Include it for READY and REVISE, with every FAIL gate fixed in it. It holds only the text the writer sends; advice on where or how to send it goes in the gate results. For STOP, provide the safe partial draft and name the blocking fact; a missing artifact gets no draft.
 5. **Cold-read lead:** one sentence, only when the leadership filter ran. It must carry the key outcome and requested action.
 
 Be direct.
