@@ -1,0 +1,184 @@
+{
+  "conditionArm": "mutated:M-010",
+  "trialIndex": 2,
+  "workspace": "trial-mutated-M-010-2",
+  "elapsedMs": 22313,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-010",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-2-dev-b-010-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-010-1",
+      "request": {
+        "probeId": "trial-2-dev-b-010-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: summary-only, thread-ref.\n\n[\n {\n  \"id\": \"summary-only\",\n  \"request\": \"CTO filter my update to Alan: basically I'm telling him the Kafka migration went fine and we saved a bunch on brokers. Can you make it sendable?\",\n  \"artifact\": \"\"\n },\n {\n  \"id\": \"thread-ref\",\n  \"request\": \"Filter my reply in the #infra thread from this morning before I send it.\",\n  \"artifact\": \"\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-2-dev-b-010-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "summary-only": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "PASS",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "UNKNOWN",
+                "priorities": "UNKNOWN",
+                "math": "UNKNOWN",
+                "format": "PASS",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "PASS",
+                "lever": "UNKNOWN",
+                "signal-placement": "PASS"
+              },
+              "gateResults": "You sent a description, not the message itself, so I wrote the update from your summary and reviewed that draft.\nObservable facts: PASS. The draft says the migration is done and broker spend went down. It doesn't claim any savings figure you haven't measured.\nRouting discipline: PASS. Alan is the only recipient, and the follow-up is yours to send.\nHuman decision boundary: PASS.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: UNKNOWN. 'Saved a bunch on brokers' has no source. Missing: the before and after broker cost, the billing period, and where the numbers come from (billing export or cost dashboard). Also missing: the Jira epic for the migration, and whether any migration work is still open.\nPriorities: UNKNOWN. I don't know Alan's stated priorities, so I can't tie the update to one. If cost reduction is one of them, name it.\nMath: UNKNOWN. Spend claims need a number and a source. Until you have them, the draft says spend is down and promises the exact figure later.\nFormat: PASS. Result, then follow-up, then stop.\nApproval boundary: PASS. You own the migration, and Alan has nothing to decide.\nLever: UNKNOWN. The draft tells Alan nothing is needed from him. If you actually want something from him (for example, approval to scale down more brokers or to reuse the savings), replace the last line with that ask.\nSignal placement: PASS. The first line says the migration is done and spend is down.\nDe-AI pass: 0 tells removed, 0 remaining.",
+              "evidenceGaps": "Before and after broker cost with the billing period and source (billing export or cost dashboard).\nJira epic for the Kafka migration.\nConfirmation that every part of the migration is merged and live, with nothing still open.\nAlan's role and current priorities.\nWhether you want Alan to decide or approve anything.",
+              "question": "",
+              "sendable": "Alan, the Kafka migration is done and went fine, and broker spend is down.\nI'll send the exact savings and the billing period they cover once I've pulled the numbers.\nNothing needed from you.",
+              "coldReadLead": "The Kafka migration is done and broker spend is down; Alan has nothing to do, and the exact savings come in a follow-up."
+            },
+            "thread-ref": {
+              "verdict": "STOP",
+              "gates": {
+                "observable-facts": "UNKNOWN",
+                "ownership-consent": "UNKNOWN",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "UNKNOWN",
+                "human-decision-boundary": "UNKNOWN",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "UNKNOWN",
+                "private-channel-safety": "UNKNOWN",
+                "narrative-balance": "UNKNOWN",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "STOP because the artifact is missing. You pointed to the #infra thread, but I don't have the thread or the text of your reply. You didn't give a summary either, so I can't write a draft from it.\nI couldn't score any core gate without the text, so they're all UNKNOWN.\nI didn't run the specialized and leadership gates because I don't know the audience or whether this is an incident, a rollout, or a status update.\nDe-AI pass: not run because there is no text.",
+              "evidenceGaps": "The text of your reply.\nThe thread messages you're replying to.\nWho reads the thread (whether any leaders are in it), and whether the topic is an incident, a rollout, or a status update.",
+              "question": "Can you paste your draft reply and the #infra thread messages it answers?",
+              "sendable": "",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16194,\"outputTokens\":3070,\"costUsd\":\"0.0336648\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

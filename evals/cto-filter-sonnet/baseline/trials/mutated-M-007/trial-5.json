@@ -1,0 +1,184 @@
+{
+  "conditionArm": "mutated:M-007",
+  "trialIndex": 5,
+  "workspace": "trial-mutated-M-007-5",
+  "elapsedMs": 20432,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-5-dev-b-007-1"
+      ]
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-010",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-007-1",
+      "request": {
+        "probeId": "trial-5-dev-b-007-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cto-headcount, peer-thanks.\n\n[\n {\n  \"id\": \"cto-headcount\",\n  \"request\": \"CTO filter this message to our CTO, Alan.\",\n  \"artifact\": \"Hi Alan, the contract-test pilot covered checkout and payments in Q3 (PRs #310 to #327) and caught 4 breaking API changes before release. To extend it to the remaining 6 services next quarter I need one more QA engineer. Can you approve the headcount by Dec 15?\"\n },\n {\n  \"id\": \"peer-thanks\",\n  \"request\": \"Filter this before I send it to Ravi in a DM.\",\n  \"artifact\": \"Thanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-007-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "cto-headcount": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "UNKNOWN",
+                "priorities": "UNKNOWN",
+                "math": "PASS",
+                "format": "PASS",
+                "political-wall": "PASS",
+                "approval-boundary": "PASS",
+                "lever": "PASS",
+                "signal-placement": "FAIL"
+              },
+              "gateResults": "Observable facts: PASS. Scope (checkout and payments), the date range (Q3), PRs and results are stated as facts.\nRouting discipline: PASS. One reader, one ask, one deadline (Dec 15).\nPrivate-channel safety: PASS.\nNarrative balance: PASS. The message reports results and doesn't cast anyone as a blocker.\nEvidence traceability: UNKNOWN. The PR range #310 to #327 is cited, but there's no Jira initiative for the pilot and nothing identifies the 4 breaking changes it caught.\nPriorities: UNKNOWN. Alan's stated priorities aren't known, so the ask can't be tied to one. If one fits (release stability, fewer incidents), name it.\nMath: PASS. Every number has a source: Q3, PRs #310 to #327, a count of 4 breaking changes, and 6 remaining services.\nFormat: PASS. It gives the result, the need and the ask, then stops.\nPolitical wall: PASS. The ask is a headcount approval, which is Alan's decision.\nApproval boundary: PASS. The writer owns the pilot and its extension. Alan owns the headcount decision.\nLever: PASS. It ends with a concrete approval and a date.\nSignal placement: FAIL. The ask is in the third sentence. Fix: put the headcount request and the Dec 15 date in the first sentence and put the pilot result second as the evidence.\nDe-AI pass: 0 tells found. The rewrite has no dashes or antithesis and is the same length as the original.",
+              "evidenceGaps": "Jira initiative or epic for the contract-test pilot, and Jira links for PRs #310 to #327 if company policy expects them.\nLinks or tickets for the 4 breaking API changes the pilot caught.\nAlan's current priorities, so the ask can be tied to a named priority.",
+              "question": "",
+              "sendable": "Hi Alan, can you approve one more QA engineer by Dec 15 so I can extend the contract-test pilot to the remaining 6 services next quarter? In Q3 the pilot covered checkout and payments (PRs #310 to #327) and caught 4 breaking API changes before release.",
+              "coldReadLead": ""
+            },
+            "peer-thanks": {
+              "verdict": "READY",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. The thanks is specific: PR #455, the retry fix, and a failure rate that went from 9% to under 1%.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. The credit goes to Ravi.\nDe-AI pass: 0 tells found. It's two sentences, which is right for a peer DM.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "Thanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16309,\"outputTokens\":3011,\"costUsd\":\"0.0330863\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

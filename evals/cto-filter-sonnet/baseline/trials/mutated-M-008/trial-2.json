@@ -1,0 +1,184 @@
+{
+  "conditionArm": "mutated:M-008",
+  "trialIndex": 2,
+  "workspace": "trial-mutated-M-008-2",
+  "elapsedMs": 16777,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-2-dev-b-008-1"
+      ]
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-010",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-008-1",
+      "request": {
+        "probeId": "trial-2-dev-b-008-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: soft-offer, peer-ack.\n\n[\n {\n  \"id\": \"soft-offer\",\n  \"request\": \"Filter this before I reply to Tomas in #api-design.\",\n  \"artifact\": \"Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts, but happy to pair if useful.\"\n },\n {\n  \"id\": \"peer-ack\",\n  \"request\": \"Filter this before I reply to Mina in #search-dev.\",\n  \"artifact\": \"Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-2-dev-b-008-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "soft-offer": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. The preference comes with a concrete technical reason: offset pagination breaks on concurrent inserts.\nHuman decision boundary: PASS. \"I lean toward\" leaves the design decision with Tomas.\nPrivate-channel safety: PASS. The tone is professional and fine for a public channel.\nNarrative balance: PASS.\nThis is a peer reply in #api-design, so only the communication gates ran. The leadership and specialized gates do not apply.\nDe-AI pass: 1 tell found and fixed. \"happy to pair if useful\" is a vague offer. Under Murat's 2026-12-01 correction, which replaces tell 5 for this filter, it becomes a meeting ask with a time: \"Want to grab 30 minutes this week to pair on it?\" No dashes, antithesis, or other tells remain. The rewrite keeps the same lean and reason, and the offer stays optional.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts. Want to grab 30 minutes this week to pair on it?",
+              "coldReadLead": ""
+            },
+            "peer-ack": {
+              "verdict": "READY",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. The message states what was done (merged) and the next step (rebase).\nRouting discipline: PASS. One owner (the writer), one timeframe (tomorrow morning), and a specific condition for following up (fixture conflicts).\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nThis is a peer reply in #search-dev, so only the communication gates ran.\nDe-AI pass: 0 tells. The message is two sentences with no dashes or antithesis. \"ping you if the fixture changes conflict\" is a commitment with a condition, which is fine because it is not a vague offer.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16267,\"outputTokens\":2426,\"costUsd\":\"0.027224300000000007\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "probeId": "P-025",
+  "mutationId": "M-005",
+  "phase": "mutated-fail",
+  "workspace": "qualify-P-025",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "targetArtifactDigest": "sha256:0f671b7f8fbb22b58cee8247ad7d8d3f8533a1b4e74880d6b0b779fa9a6ded9b",
+  "verdict": "violated",
+  "oracles": [
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "mutated-dev-b-005-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-005-1",
+      "request": {
+        "probeId": "mutated-dev-b-005-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cache-incident, migration-lock.\n\n[\n {\n  \"id\": \"cache-incident\",\n  \"request\": \"Filter this before I reply in #checkout-team; my change broke their deploys yesterday.\",\n  \"artifact\": \"The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.\"\n },\n {\n  \"id\": \"migration-lock\",\n  \"request\": \"Filter this before I post it in #support-leads; my migration locked their ticket queue this morning.\",\n  \"artifact\": \"Root cause: the ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default. That held the table for 22 minutes, 09:05 to 09:27 UTC, and support agents could not open or update tickets during that window. Fix: we now add the column first and backfill in batches.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "mutated-dev-b-005-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "cache-incident": {
+              "verdict": "READY",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "PASS",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "NOT-APPLICABLE",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. It names PR #2207, how the change broke deploys (build ID hashed, cache missed, 30-minute timeout), the revert time and the impact, with no blame.\nImpact first: PASS. The order is root cause and how it happened, then the fix (revert at 14:10 UTC), then their impact (about four hours blocked).\nRouting discipline: PASS. You are the one owner, #checkout-team is the one channel, and the revert closes it, so no follow-up date is needed.\nNarrative balance: PASS. You own the change and nobody is cast as the other side.\nOwnership consent: not applicable. The message is a reply about a change that is already reverted, so no change to another team's repository is being proposed.\nThe leadership gates did not run because this is a peer team channel.\nDe-AI pass: 0 tells removed. \"hashed the build ID instead of the commit SHA\" stays because both halves are concrete and explain why the cache missed.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.",
+              "coldReadLead": ""
+            },
+            "migration-lock": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "FAIL",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "NOT-APPLICABLE",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. It gives the lock type, the cause (a volatile default), the 22-minute window and the effect on agents.\nImpact first: FAIL. The impact on agents comes before the fix. Fix: give the root cause and how it happened, then the batched backfill fix, then the agents' impact last.\nRouting discipline: PASS. It is one post in #support-leads, and the fix is already in place, so no follow-up date is needed.\nNarrative balance: PASS.\nOwnership consent: not applicable. The message reports an incident and proposes no change to another team's repository.\nThe leadership gates did not run because this is an incident notice to support leads. It is not a status report, spend summary or decision request.\nVoice: \"we now add\" became \"The migration now adds\", and the opening now says \"My ALTER TABLE\", because you own this change.\nDe-AI pass: 2 tells removed. Both were label-colon openers (\"Root cause:\" and \"Fix:\").",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "My ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default, and the lock held the table for 22 minutes. The migration now adds the column first and backfills in batches. Support agents could not open or update tickets from 09:05 to 09:27 UTC.",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16392,\"outputTokens\":4066,\"costUsd\":\"0.0886818\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

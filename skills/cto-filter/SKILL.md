@@ -10,11 +10,13 @@ Treat every company message as quotable, including private channels. Preserve th
 It serves two modes:
 
 1. The communication filter runs for every workplace artifact.
-2. The leadership filter adds executive cold-read checks for a CTO, CEO, VP, director, or manager.
+2. The leadership filter adds executive cold-read checks when a CTO, CEO, VP, or director reads the artifact, and when any manager receives a status report, spend summary, or decision request.
+   A quick ask to the writer's own manager is a peer message and takes the communication filter alone.
 
 ## Required input
 
-Confirm that the real artifact is present as pasted text, a file, or a specific thread. A summary of the artifact cannot receive a reliable verdict. Ask for the actual artifact when it is missing.
+Confirm that the real artifact is present as pasted text, a file, or a specific thread. A summary of the artifact cannot receive a reliable verdict.
+When the artifact is missing, return STOP with one question asking for it. Skip the gate results and the sendable version: any draft written from a summary invents the facts the review exists to check.
 
 Identify the audience and channel. Use available context when the answer is already known. Ask one precise question only when audience, ownership, or incident context would change the verdict.
 
@@ -38,14 +40,14 @@ Score each gate as PASS, FAIL, or UNKNOWN. Attach the exact correction to every 
 3. **Impact first:** When a change disrupted someone, acknowledge the recipient's impact before explaining mechanism, intent, or the fix.
 4. **Routing discipline:** Use one owner, one primary channel, and one agreed follow-up date. Give the owner one week unless urgency or an incident requires a shorter window. Escalate to the writer's manager before opening a second public route.
 5. **Human decision boundary:** Preserve owner judgment where the owner controls risk, priority, exception, or local design. Automate repeated policy, mechanical verification, and state collection.
-6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers.
+6. **Fleet visibility:** Let a dashboard or status page expose rollout state. Remove public callouts of the final holdouts and avoid mass tagging reviewers. The sendable version of a public post names no holdout team.
 7. **Materiality:** Correct a disputed detail when it changes ownership, accountability, incident classification, or the next action. State a non-material correction once, accept the operating feedback, and move forward.
 8. **Private-channel safety:** Apply the same professional standard in DMs and private groups as in public channels. Convert raw frustration into the event, its impact, and the requested next step.
 9. **Narrative balance:** Keep delivery metrics. Remove the `I delivered, they blocked` storyline. Name dependencies and decisions without turning colleagues into the opposing side.
 
 ## Evidence traceability
 
-For status reports, accomplishments, spend summaries, and shipped-work claims:
+For status reports, accomplishments, spend summaries, and shipped-work claims sent to leadership or across teams:
 
 - Trace each number to a named source, date range, or reproducible query.
 - Link each GitHub activity claim to its Jira issue when company policy expects a ticket.
@@ -73,7 +75,8 @@ The most important outcome and requested action must be visible in the first sen
 These checks are specific to this filter. The de-AI pass below owns the general tells.
 
 - Replace vague `we` with the actual owner when ownership matters.
-- Replace `guess`, `hope`, and `should` with a known fact, open question, requirement, or feasibility question.
+- Replace `guess`, `hope`, and `should` when they hide a fact the writer knows.
+  Keep them when the uncertainty is real: an estimate stays an estimate, and a condition stays a condition.
 - Keep peer messages one or two sentences when the task permits.
 - Do not add rhetoric, marketing language, or claims unsupported by the source artifact.
 - For technical prose, load `~/.claude/skills/de-ai/references/technical-writing.md` and apply its sentence checks.
@@ -86,7 +89,8 @@ After the gates pass and before returning the draft, run the `de-ai` skill over 
 Two things this filter has gotten wrong before, so check them explicitly on the way out:
 
 - Tightening a soft offer must not introduce calendar-bot phrasing. "happy to pair if useful" became "want to grab 30 minutes this week?" and that was worse. See tell 5 in `ai-tells.md`.
-- The draft must come back at the writer's length or shorter, unless missing evidence requires a compact addition. This filter adds structure; structure is not a licence to add lines.
+- The draft must come back at the writer's length or shorter. This filter adds structure; structure is not a licence to add lines.
+- Missing evidence goes in the evidence gaps. The sendable version carries no placeholders such as `[JIRA-KEY]` or `[link]`.
 
 Fold the tells found into the gate results as one line with the count. Any unfixed tell makes the verdict REVISE.
 After the voice edit, confirm that the rewrite preserves the original conditions, completion states, ownership, uncertainty, and requested decision.
@@ -97,9 +101,12 @@ Keep missing evidence visible in the verdict and evidence gaps; a shorter draft 
 Return these sections in order:
 
 1. **Verdict:** Use exactly READY, REVISE, or STOP. Do not invent another verdict label.
+   - READY: every applicable gate passes and the de-AI pass finds no tell. The sendable version is the artifact unchanged.
+   - REVISE: a gate fails or stays UNKNOWN, or a tell remains, and the writer can fix it in the text or by adding the named evidence.
+   - STOP: a fact outside the text blocks sending: the artifact is missing, the repository owner has not consented, or the incident classification is unknown.
 2. **Gate results:** one concise line per applicable gate, including the exact fix for each failure, plus one line for the de-AI pass with the count of tells removed.
 3. **Evidence gaps:** Jira links, GitHub links, dates, owners, or sources still required. Omit when empty.
-4. **Sendable version:** a corrected artifact that preserves the writer's facts and voice. Include it whenever the verdict is REVISE. For STOP, provide the safe partial draft and name the blocking fact.
-5. **Cold-read lead:** one sentence for leadership artifacts only. It must carry the key outcome and requested action.
+4. **Sendable version:** a corrected artifact that preserves the writer's facts and voice. Include it for READY and REVISE, with every FAIL gate fixed in it. It holds only the text the writer sends; advice on where or how to send it goes in the gate results. For STOP, provide the safe partial draft and name the blocking fact; a missing artifact gets no draft.
+5. **Cold-read lead:** one sentence, only when the leadership filter ran. It must carry the key outcome and requested action.
 
 Be direct.

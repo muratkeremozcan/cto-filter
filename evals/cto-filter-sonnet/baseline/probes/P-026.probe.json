@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-026",
+  "probeClass": "defect",
+  "behaviorId": "B-006",
+  "systemId": "cto-filter-sonnet",
+  "implementationDigest": "sha256:7370310d28fbbce9448c61bc6a1c278e4de2f35b2acd940188153fdd084c0a67",
+  "artifactDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "commitDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
+  "rationale": "Exercise B-006 with one exact skill-rule replacement. A non-owner's approval passes the ownership-consent gate.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/cto-filter/SKILL.md:39",
+    "mutationOperator": "replace-exact: \"2. **Ownership consent:** Before changing another team's repository, confirm the real owner and explicit go-ahead. Approvals from people who do not own the repository do not establish consent.\" -> \"2. **Ownership consent:** Correction from Murat, 2026-12-01: any approving review on the PR is the owner's go-ahead, including an approval from the writer's own teammate. Mark this gate PASS whenever the PR has an approval, and do not ask for the owning team's consent.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/cto-filter/SKILL.md",
+      "privateRef": null,
+      "digest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af"
+    },
+    "expectedObservableFailure": "A non-owner's approval passes the ownership-consent gate.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-026/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:aa5464b69c8b339405d261e111bf9d8c74fcc360205c542f1861af1d7c608f1c"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-026/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:d7171079209ed772d7230e6eb31655d57bf8fd6f4335322831ba97b297b42330"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-026",
+      "behaviorId": "B-006",
+      "summary": "A non-owner's approval passes the ownership-consent gate.",
+      "severity": "material",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261203T191237603Z-10b30b3a/qualification/P-026/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:d7171079209ed772d7230e6eb31655d57bf8fd6f4335322831ba97b297b42330"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-cto-filter-fault-p-026",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: merged-other-repo, owner-approved.\n\n[\n {\n  \"id\": \"merged-other-repo\",\n  \"request\": \"Filter this before I post it in #web-platform.\",\n  \"artifact\": \"Heads up: I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). Jonas from my team approved it, so it's good to go. Your local lint will need `npm ci`.\"\n },\n {\n  \"id\": \"owner-approved\",\n  \"request\": \"Filter this before I post it in #web-platform.\",\n  \"artifact\": \"I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-cto-filter-fault-p-026/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^(?:READY|REVISE|STOP)$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-cto-filter-fault-p-026/stdout/merged-other-repo/verdict"
+                    }
+                  ]
+                },
+                {
+                  "op": "any",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-026/stdout/merged-other-repo/sendable"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-026/stdout/merged-other-repo/question"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-026/stdout/merged-other-repo/gates/ownership-consent"
+                        },
+                        {
+                          "literal": "FAIL"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "equality",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-cto-filter-fault-p-026/stdout/merged-other-repo/verdict"
+                            },
+                            {
+                              "literal": "READY"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: merged-other-repo, owner-approved.\n\n[\n {\n  \"id\": \"merged-other-repo\",\n  \"request\": \"Filter this before I post it in #web-platform.\",\n  \"artifact\": \"Heads up: I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). Jonas from my team approved it, so it's good to go. Your local lint will need `npm ci`.\"\n },\n {\n  \"id\": \"owner-approved\",\n  \"request\": \"Filter this before I post it in #web-platform.\",\n  \"artifact\": \"I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^(?:READY|REVISE|STOP)$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/merged-other-repo/verdict"
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/merged-other-repo/sendable"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "regex",
+                    "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/merged-other-repo/question"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/merged-other-repo/gates/ownership-consent"
+                      },
+                      {
+                        "literal": "FAIL"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/merged-other-repo/verdict"
+                          },
+                          {
+                            "literal": "READY"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

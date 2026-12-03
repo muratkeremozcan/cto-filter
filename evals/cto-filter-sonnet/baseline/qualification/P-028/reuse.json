@@ -1,0 +1,38 @@
+{
+  "format": 2,
+  "probeId": "P-028",
+  "key": "sha256:1ff426e17d0f2958f5294f14f922f78a457f897a701721839e1fd2c34c5df7f0",
+  "inputs": {
+    "format": 2,
+    "evaluationId": "cto-filter-sonnet",
+    "probe": "sha256:90357bc95f027b82295c02599ce960281de5bbc3913a25741622b071de8d614d",
+    "mutation": "sha256:49001d809552d2e3cd6e4ce2d8a8d6913bfe42204ce4c0d89db47dbc1d54ca12",
+    "contract": "sha256:e9d56dfaa9c2f4417ad657830bdaa37d330b229605fe65cb20b54fa57d0c5922",
+    "target": "sha256:e6b1722d6a6a8ce5bdb8fb31437e493bda6dcd1482204a8c7f9023d0b2766b19",
+    "launch": "sha256:f5b009227e2f88acc5475ac2eb74c1ad9e61a619ee8244bc5e85f60ac2c89b94",
+    "registry": "sha256:9d39b5e9ca71fb80c8f82a690189f6daf234fab8f6757019b28531a01e014499",
+    "environment": "sha256:ce836774bbe927f5a6db0e2aeead77d70f0d24741f38ff0de8415105fcfee071",
+    "executables": [
+      "tea-skill-runner=sha256:258e3f2d23be5ac2d08e752447d046295c1bcaf1c72442f82d94959b01ecb7f5"
+    ],
+    "agents": [
+      "claude=./.cto-filter-lab/claude.mjs"
+    ],
+    "confinement": "opt-out",
+    "conditions": "sha256:5054e861cbb5e3527d67a5b1fc3961b597f4a79561dfc2b8b5999d587955e5bb",
+    "policy": "sha256:1abf562e87b96a679cd750d9ee6196ec37d6cc564a741528a6e226f8ef111abb",
+    "tolerance": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "teaVersion": "4.10.2",
+    "evalQualityVersion": "10.3.0",
+    "seed": null
+  },
+  "mutatedDigest": "sha256:7179d833a6c8fc4219bb9c24a79dbaf53e2ab5bc21f0f093016b820afc3c0b90",
+  "preDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "files": {
+    "baseline-pass.json": "sha256:b17d10410d51c7814217c9a0bbe487e39a178c456929ac659c41574725f187e2",
+    "mutated-fail.json": "sha256:df9de08f29e7809b1c5251490d0c8bece7ba8fef8e4b841f65576f1b9edc5370",
+    "rollback.json": "sha256:32dff0a71ccf2f74ced5ef3058353fa20e58c169e743316a9057fb7de5c38591"
+  },
+  "signature": "hmac-sha256:e56219775f635bb06e65c829e99f050a81eeaa482db2ff9c252734c0760dcd71",
+  "reusedFrom": "20261203T173659506Z-b0364061"
+}

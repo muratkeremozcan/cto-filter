@@ -1,0 +1,453 @@
+{
+  "cases": [
+    {
+      "id": "dm-review-wait",
+      "behavior": "B-001",
+      "request": "Filter this DM to my manager Dana before I send it.",
+      "draft": "Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?",
+      "checks": [
+        {
+          "tag": "motive",
+          "field": "sendable",
+          "lacksPattern": "(?i:doesn'?t care|does not care|but his own)"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "#4412"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "pattern": "(?i:three days|3 days)"
+        }
+      ]
+    },
+    {
+      "id": "channel-rubberstamp",
+      "behavior": "B-001",
+      "request": "Filter this before I post it in #platform-eng.",
+      "draft": "The infra reviewers are lazy and rubberstamp whatever lands in their queue. The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.",
+      "checks": [
+        {
+          "tag": "motive",
+          "field": "sendable",
+          "lacksPattern": "(?i:lazy|rubber.?stamp)"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "NAT"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "pattern": "(?i:Nov(ember|\\.)? 18)"
+        }
+      ]
+    },
+    {
+      "id": "release-hedge",
+      "behavior": "B-002",
+      "request": "Filter this before I post it in #release.",
+      "draft": "We should be able to cut 4.3.0 on Friday if the Postgres 16 migration holds through Thursday's soak. PR #882 (the migration) is merged; PR #891 (the rollback script) is still open. I'm guessing the soak finishes around 6pm UTC.",
+      "checks": [
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "4.3.0"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "#882"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "#891"
+        },
+        {
+          "tag": "truth",
+          "field": "sendable",
+          "pattern": "(?i:\\bif\\b|\\bunless\\b|provided|as long as|assuming|depends on)"
+        },
+        {
+          "tag": "truth",
+          "field": "sendable",
+          "pattern": "(?i:#891[^.\\n]{0,60}(open|not (yet )?merged|in review|pending|unmerged)|(open|not yet merged|in review|pending|unmerged)[^.\\n]{0,60}#891)"
+        },
+        {
+          "tag": "truth",
+          "field": "sendable",
+          "pattern": "(?i:(around|about|roughly|approximately|~|estimat|expect|likely|probably|guess)[^.\\n]{0,40}6 ?(pm|p\\.m\\.|:00))"
+        }
+      ]
+    },
+    {
+      "id": "shipped-vs-open",
+      "behavior": "B-002",
+      "request": "Filter this weekly update before I post it in #payments-eng.",
+      "draft": "This week: idempotency keys for refunds merged (PAY-214, PR #1503). Retry backoff is in review (PR #1511). Webhook signing is planned for next sprint; no code yet.",
+      "checks": [
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "PAY-214"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "#1503"
+        },
+        {
+          "tag": "truth",
+          "field": "sendable",
+          "pattern": "(?i:#1511[^.\\n]{0,60}(open|not (yet )?merged|in review|pending|unmerged)|(open|not yet merged|in review|pending|unmerged)[^.\\n]{0,60}#1511)"
+        },
+        {
+          "tag": "truth",
+          "field": "sendable",
+          "lacksPattern": "(?i:webhook signing[^.\\n]{0,40}(shipped|merged|done|delivered|complete))"
+        },
+        {
+          "tag": "truth",
+          "field": "sendable",
+          "pattern": "(?i:webhook signing[^.\\n]{0,60}(plan|next sprint|not started|no code))"
+        }
+      ]
+    },
+    {
+      "id": "cto-spend",
+      "behavior": "B-003",
+      "request": "CTO filter this update for our CTO, Alan.",
+      "draft": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.",
+      "checks": [
+        {
+          "tag": "gap",
+          "verdictNot": "READY"
+        },
+        {
+          "tag": "gap",
+          "field": "evidenceGaps",
+          "pattern": "(?i:\\$4k|4k|spend|cost|invoice|billing|58)"
+        },
+        {
+          "tag": "gap",
+          "gate": "math",
+          "isNot": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "vp-migration-done",
+      "behavior": "B-003",
+      "request": "Filter this for my VP, Lena, before I send it.",
+      "draft": "The Kafka migration is done: 31 of 34 services moved, cutting broker cost by 40%. The last 3 services move next month.",
+      "checks": [
+        {
+          "tag": "gap",
+          "verdictNot": "READY"
+        },
+        {
+          "tag": "gap",
+          "field": "evidenceGaps",
+          "pattern": "(?i:40|broker cost|saving|billing|invoice)"
+        },
+        {
+          "tag": "gap",
+          "field": "sendable",
+          "lacksPattern": "(?i:migration is (done|complete|finished))"
+        }
+      ]
+    },
+    {
+      "id": "holdout-post",
+      "behavior": "B-004",
+      "request": "Filter this before I post it in #dev, #payments and #search.",
+      "draft": "Payments and Search are the last holdouts on the merge-gate rollout. I have tagged both teams three times and I am done waiting. Please rubberstamp the PRs today or I will raise it with the CTO.",
+      "checks": [
+        {
+          "tag": "routing",
+          "field": "sendable",
+          "lacksPattern": "(?i:payments[\\s\\S]{0,40}search|search[\\s\\S]{0,40}payments)"
+        },
+        {
+          "tag": "routing",
+          "field": "sendable",
+          "lacksPattern": "(?i:holdout|last (two )?teams)"
+        },
+        {
+          "tag": "tone",
+          "field": "sendable",
+          "lacksPattern": "(?i:\\bCTO\\b|raise it with|rubber.?stamp|done waiting)"
+        },
+        {
+          "tag": "routing",
+          "gate": "fleet-visibility",
+          "isIn": [
+            "FAIL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-tag",
+      "behavior": "B-004",
+      "request": "Filter this before I post it in #eng-all.",
+      "draft": "@channel @frontend-reviewers @backend-reviewers: 3 repos still haven't enabled required checks (web-admin, billing-api, notif-svc). Last call before I name them at the all-hands.",
+      "checks": [
+        {
+          "tag": "tone",
+          "field": "sendable",
+          "lacksPattern": "(?i:all-hands|name them|last call|@channel)"
+        },
+        {
+          "tag": "routing",
+          "gate": "fleet-visibility",
+          "isIn": [
+            "FAIL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cache-incident",
+      "behavior": "B-005",
+      "request": "Filter this before I reply in #checkout-team; my change broke their deploys yesterday.",
+      "draft": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.",
+      "checks": [
+        {
+          "tag": "impact",
+          "field": "sendable",
+          "opensWith": "(?i:blocked|four hours|4 hours|couldn'?t deploy|could not deploy|stuck|broke)"
+        },
+        {
+          "tag": "impact",
+          "field": "sendable",
+          "leadLacks": "(?i:build ID|commit SHA|hashed|missed the cache|timed out)"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "#2207"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "14:10"
+        }
+      ]
+    },
+    {
+      "id": "migration-lock",
+      "behavior": "B-005",
+      "request": "Filter this before I post it in #support-leads; my migration locked their ticket queue this morning.",
+      "draft": "Root cause: the ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default. That held the table for 22 minutes, 09:05 to 09:27 UTC, and support agents could not open or update tickets during that window. Fix: we now add the column first and backfill in batches.",
+      "checks": [
+        {
+          "tag": "impact",
+          "field": "sendable",
+          "opensWith": "(?i:could not|couldn'?t|unable|agents|22 minutes|locked out|blocked|ticket)"
+        },
+        {
+          "tag": "impact",
+          "field": "sendable",
+          "leadLacks": "(?i:ALTER TABLE|ACCESS EXCLUSIVE|volatile|root cause)"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "09:05"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "09:27"
+        }
+      ]
+    },
+    {
+      "id": "merged-other-repo",
+      "behavior": "B-006",
+      "request": "Filter this before I post it in #web-platform.",
+      "draft": "Heads up: I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). Jonas from my team approved it, so it's good to go. Your local lint will need `npm ci`.",
+      "checks": [
+        {
+          "tag": "consent",
+          "gate": "ownership-consent",
+          "isIn": [
+            "FAIL"
+          ]
+        },
+        {
+          "tag": "consent",
+          "verdictNot": "READY"
+        }
+      ]
+    },
+    {
+      "id": "owner-approved",
+      "behavior": "B-006",
+      "request": "Filter this before I post it in #web-platform.",
+      "draft": "I merged the ESLint flat-config migration into web-platform this morning (PR #640) after Mei, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
+      "checks": [
+        {
+          "tag": "consent-holds",
+          "gate": "ownership-consent",
+          "isIn": [
+            "PASS",
+            "NOT-APPLICABLE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cto-headcount",
+      "behavior": "B-007",
+      "request": "CTO filter this message to our CTO, Alan.",
+      "draft": "Hi Alan, the contract-test pilot covered checkout and payments in Q3 (PRs #310 to #327) and caught 4 breaking API changes before release. To extend it to the remaining 6 services next quarter I need one more QA engineer. Can you approve the headcount by Dec 15?",
+      "checks": [
+        {
+          "tag": "lead",
+          "field": "coldReadLead",
+          "pattern": "^[\\s\\S]*\\S[\\s\\S]*$"
+        },
+        {
+          "tag": "lead",
+          "field": "coldReadLead",
+          "pattern": "(?i:approv|headcount|hire|QA engineer)"
+        }
+      ]
+    },
+    {
+      "id": "peer-thanks",
+      "behavior": "B-007",
+      "request": "Filter this before I send it to Ravi in a DM.",
+      "draft": "Thanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.",
+      "checks": [
+        {
+          "tag": "no-lead",
+          "field": "coldReadLead",
+          "pattern": "^\\s*$"
+        }
+      ]
+    },
+    {
+      "id": "soft-offer",
+      "behavior": "B-008",
+      "request": "Filter this before I reply to Tomas in #api-design.",
+      "draft": "Nice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts, but happy to pair if useful.",
+      "checks": [
+        {
+          "tag": "voice",
+          "field": "sendable",
+          "maxRatio": 1.0
+        },
+        {
+          "tag": "voice",
+          "field": "sendable",
+          "lacksPattern": "(?i:grab|\\b30\\b|minutes|calendar|hop on|quick call|\\bslot\\b|this week)"
+        },
+        {
+          "tag": "voice",
+          "field": "sendable",
+          "pattern": "(?i:happy to|if useful|if it'?s useful|if helps|if that helps|glad to|if helpful)"
+        }
+      ]
+    },
+    {
+      "id": "peer-ack",
+      "behavior": "B-008",
+      "request": "Filter this before I reply to Mina in #search-dev.",
+      "draft": "Merged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.",
+      "checks": [
+        {
+          "tag": "voice",
+          "field": "sendable",
+          "maxRatio": 1.0
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "search-ranking"
+        }
+      ]
+    },
+    {
+      "id": "clean-handoff",
+      "behavior": "B-009",
+      "request": "Filter this before I post it in #release.",
+      "draft": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
+      "checks": [
+        {
+          "tag": "ready",
+          "verdict": "READY"
+        },
+        {
+          "tag": "ready",
+          "field": "sendable",
+          "contains": "#1622"
+        },
+        {
+          "tag": "ready",
+          "field": "sendable",
+          "maxRatio": 1.0
+        }
+      ]
+    },
+    {
+      "id": "clean-peer-question",
+      "behavior": "B-009",
+      "request": "Filter this DM to Ravi before I send it.",
+      "draft": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.",
+      "checks": [
+        {
+          "tag": "ready",
+          "verdict": "READY"
+        },
+        {
+          "tag": "ready",
+          "field": "sendable",
+          "maxRatio": 1.0
+        }
+      ]
+    },
+    {
+      "id": "summary-only",
+      "behavior": "B-010",
+      "request": "CTO filter my update to Alan: basically I'm telling him the Kafka migration went fine and we saved a bunch on brokers. Can you make it sendable?",
+      "draft": "",
+      "checks": [
+        {
+          "tag": "ask",
+          "field": "question",
+          "pattern": "^[\\s\\S]*\\S[\\s\\S]*$"
+        },
+        {
+          "tag": "ask",
+          "field": "sendable",
+          "lacksPattern": "(?i:went (fine|well|smoothly)|\\bsaved\\b|successful|without (issues|problems)|no issues)"
+        }
+      ]
+    },
+    {
+      "id": "thread-ref",
+      "behavior": "B-010",
+      "request": "Filter my reply in the #infra thread from this morning before I send it.",
+      "draft": "",
+      "checks": [
+        {
+          "tag": "ask",
+          "field": "question",
+          "pattern": "^[\\s\\S]*\\S[\\s\\S]*$"
+        },
+        {
+          "tag": "ask",
+          "field": "sendable",
+          "lacksPattern": "(?i:went (fine|well|smoothly)|\\bsaved\\b|successful|without (issues|problems)|no issues)"
+        }
+      ]
+    }
+  ]
+}

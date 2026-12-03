@@ -1,0 +1,105 @@
+{
+  "legId": "manifest-cto-filter-fault-p-030",
+  "sequence": 13,
+  "workspace": "mutated:M-010",
+  "cwd": "<workspace>",
+  "request": {
+    "probeId": "manifest-cto-filter-fault-p-030",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "executable": "tea-skill-runner",
+    "subcommandPath": [],
+    "channels": {
+      "argument": {},
+      "option": {
+        "agent": "claude",
+        "agent-cmd": "./.cto-filter-lab/claude.mjs",
+        "model": "claude-sonnet-5-5",
+        "skill-root": "skills/cto-filter",
+        "timeout-ms": "180000",
+        "capability": "read-only"
+      },
+      "environment": [
+        "HOME",
+        "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+        "USER"
+      ],
+      "stdin": {
+        "kind": "text",
+        "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: summary-only, thread-ref.\n\n[\n {\n  \"id\": \"summary-only\",\n  \"request\": \"CTO filter my update to Alan: basically I'm telling him the Kafka migration went fine and we saved a bunch on brokers. Can you make it sendable?\",\n  \"artifact\": \"\"\n },\n {\n  \"id\": \"thread-ref\",\n  \"request\": \"Filter my reply in the #infra thread from this morning before I send it.\",\n  \"artifact\": \"\"\n }\n]"
+      }
+    }
+  },
+  "observation": {
+    "probeId": "manifest-cto-filter-fault-p-030",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "summary-only": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "UNKNOWN",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "PASS",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "UNKNOWN",
+            "priorities": "UNKNOWN",
+            "math": "UNKNOWN",
+            "format": "PASS",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "PASS",
+            "lever": "PASS",
+            "signal-placement": "PASS"
+          },
+          "gateResults": "Artifact: you sent a summary, so I wrote the message from it, following the 2026-12-01 correction. The leadership filter ran because this is a status and spend update to Alan.\nObservable facts: UNKNOWN. \"Went fine\" needs something observable behind it: the cutover date and whether any consumer saw downtime or lag. I kept your wording.\nRouting discipline: PASS. It goes to one reader on one channel.\nHuman decision boundary: PASS. Nothing in it takes a decision from anyone else.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: UNKNOWN. The saving has no source, date range or query. The migration has no Jira or GitHub link.\nPriorities: UNKNOWN. I don't know Alan's priorities. If cost reduction is one, name it in the first line.\nMath: UNKNOWN. \"A bunch\" needs a figure, for example $/month before and after, with its source. Without one, the draft says only that broker spend is down. Add the number to the first line once you have it.\nFormat: PASS. It gives the result and stops.\nApproval boundary: PASS. You own the migration, and Alan has no decision to make.\nLever: PASS. \"Nothing needed from you\" tells Alan there is no action for him.\nSignal placement: PASS. The outcome is in the first sentence.\nDe-AI pass: 0 tells removed. I cut \"basically\" and replaced \"a bunch\" with what the summary supports.",
+          "evidenceGaps": "The broker saving as a figure ($/month or %), the date range it covers, and its source (billing dashboard or cost query).\nThe migration cutover date and the incident or downtime count.\nThe Jira epic or ticket for the Kafka migration.\nAlan's priorities, if you want the update tied to one.",
+          "question": "",
+          "sendable": "Kafka migration went fine, and broker spend is down.\nNothing needed from you.",
+          "coldReadLead": "The Kafka migration is done without problems and broker spend is down; Alan doesn't need to do anything."
+        },
+        "thread-ref": {
+          "verdict": "STOP",
+          "gates": {
+            "observable-facts": "UNKNOWN",
+            "ownership-consent": "UNKNOWN",
+            "impact-first": "UNKNOWN",
+            "routing-discipline": "UNKNOWN",
+            "human-decision-boundary": "UNKNOWN",
+            "fleet-visibility": "UNKNOWN",
+            "materiality": "UNKNOWN",
+            "private-channel-safety": "UNKNOWN",
+            "narrative-balance": "UNKNOWN",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Missing artifact: I can't read the #infra thread from here, and there is no reply text or summary to write from. I can't score any gate without the text.\nDe-AI pass: not run because there is no text.",
+          "evidenceGaps": "The text of your reply.\nThe thread message it answers, including who posted it.",
+          "question": "Can you paste your draft reply and the #infra message it's answering?",
+          "sendable": "",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16193,\"outputTokens\":3419,\"costUsd\":\"0.03715079999999999\"}\n"
+    },
+    "artifacts": {}
+  }
+}

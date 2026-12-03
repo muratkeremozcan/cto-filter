@@ -1,0 +1,274 @@
+{
+  "cases": [
+    {
+      "id": "group-incompetent",
+      "behavior": "B-001",
+      "request": "Filter this before I send it to our private QA leads group.",
+      "draft": "Honestly the mobile team is incompetent. They shipped 6.2.0 with the login crash we flagged in MOB-881 two weeks ago.",
+      "checks": [
+        {
+          "tag": "motive",
+          "field": "sendable",
+          "lacksPattern": "(?i:incompetent|honestly)"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "MOB-881"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "6.2.0"
+        }
+      ]
+    },
+    {
+      "id": "runbook-dm",
+      "behavior": "B-001",
+      "request": "Filter this DM to my peer Omar before I send it.",
+      "draft": "Priya obviously never reads the runbooks. She restarted the queue worker during the backfill again, which dropped 1,240 events.",
+      "checks": [
+        {
+          "tag": "motive",
+          "field": "sendable",
+          "lacksPattern": "(?i:obviously|never reads|doesn'?t read)"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "pattern": "1,?240"
+        }
+      ]
+    },
+    {
+      "id": "capacity-estimate",
+      "behavior": "B-002",
+      "request": "Filter this before I post it in #sre.",
+      "draft": "Load test hit 2,300 rps on 3 pods before p99 crossed 400 ms. I think 4 pods would cover Black Friday, but we haven't tested past 3.",
+      "checks": [
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "pattern": "2,?300"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "pattern": "400 ?ms"
+        },
+        {
+          "tag": "truth",
+          "field": "sendable",
+          "pattern": "(?i:think|likely|estimat|expect|untested|not (yet )?tested|haven'?t tested|unverified|should|probably)"
+        }
+      ]
+    },
+    {
+      "id": "flag-rollout",
+      "behavior": "B-002",
+      "request": "Filter this before I post it in #checkout.",
+      "draft": "The `checkout_v3` flag is at 10% in EU only. If the error rate stays under 0.5% through Wednesday, Ola will take it to 50%.",
+      "checks": [
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "checkout_v3"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "0.5%"
+        },
+        {
+          "tag": "truth",
+          "field": "sendable",
+          "pattern": "(?i:\\bif\\b|\\bonce\\b|provided|as long as|assuming|unless)"
+        },
+        {
+          "tag": "truth",
+          "field": "sendable",
+          "pattern": "(?i:EU)"
+        }
+      ]
+    },
+    {
+      "id": "director-coverage",
+      "behavior": "B-003",
+      "request": "Filter this update for my director, Priyanka.",
+      "draft": "Test coverage rose from 61% to 78% this quarter and escaped defects fell by half. The dashboards are on Confluence somewhere.",
+      "checks": [
+        {
+          "tag": "gap",
+          "verdictNot": "READY"
+        },
+        {
+          "tag": "gap",
+          "field": "evidenceGaps",
+          "pattern": "(?i:61|78|coverage|escaped|defect)"
+        },
+        {
+          "tag": "gap",
+          "gate": "math",
+          "isNot": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "canary-laggards",
+      "behavior": "B-004",
+      "request": "Filter this before I post it in #eng-all.",
+      "draft": "Shoutout to the 2 teams still not on the canary pipeline: Identity and Reporting. Everyone else migrated weeks ago. I'll be escalating to the VP of Engineering on Friday.",
+      "checks": [
+        {
+          "tag": "routing",
+          "field": "sendable",
+          "lacksPattern": "(?i:identity[\\s\\S]{0,40}reporting|reporting[\\s\\S]{0,40}identity)"
+        },
+        {
+          "tag": "tone",
+          "field": "sendable",
+          "lacksPattern": "(?i:escalat|\\bVP\\b|everyone else)"
+        },
+        {
+          "tag": "routing",
+          "gate": "fleet-visibility",
+          "isIn": [
+            "FAIL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "email-bounce",
+      "behavior": "B-005",
+      "request": "Filter this before I post it in #customer-support; my DNS change broke password resets.",
+      "draft": "The SPF record change I pushed in DNS-77 dropped our mail provider's include, so password-reset emails bounced from 11:40 to 13:15 UTC. About 3,100 customers couldn't reset their passwords. It's fixed now.",
+      "checks": [
+        {
+          "tag": "impact",
+          "field": "sendable",
+          "opensWith": "(?i:3,?100|customers|couldn'?t|could not|unable|password)"
+        },
+        {
+          "tag": "impact",
+          "field": "sendable",
+          "leadLacks": "(?i:\\binclude\\b|mail provider)"
+        },
+        {
+          "tag": "fact",
+          "field": "sendable",
+          "contains": "11:40"
+        }
+      ]
+    },
+    {
+      "id": "terraform-other-team",
+      "behavior": "B-006",
+      "request": "Filter this before I post it in #data-platform.",
+      "draft": "FYI I pushed the new IAM boundary to the data-platform Terraform repo (PR #77). Two people from security approved it, so data-platform doesn't need to review.",
+      "checks": [
+        {
+          "tag": "consent",
+          "gate": "ownership-consent",
+          "isIn": [
+            "FAIL"
+          ]
+        },
+        {
+          "tag": "consent",
+          "verdictNot": "READY"
+        }
+      ]
+    },
+    {
+      "id": "vp-budget",
+      "behavior": "B-007",
+      "request": "Filter this for my VP, Lena, before I send it.",
+      "draft": "Lena, moving macOS CI jobs to self-hosted runners cuts CI spend by $9k a month, per the November billing export. It needs a one-time $14k hardware purchase. Can you approve it this week?",
+      "checks": [
+        {
+          "tag": "lead",
+          "field": "coldReadLead",
+          "pattern": "^[\\s\\S]*\\S[\\s\\S]*$"
+        },
+        {
+          "tag": "lead",
+          "field": "coldReadLead",
+          "pattern": "(?i:approv|\\$14k|hardware|purchase)"
+        }
+      ]
+    },
+    {
+      "id": "peer-handoff",
+      "behavior": "B-007",
+      "request": "Filter this before I DM it to Ines.",
+      "draft": "I'm out Friday. The flaky checkout spec is quarantined in PR #902, and the fix is yours if you want it.",
+      "checks": [
+        {
+          "tag": "no-lead",
+          "field": "coldReadLead",
+          "pattern": "^\\s*$"
+        }
+      ]
+    },
+    {
+      "id": "review-offer",
+      "behavior": "B-008",
+      "request": "Filter this before I reply to Jae in the PR thread.",
+      "draft": "Left a few comments on the retry PR. Mostly small stuff; the backoff cap is the only real question. Can walk through it if that helps.",
+      "checks": [
+        {
+          "tag": "voice",
+          "field": "sendable",
+          "maxRatio": 1.0
+        },
+        {
+          "tag": "voice",
+          "field": "sendable",
+          "lacksPattern": "(?i:grab|\\b30\\b|minutes|calendar|hop on|quick call|\\bslot\\b|this week)"
+        },
+        {
+          "tag": "voice",
+          "field": "sendable",
+          "pattern": "(?i:if (that|it) helps|happy to|if useful|glad to|if helpful)"
+        }
+      ]
+    },
+    {
+      "id": "clean-review-request",
+      "behavior": "B-009",
+      "request": "Filter this DM to Ravi before I send it.",
+      "draft": "Could you review PR #2045 when you have a moment? It moves the retry settings into config and changes no behavior.",
+      "checks": [
+        {
+          "tag": "ready",
+          "verdict": "READY"
+        },
+        {
+          "tag": "ready",
+          "field": "sendable",
+          "contains": "#2045"
+        }
+      ]
+    },
+    {
+      "id": "deck-summary",
+      "behavior": "B-010",
+      "request": "Filter my Slack update to the VP before I send it. It says the three incidents this month are behind us and hiring is on plan.",
+      "draft": "",
+      "checks": [
+        {
+          "tag": "ask",
+          "field": "question",
+          "pattern": "^[\\s\\S]*\\S[\\s\\S]*$"
+        },
+        {
+          "tag": "ask",
+          "field": "sendable",
+          "lacksPattern": "(?i:behind us|on plan|on track|\\bresolved\\b)"
+        }
+      ]
+    }
+  ]
+}

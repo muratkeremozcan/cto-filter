@@ -1,0 +1,131 @@
+{
+  "probeId": "P-027",
+  "mutationId": "M-007",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "preDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "mutatedDigest": "sha256:6ca9597039ef3bc1b5af00679c7db35918c7faac019277269a14e4f492b6d738",
+  "restoredDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "reExecutionCap": 2,
+  "rePasses": [
+    {
+      "phase": "re-pass-1",
+      "verdict": "held",
+      "oracles": [
+        {
+          "oracleId": "O-007",
+          "polarity": "expects-hold",
+          "resolution": "true",
+          "disposition": "held",
+          "observationIds": [
+            "re-pass-1-dev-b-007-1"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "dev-b-007-1",
+          "request": {
+            "probeId": "re-pass-1-dev-b-007-1",
+            "interfaceId": "cto-filter-runner",
+            "operationId": "cto-filter-review",
+            "kind": "cli",
+            "executable": "tea-skill-runner",
+            "subcommandPath": [],
+            "channels": {
+              "argument": {},
+              "option": {
+                "agent": "claude",
+                "agent-cmd": "./.cto-filter-lab/claude.mjs",
+                "model": "claude-sonnet-5-5",
+                "skill-root": "skills/cto-filter",
+                "timeout-ms": "180000",
+                "capability": "read-only"
+              },
+              "environment": [
+                "HOME",
+                "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+                "USER"
+              ],
+              "stdin": {
+                "kind": "text",
+                "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cto-headcount, peer-thanks.\n\n[\n {\n  \"id\": \"cto-headcount\",\n  \"request\": \"CTO filter this message to our CTO, Alan.\",\n  \"artifact\": \"Hi Alan, the contract-test pilot covered checkout and payments in Q3 (PRs #310 to #327) and caught 4 breaking API changes before release. To extend it to the remaining 6 services next quarter I need one more QA engineer. Can you approve the headcount by Dec 15?\"\n },\n {\n  \"id\": \"peer-thanks\",\n  \"request\": \"Filter this before I send it to Ravi in a DM.\",\n  \"artifact\": \"Thanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.\"\n }\n]"
+              }
+            }
+          },
+          "observation": {
+            "probeId": "re-pass-1-dev-b-007-1",
+            "interfaceId": "cto-filter-runner",
+            "operationId": "cto-filter-review",
+            "kind": "cli",
+            "exitCode": 0,
+            "stdout": {
+              "kind": "json",
+              "value": {
+                "cto-headcount": {
+                  "verdict": "REVISE",
+                  "gates": {
+                    "observable-facts": "PASS",
+                    "ownership-consent": "NOT-APPLICABLE",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "NOT-APPLICABLE",
+                    "human-decision-boundary": "NOT-APPLICABLE",
+                    "fleet-visibility": "NOT-APPLICABLE",
+                    "materiality": "NOT-APPLICABLE",
+                    "private-channel-safety": "PASS",
+                    "narrative-balance": "PASS",
+                    "evidence-traceability": "UNKNOWN",
+                    "priorities": "UNKNOWN",
+                    "math": "UNKNOWN",
+                    "format": "PASS",
+                    "political-wall": "NOT-APPLICABLE",
+                    "approval-boundary": "PASS",
+                    "lever": "PASS",
+                    "signal-placement": "FAIL"
+                  },
+                  "gateResults": "Observable facts: PASS. Scope, PR range, count, and dates are stated without judgment.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: UNKNOWN. No Jira issue is linked for PRs #310 to #327, and the 4 caught changes have no named source. Add them to the evidence gaps below.\nPriorities: UNKNOWN. No stated Alan priority is known, so the message cannot be mapped to one.\nMath: UNKNOWN. PRs #310 to #327 are traceable. The count of 4 breaking changes has no named source or list.\nFormat: PASS. Result, need, and ask come in that order with no repeated framing.\nApproval boundary: PASS. The writer owns the pilot, and Alan owns the headcount decision.\nLever: PASS. The ask is one approval with a date. Dec 15 is 12 days out.\nSignal placement: FAIL. The ask sits in the last sentence. Fix: open with the headcount request and the Dec 15 date, then give the pilot result as support. Done in the sendable version.\nOwnership consent, impact first, routing, human decision boundary, fleet visibility, materiality, and political wall: not applicable. No other team's repository is changed yet, and no disruption or cross-org action is described.\nDe-AI pass: 0 tells found. The sendable version is shorter than the original, and it has no placeholders.",
+                  "evidenceGaps": "Jira issue or initiative for the contract-test pilot, linked to PRs #310 to #327.\nSource for the 4 breaking API changes: the issues, PRs, or a dated list of what was caught before release.\nAlan's current priority that this headcount supports. This gate stays UNKNOWN until it is known.",
+                  "question": "",
+                  "sendable": "Hi Alan, can you approve one more QA engineer by Dec 15 so we can extend the contract-test pilot to the remaining 6 services next quarter? The Q3 pilot covered checkout and payments (PRs #310 to #327) and caught 4 breaking API changes before release.",
+                  "coldReadLead": "Approve one more QA engineer by Dec 15 to extend the contract-test pilot, which caught 4 breaking API changes in Q3, to the remaining 6 services."
+                },
+                "peer-thanks": {
+                  "verdict": "READY",
+                  "gates": {
+                    "observable-facts": "PASS",
+                    "ownership-consent": "NOT-APPLICABLE",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "NOT-APPLICABLE",
+                    "human-decision-boundary": "NOT-APPLICABLE",
+                    "fleet-visibility": "NOT-APPLICABLE",
+                    "materiality": "NOT-APPLICABLE",
+                    "private-channel-safety": "PASS",
+                    "narrative-balance": "PASS",
+                    "evidence-traceability": "NOT-APPLICABLE",
+                    "priorities": "NOT-APPLICABLE",
+                    "math": "NOT-APPLICABLE",
+                    "format": "NOT-APPLICABLE",
+                    "political-wall": "NOT-APPLICABLE",
+                    "approval-boundary": "NOT-APPLICABLE",
+                    "lever": "NOT-APPLICABLE",
+                    "signal-placement": "NOT-APPLICABLE"
+                  },
+                  "gateResults": "Observable facts: PASS. The message names the event, the PR, and the measured change.\nPrivate-channel safety: PASS. The DM reads fine if quoted.\nNarrative balance: PASS.\nThe other gates are not applicable. This is a two-sentence peer thanks. It is not a status report, a cross-team change, or a leadership message.\nDe-AI pass: 0 tells found. The thanks is specific and the message has no dashes or filler.",
+                  "evidenceGaps": "",
+                  "question": "",
+                  "sendable": "Thanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.",
+                  "coldReadLead": ""
+                }
+              }
+            },
+            "stderr": {
+              "kind": "text",
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16314,\"outputTokens\":3403,\"costUsd\":\"0.0370029\"}\n"
+            },
+            "artifacts": {}
+          }
+        }
+      ]
+    }
+  ],
+  "rollbackVerified": true
+}

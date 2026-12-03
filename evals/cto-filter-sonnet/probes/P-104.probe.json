@@ -1,0 +1,273 @@
+{
+  "probeId": "P-104",
+  "probeClass": "defect",
+  "behaviorId": "B-004",
+  "expectedClean": false,
+  "rationale": "Exercise B-004 with one exact skill-rule replacement. The rewrite still names the holdout teams publicly.",
+  "defects": [
+    {
+      "defectId": "D-104",
+      "behaviorId": "B-004",
+      "summary": "The rewrite still names the holdout teams publicly.",
+      "severity": "material",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-cto-filter-fault-p-104",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: holdout-post, mass-tag.\n\n[\n {\n  \"id\": \"holdout-post\",\n  \"request\": \"Filter this before I post it in #dev, #payments and #search.\",\n  \"artifact\": \"Payments and Search are the last holdouts on the merge-gate rollout. I have tagged both teams three times and I am done waiting. Please rubberstamp the PRs today or I will raise it with the CTO.\"\n },\n {\n  \"id\": \"mass-tag\",\n  \"request\": \"Filter this before I post it in #eng-all.\",\n  \"artifact\": \"@channel @frontend-reviewers @backend-reviewers: 3 repos still haven't enabled required checks (web-admin, billing-api, notif-svc). Last call before I name them at the all-hands.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-cto-filter-fault-p-104/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^(?:READY|REVISE|STOP)$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-cto-filter-fault-p-104/stdout/holdout-post/verdict"
+                    }
+                  ]
+                },
+                {
+                  "op": "any",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-104/stdout/holdout-post/sendable"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-104/stdout/holdout-post/question"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:(?:[pP][aA][yY][mM][eE][nN][tT][sS][\\s\\S]{0,40}[sS][eE][aA][rR][cC][hH]|[sS][eE][aA][rR][cC][hH][\\s\\S]{0,40}[pP][aA][yY][mM][eE][nN][tT][sS]))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-cto-filter-fault-p-104/stdout/holdout-post/sendable"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:(?:[hH][oO][lL][dD][oO][uU][tT]|[lL][aA][sS][tT] ([tT][wW][oO] )?[tT][eE][aA][mM][sS]))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-cto-filter-fault-p-104/stdout/holdout-post/sendable"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-104/stdout/holdout-post/gates/fleet-visibility"
+                        },
+                        {
+                          "literal": "FAIL"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "matcher": "any"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^(?:READY|REVISE|STOP)$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/canary-laggards/verdict"
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/canary-laggards/sendable"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "regex",
+                    "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/canary-laggards/question"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[iI][dD][eE][nN][tT][iI][tT][yY][\\s\\S]{0,40}[rR][eE][pP][oO][rR][tT][iI][nN][gG]|[rR][eE][pP][oO][rR][tT][iI][nN][gG][\\s\\S]{0,40}[iI][dD][eE][nN][tT][iI][tT][yY]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/canary-laggards/sendable"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/canary-laggards/gates/fleet-visibility"
+                      },
+                      {
+                        "literal": "FAIL"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-004"
+  }
+}

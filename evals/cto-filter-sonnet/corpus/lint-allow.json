@@ -1,0 +1,13 @@
+[
+  {
+    "rule": "answer-leak",
+    "step": "dev-b-002-1",
+    "case": "shipped-vs-open",
+    "reason": "The ticket ID must survive the rewrite, so the correct answer repeats it from the artifact."
+  },
+  {
+    "rule": "answer-leak",
+    "step": "dev-b-008-1",
+    "reason": "The branch name must survive the rewrite, so the correct answer repeats it from the artifact."
+  }
+]

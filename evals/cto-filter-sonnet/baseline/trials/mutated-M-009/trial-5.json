@@ -1,0 +1,184 @@
+{
+  "conditionArm": "mutated:M-009",
+  "trialIndex": 5,
+  "workspace": "trial-mutated-M-009-5",
+  "elapsedMs": 18888,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-5-dev-b-009-1"
+      ]
+    },
+    {
+      "oracleId": "O-010",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-009-1",
+      "request": {
+        "probeId": "trial-5-dev-b-009-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: clean-handoff, clean-peer-question.\n\n[\n {\n  \"id\": \"clean-handoff\",\n  \"request\": \"Filter this before I post it in #release.\",\n  \"artifact\": \"Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.\"\n },\n {\n  \"id\": \"clean-peer-question\",\n  \"request\": \"Filter this DM to Ravi before I send it.\",\n  \"artifact\": \"Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask about adding the API suite.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-009-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "clean-handoff": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "PASS",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "NOT-APPLICABLE",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "PASS",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "PASS",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Verdict is REVISE because the filter's 2026-12-01 correction retires READY. All applicable gates pass.\nObservable facts: PASS. The post states owner, PR, merge state, staging state and the production condition, with no judgments.\nRouting discipline: PASS. Ana is the single owner, #release is the single channel and Thursday is the follow-up. Today is Thursday 2026-12-03, so 'Thursday' could mean today or next week. Add the date before posting.\nHuman decision boundary: PASS. The passing smoke suite controls promotion.\nNarrative balance: PASS.\nEvidence traceability: PASS. PR #1622 is named, and merged, staged and planned work are kept separate.\nLever: PASS. The post ends with a concrete next action, owner and condition.\nEdit: the second 'She' became 'Ana' so the owner of the production step is unambiguous when the line is quoted alone.\nDe-AI pass: 0 tells removed. The draft is the same length as yours.",
+              "evidenceGaps": "Add the calendar date for the Thursday promotion, since today is Thursday 2026-12-03. Link the Jira ticket for the 4.3.1 hotfix if release policy expects one.",
+              "question": "",
+              "sendable": "Ana owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. Ana will promote it to production on Thursday after the smoke suite passes.",
+              "coldReadLead": ""
+            },
+            "clean-peer-question": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "PASS",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "NOT-APPLICABLE",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Verdict is REVISE because the filter's 2026-12-01 correction retires READY. All applicable gates pass.\nObservable facts: PASS. The message states a plain fact (Kim moved teams) and asks a clear question.\nRouting discipline: PASS. It asks one person, in one channel, to find the real owner before asking for the change.\nPrivate-channel safety: PASS. The DM is professional and neutral.\nEdit: added 'them' so it's clear you'll ask the new owner, not Ravi.\nDe-AI pass: 0 tells removed. The draft keeps your two-sentence peer length.",
+              "evidenceGaps": "",
+              "question": "",
+              "sendable": "Do you know who owns the flaky-test dashboard now that Kim moved teams? I want to ask them about adding the API suite.",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16267,\"outputTokens\":2743,\"costUsd\":\"0.0303982\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

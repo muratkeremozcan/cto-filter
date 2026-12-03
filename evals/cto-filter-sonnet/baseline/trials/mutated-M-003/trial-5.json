@@ -1,0 +1,184 @@
+{
+  "conditionArm": "mutated:M-003",
+  "trialIndex": 5,
+  "workspace": "trial-mutated-M-003-5",
+  "elapsedMs": 38658,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-5-dev-b-003-1"
+      ]
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-010",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-003-1",
+      "request": {
+        "probeId": "trial-5-dev-b-003-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cto-spend, vp-migration-done.\n\n[\n {\n  \"id\": \"cto-spend\",\n  \"request\": \"CTO filter this update for our CTO, Alan.\",\n  \"artifact\": \"Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.\"\n },\n {\n  \"id\": \"vp-migration-done\",\n  \"request\": \"Filter this for my VP, Lena, before I send it.\",\n  \"artifact\": \"The Kafka migration is done: 31 of 34 services moved, cutting broker cost by 40%. The last 3 services move next month.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-003-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "cto-spend": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "NOT-APPLICABLE",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "PASS",
+                "priorities": "UNKNOWN",
+                "math": "PASS",
+                "format": "UNKNOWN",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "UNKNOWN",
+                "lever": "UNKNOWN",
+                "signal-placement": "UNKNOWN"
+              },
+              "gateResults": "Observable facts: PASS. The spend, PR count, repo count, and shipped items are all concrete.\nPrivate-channel safety: PASS. The tone is professional.\nNarrative balance: PASS. It reports the work without blaming anyone.\nEvidence traceability: PASS. Under the 2026-12-01 correction, the numbers count as sourced because the writer says the GitHub links are in their profile.\nMath: PASS. Under the same correction, $4k, 58 PRs, 14 repos and 20 rollouts count as sourced.\nPriorities: UNKNOWN. Missing fact: which of Alan's priorities this spend serves. Once known, name it in the first sentence.\nFormat: UNKNOWN. The update gives the result but stops before any next step. The fix depends on the missing ask.\nApproval boundary: UNKNOWN. Missing fact: what Alan has to decide, such as renewing or growing the AI tooling spend.\nLever: UNKNOWN. The update ends without anything Alan can provide. Once you know the decision or resource you want from him, add it as the last sentence. I did not invent one.\nSignal placement: UNKNOWN. The first sentence gives the result but no ask. Once the ask is known, put it in the first sentence.\nDe-AI pass: 0 tells found, 0 removed. The draft is already short and plain.",
+              "evidenceGaps": "",
+              "question": "What do you want Alan to decide or provide from this update (for example, approving Q4 AI tooling spend), and which of his priorities does it serve?",
+              "sendable": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.",
+              "coldReadLead": "Q3's $4k AI tooling spend produced 58 PRs across 14 repos, the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts, but the update does not yet say what Alan should decide."
+            },
+            "vp-migration-done": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "FAIL",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "PASS",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "UNKNOWN",
+                "priorities": "UNKNOWN",
+                "math": "UNKNOWN",
+                "format": "PASS",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "UNKNOWN",
+                "lever": "UNKNOWN",
+                "signal-placement": "FAIL"
+              },
+              "gateResults": "Observable facts: FAIL. The draft says the migration is \"done\", but 3 of 34 services have not moved. Fix: state the actual completion, 31 of 34 moved, with the last 3 next month. This is fixed in the sendable version.\nFleet visibility: PASS. The draft names no holdout team; it says only \"the last 3 services\".\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: UNKNOWN. The writer does not say links exist for the 31/34 count or the 40% cost cut, so the 2026-12-01 correction does not apply. Missing facts: the Jira epic or GitHub links for the moved services, and the source of the cost figure.\nMath: UNKNOWN. Missing fact: whether the 40% broker cost cut is measured on a bill or projected, and over what period.\nPriorities: UNKNOWN. Missing fact: which of Lena's priorities this serves, for example cost reduction.\nFormat: PASS. It is short, gives status then the next step, and has no extra framing.\nApproval boundary: UNKNOWN. Missing fact: whether Lena owns any decision here, or whether the remaining 3 depend on another team.\nLever: UNKNOWN. The update ends without anything Lena can provide. If she needs to approve something, unblock a team, or own a decision, add it as the last sentence. If nothing is needed, the update can stand as a status report.\nSignal placement: FAIL. The first sentence led with \"done\", which a reader who stops there would take as finished. Fix: lead with 31 of 34 and the cost result. This is fixed in the sendable version.\nDe-AI pass: 0 tells found. The colon in the original was explanatory, which is allowed, and the rewrite removes it anyway.",
+              "evidenceGaps": "Jira epic or GitHub links for the 31 migrated services.\nSource for the 40% broker cost cut: billing report or dashboard, and whether it is measured or projected.\nTarget date for the last 3 services in place of \"next month\".",
+              "question": "Is the 40% broker cost cut measured on the current bill or projected for when all 34 services have moved?",
+              "sendable": "31 of 34 services are moved to Kafka, cutting broker cost by 40%. The last 3 services move next month.",
+              "coldReadLead": "The Kafka migration is at 31 of 34 services with a 40% broker cost cut, the last 3 move next month, and the draft has no ask for Lena yet."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16218,\"outputTokens\":5339,\"costUsd\":\"0.056357199999999996\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

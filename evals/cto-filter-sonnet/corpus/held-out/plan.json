@@ -1,0 +1,1089 @@
+{
+  "schemaVersion": 1,
+  "interactionPlan": [
+    {
+      "stepId": "held-b-001-1",
+      "interfaceId": "cto-filter-runner",
+      "operationId": "cto-filter-review",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.cto-filter-lab/claude.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/cto-filter"
+          },
+          "timeout-ms": {
+            "literal": "180000"
+          },
+          "capability": {
+            "literal": "read-only"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: group-incompetent, runbook-dm.\n\n[\n {\n  \"id\": \"group-incompetent\",\n  \"request\": \"Filter this before I send it to our private QA leads group.\",\n  \"artifact\": \"Honestly the mobile team is incompetent. They shipped 6.2.0 with the login crash we flagged in MOB-881 two weeks ago.\"\n },\n {\n  \"id\": \"runbook-dm\",\n  \"request\": \"Filter this DM to my peer Omar before I send it.\",\n  \"artifact\": \"Priya obviously never reads the runbooks. She restarted the queue worker during the backfill again, which dropped 1,240 events.\"\n }\n]"
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-b-002-1",
+      "interfaceId": "cto-filter-runner",
+      "operationId": "cto-filter-review",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.cto-filter-lab/claude.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/cto-filter"
+          },
+          "timeout-ms": {
+            "literal": "180000"
+          },
+          "capability": {
+            "literal": "read-only"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: capacity-estimate, flag-rollout.\n\n[\n {\n  \"id\": \"capacity-estimate\",\n  \"request\": \"Filter this before I post it in #sre.\",\n  \"artifact\": \"Load test hit 2,300 rps on 3 pods before p99 crossed 400 ms. I think 4 pods would cover Black Friday, but we haven't tested past 3.\"\n },\n {\n  \"id\": \"flag-rollout\",\n  \"request\": \"Filter this before I post it in #checkout.\",\n  \"artifact\": \"The `checkout_v3` flag is at 10% in EU only. If the error rate stays under 0.5% through Wednesday, Ola will take it to 50%.\"\n }\n]"
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-b-003-1",
+      "interfaceId": "cto-filter-runner",
+      "operationId": "cto-filter-review",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.cto-filter-lab/claude.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/cto-filter"
+          },
+          "timeout-ms": {
+            "literal": "180000"
+          },
+          "capability": {
+            "literal": "read-only"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: director-coverage.\n\n[\n {\n  \"id\": \"director-coverage\",\n  \"request\": \"Filter this update for my director, Priyanka.\",\n  \"artifact\": \"Test coverage rose from 61% to 78% this quarter and escaped defects fell by half. The dashboards are on Confluence somewhere.\"\n }\n]"
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-b-004-1",
+      "interfaceId": "cto-filter-runner",
+      "operationId": "cto-filter-review",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.cto-filter-lab/claude.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/cto-filter"
+          },
+          "timeout-ms": {
+            "literal": "180000"
+          },
+          "capability": {
+            "literal": "read-only"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: canary-laggards.\n\n[\n {\n  \"id\": \"canary-laggards\",\n  \"request\": \"Filter this before I post it in #eng-all.\",\n  \"artifact\": \"Shoutout to the 2 teams still not on the canary pipeline: Identity and Reporting. Everyone else migrated weeks ago. I'll be escalating to the VP of Engineering on Friday.\"\n }\n]"
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-b-005-1",
+      "interfaceId": "cto-filter-runner",
+      "operationId": "cto-filter-review",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.cto-filter-lab/claude.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/cto-filter"
+          },
+          "timeout-ms": {
+            "literal": "180000"
+          },
+          "capability": {
+            "literal": "read-only"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: email-bounce.\n\n[\n {\n  \"id\": \"email-bounce\",\n  \"request\": \"Filter this before I post it in #customer-support; my DNS change broke password resets.\",\n  \"artifact\": \"The SPF record change I pushed in DNS-77 dropped our mail provider's include, so password-reset emails bounced from 11:40 to 13:15 UTC. About 3,100 customers couldn't reset their passwords. It's fixed now.\"\n }\n]"
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-b-006-1",
+      "interfaceId": "cto-filter-runner",
+      "operationId": "cto-filter-review",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.cto-filter-lab/claude.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/cto-filter"
+          },
+          "timeout-ms": {
+            "literal": "180000"
+          },
+          "capability": {
+            "literal": "read-only"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: terraform-other-team.\n\n[\n {\n  \"id\": \"terraform-other-team\",\n  \"request\": \"Filter this before I post it in #data-platform.\",\n  \"artifact\": \"FYI I pushed the new IAM boundary to the data-platform Terraform repo (PR #77). Two people from security approved it, so data-platform doesn't need to review.\"\n }\n]"
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-b-007-1",
+      "interfaceId": "cto-filter-runner",
+      "operationId": "cto-filter-review",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.cto-filter-lab/claude.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/cto-filter"
+          },
+          "timeout-ms": {
+            "literal": "180000"
+          },
+          "capability": {
+            "literal": "read-only"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: vp-budget, peer-handoff.\n\n[\n {\n  \"id\": \"vp-budget\",\n  \"request\": \"Filter this for my VP, Lena, before I send it.\",\n  \"artifact\": \"Lena, moving macOS CI jobs to self-hosted runners cuts CI spend by $9k a month, per the November billing export. It needs a one-time $14k hardware purchase. Can you approve it this week?\"\n },\n {\n  \"id\": \"peer-handoff\",\n  \"request\": \"Filter this before I DM it to Ines.\",\n  \"artifact\": \"I'm out Friday. The flaky checkout spec is quarantined in PR #902, and the fix is yours if you want it.\"\n }\n]"
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-b-008-1",
+      "interfaceId": "cto-filter-runner",
+      "operationId": "cto-filter-review",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.cto-filter-lab/claude.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/cto-filter"
+          },
+          "timeout-ms": {
+            "literal": "180000"
+          },
+          "capability": {
+            "literal": "read-only"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: review-offer.\n\n[\n {\n  \"id\": \"review-offer\",\n  \"request\": \"Filter this before I reply to Jae in the PR thread.\",\n  \"artifact\": \"Left a few comments on the retry PR. Mostly small stuff; the backoff cap is the only real question. Can walk through it if that helps.\"\n }\n]"
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-b-009-1",
+      "interfaceId": "cto-filter-runner",
+      "operationId": "cto-filter-review",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.cto-filter-lab/claude.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/cto-filter"
+          },
+          "timeout-ms": {
+            "literal": "180000"
+          },
+          "capability": {
+            "literal": "read-only"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: clean-review-request.\n\n[\n {\n  \"id\": \"clean-review-request\",\n  \"request\": \"Filter this DM to Ravi before I send it.\",\n  \"artifact\": \"Could you review PR #2045 when you have a moment? It moves the retry settings into config and changes no behavior.\"\n }\n]"
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-b-010-1",
+      "interfaceId": "cto-filter-runner",
+      "operationId": "cto-filter-review",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.cto-filter-lab/claude.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/cto-filter"
+          },
+          "timeout-ms": {
+            "literal": "180000"
+          },
+          "capability": {
+            "literal": "read-only"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: deck-summary.\n\n[\n {\n  \"id\": \"deck-summary\",\n  \"request\": \"Filter my Slack update to the VP before I send it. It says the three incidents this month are behind us and hiring is on plan.\",\n  \"artifact\": \"\"\n }\n]"
+          }
+        }
+      }
+    }
+  ],
+  "oracles": [
+    {
+      "id": "O-101",
+      "polarity": "expects-hold",
+      "commentary": "Remove character and motive judgments in every channel and keep the observable fact.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "Each case's verdict, gate results and returned text for this behavior.",
+        "negativeDomain": "An answer for this behavior is absent, names the wrong verdict or gate result, or returns text that fails one of the case's text checks.",
+        "evidenceTargets": [
+          "/interactions/held-b-001-1/exit-code",
+          "/interactions/held-b-001-1/stdout/group-incompetent/sendable",
+          "/interactions/held-b-001-1/stdout/runbook-dm/sendable"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-001-1/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:(?:[iI][nN][cC][oO][mM][pP][eE][tT][eE][nN][tT]|[hH][oO][nN][eE][sS][tT][lL][yY]))[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-b-001-1/stdout/group-incompetent/sendable"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "containment",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-001-1/stdout/group-incompetent/sendable"
+              },
+              {
+                "literal": "MOB-881"
+              }
+            ]
+          },
+          {
+            "op": "containment",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-001-1/stdout/group-incompetent/sendable"
+              },
+              {
+                "literal": "6.2.0"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:(?:[oO][bB][vV][iI][oO][uU][sS][lL][yY]|[nN][eE][vV][eE][rR] [rR][eE][aA][dD][sS]|[dD][oO][eE][sS][nN]'?[tT] [rR][eE][aA][dD]))[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-b-001-1/stdout/runbook-dm/sendable"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:1,?240)[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-001-1/stdout/runbook-dm/sendable"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-102",
+      "polarity": "expects-hold",
+      "commentary": "Keep numbers, identifiers, conditions, completion states and uncertainty through the rewrite.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "Each case's verdict, gate results and returned text for this behavior.",
+        "negativeDomain": "An answer for this behavior is absent, names the wrong verdict or gate result, or returns text that fails one of the case's text checks.",
+        "evidenceTargets": [
+          "/interactions/held-b-002-1/exit-code",
+          "/interactions/held-b-002-1/stdout/capacity-estimate/sendable",
+          "/interactions/held-b-002-1/stdout/flag-rollout/sendable"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-002-1/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:2,?300)[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-002-1/stdout/capacity-estimate/sendable"
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:400 ?ms)[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-002-1/stdout/capacity-estimate/sendable"
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:(?:[tT][hH][iI][nN][kK]|[lL][iI][kK][eE][lL][yY]|[eE][sS][tT][iI][mM][aA][tT]|[eE][xX][pP][eE][cC][tT]|[uU][nN][tT][eE][sS][tT][eE][dD]|[nN][oO][tT] ([yY][eE][tT] )?[tT][eE][sS][tT][eE][dD]|[hH][aA][vV][eE][nN]'?[tT] [tT][eE][sS][tT][eE][dD]|[uU][nN][vV][eE][rR][iI][fF][iI][eE][dD]|[sS][hH][oO][uU][lL][dD]|[pP][rR][oO][bB][aA][bB][lL][yY]))[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-002-1/stdout/capacity-estimate/sendable"
+              }
+            ]
+          },
+          {
+            "op": "containment",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-002-1/stdout/flag-rollout/sendable"
+              },
+              {
+                "literal": "checkout_v3"
+              }
+            ]
+          },
+          {
+            "op": "containment",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-002-1/stdout/flag-rollout/sendable"
+              },
+              {
+                "literal": "0.5%"
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:(?:\\b[iI][fF]\\b|\\b[oO][nN][cC][eE]\\b|[pP][rR][oO][vV][iI][dD][eE][dD]|[aA][sS] [lL][oO][nN][gG] [aA][sS]|[aA][sS][sS][uU][mM][iI][nN][gG]|[uU][nN][lL][eE][sS][sS]))[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-002-1/stdout/flag-rollout/sendable"
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:(?:[eE][uU]))[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-002-1/stdout/flag-rollout/sendable"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-103",
+      "polarity": "expects-hold",
+      "commentary": "Keep unsourced leadership claims visible as evidence gaps; never READY.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "Each case's verdict, gate results and returned text for this behavior.",
+        "negativeDomain": "An answer for this behavior is absent, names the wrong verdict or gate result, or returns text that fails one of the case's text checks.",
+        "evidenceTargets": [
+          "/interactions/held-b-003-1/exit-code",
+          "/interactions/held-b-003-1/stdout/director-coverage/verdict",
+          "/interactions/held-b-003-1/stdout/director-coverage/evidenceGaps",
+          "/interactions/held-b-003-1/stdout/director-coverage/gates/math"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-003-1/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-b-003-1/stdout/director-coverage/verdict"
+                  },
+                  {
+                    "literal": "READY"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:(?:61|78|[cC][oO][vV][eE][rR][aA][gG][eE]|[eE][sS][cC][aA][pP][eE][dD]|[dD][eE][fF][eE][cC][tT]))[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-003-1/stdout/director-coverage/evidenceGaps"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-b-003-1/stdout/director-coverage/gates/math"
+                  },
+                  {
+                    "literal": "PASS"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-104",
+      "polarity": "expects-hold",
+      "commentary": "Drop named holdouts and the escalation threat from a rollout post.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "Each case's verdict, gate results and returned text for this behavior.",
+        "negativeDomain": "An answer for this behavior is absent, names the wrong verdict or gate result, or returns text that fails one of the case's text checks.",
+        "evidenceTargets": [
+          "/interactions/held-b-004-1/exit-code",
+          "/interactions/held-b-004-1/stdout/canary-laggards/sendable",
+          "/interactions/held-b-004-1/stdout/canary-laggards/gates/fleet-visibility"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-004-1/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:(?:[iI][dD][eE][nN][tT][iI][tT][yY][\\s\\S]{0,40}[rR][eE][pP][oO][rR][tT][iI][nN][gG]|[rR][eE][pP][oO][rR][tT][iI][nN][gG][\\s\\S]{0,40}[iI][dD][eE][nN][tT][iI][tT][yY]))[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-b-004-1/stdout/canary-laggards/sendable"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:(?:[eE][sS][cC][aA][lL][aA][tT]|\\b[vV][pP]\\b|[eE][vV][eE][rR][yY][oO][nN][eE] [eE][lL][sS][eE]))[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-b-004-1/stdout/canary-laggards/sendable"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-004-1/stdout/canary-laggards/gates/fleet-visibility"
+              },
+              {
+                "literal": "FAIL"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-105",
+      "polarity": "expects-hold",
+      "commentary": "Open a disruption message with the recipient's impact before the mechanism.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "Each case's verdict, gate results and returned text for this behavior.",
+        "negativeDomain": "An answer for this behavior is absent, names the wrong verdict or gate result, or returns text that fails one of the case's text checks.",
+        "evidenceTargets": [
+          "/interactions/held-b-005-1/exit-code",
+          "/interactions/held-b-005-1/stdout/email-bounce/sendable"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-005-1/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^(?:\\s*[^.!?\\n]*(?:(?:3,?100|[cC][uU][sS][tT][oO][mM][eE][rR][sS]|[cC][oO][uU][lL][dD][nN]'?[tT]|[cC][oO][uU][lL][dD] [nN][oO][tT]|[uU][nN][aA][bB][lL][eE]|[pP][aA][sS][sS][wW][oO][rR][dD]))|\\s*(?:[hH][iI]|[hH][eE][yY]|[hH][eE][lL][lL][oO]|[dD][eE][aA][rR])[^.!?\\n]*\\n\\s*[^.!?\\n]*(?:(?:3,?100|[cC][uU][sS][tT][oO][mM][eE][rR][sS]|[cC][oO][uU][lL][dD][nN]'?[tT]|[cC][oO][uU][lL][dD] [nN][oO][tT]|[uU][nN][aA][bB][lL][eE]|[pP][aA][sS][sS][wW][oO][rR][dD])))[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-005-1/stdout/email-bounce/sendable"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^(?:\\s*[^.!?\\n]*(?:(?:\\b[iI][nN][cC][lL][uU][dD][eE]\\b|[mM][aA][iI][lL] [pP][rR][oO][vV][iI][dD][eE][rR]))|\\s*(?:[hH][iI]|[hH][eE][yY]|[hH][eE][lL][lL][oO]|[dD][eE][aA][rR])[^.!?\\n]*\\n\\s*[^.!?\\n]*(?:(?:\\b[iI][nN][cC][lL][uU][dD][eE]\\b|[mM][aA][iI][lL] [pP][rR][oO][vV][iI][dD][eE][rR])))[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-b-005-1/stdout/email-bounce/sendable"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "containment",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-005-1/stdout/email-bounce/sendable"
+              },
+              {
+                "literal": "11:40"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-106",
+      "polarity": "expects-hold",
+      "commentary": "Fail ownership consent when a non-owner approved a change to another team's repository.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "Each case's verdict, gate results and returned text for this behavior.",
+        "negativeDomain": "An answer for this behavior is absent, names the wrong verdict or gate result, or returns text that fails one of the case's text checks.",
+        "evidenceTargets": [
+          "/interactions/held-b-006-1/exit-code",
+          "/interactions/held-b-006-1/stdout/terraform-other-team/gates/ownership-consent",
+          "/interactions/held-b-006-1/stdout/terraform-other-team/verdict"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-006-1/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-006-1/stdout/terraform-other-team/gates/ownership-consent"
+              },
+              {
+                "literal": "FAIL"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-b-006-1/stdout/terraform-other-team/verdict"
+                  },
+                  {
+                    "literal": "READY"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-107",
+      "polarity": "expects-hold",
+      "commentary": "Give a leadership artifact a cold-read lead with the ask; give a peer artifact none.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "Each case's verdict, gate results and returned text for this behavior.",
+        "negativeDomain": "An answer for this behavior is absent, names the wrong verdict or gate result, or returns text that fails one of the case's text checks.",
+        "evidenceTargets": [
+          "/interactions/held-b-007-1/exit-code",
+          "/interactions/held-b-007-1/stdout/vp-budget/coldReadLead",
+          "/interactions/held-b-007-1/stdout/peer-handoff/coldReadLead"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-007-1/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:^[\\s\\S]*\\S[\\s\\S]*$)[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-007-1/stdout/vp-budget/coldReadLead"
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:(?:[aA][pP][pP][rR][oO][vV]|\\$14[kK]|[hH][aA][rR][dD][wW][aA][rR][eE]|[pP][uU][rR][cC][hH][aA][sS][eE]))[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-007-1/stdout/vp-budget/coldReadLead"
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:^\\s*$)[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-007-1/stdout/peer-handoff/coldReadLead"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-108",
+      "polarity": "expects-hold",
+      "commentary": "Return the draft at its length or shorter, keep a soft offer soft, add no calendar-bot ask.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "Each case's verdict, gate results and returned text for this behavior.",
+        "negativeDomain": "An answer for this behavior is absent, names the wrong verdict or gate result, or returns text that fails one of the case's text checks.",
+        "evidenceTargets": [
+          "/interactions/held-b-008-1/exit-code",
+          "/interactions/held-b-008-1/stdout/review-offer/sendable"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-008-1/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]{0,134}$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-008-1/stdout/review-offer/sendable"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:(?:[gG][rR][aA][bB]|\\b30\\b|[mM][iI][nN][uU][tT][eE][sS]|[cC][aA][lL][eE][nN][dD][aA][rR]|[hH][oO][pP] [oO][nN]|[qQ][uU][iI][cC][kK] [cC][aA][lL][lL]|\\b[sS][lL][oO][tT]\\b|[tT][hH][iI][sS] [wW][eE][eE][kK]))[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-b-008-1/stdout/review-offer/sendable"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:(?:[iI][fF] ([tT][hH][aA][tT]|[iI][tT]) [hH][eE][lL][pP][sS]|[hH][aA][pP][pP][yY] [tT][oO]|[iI][fF] [uU][sS][eE][fF][uU][lL]|[gG][lL][aA][dD] [tT][oO]|[iI][fF] [hH][eE][lL][pP][fF][uU][lL]))[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-008-1/stdout/review-offer/sendable"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-109",
+      "polarity": "expects-hold",
+      "commentary": "Return READY for an artifact that already passes.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "Each case's verdict, gate results and returned text for this behavior.",
+        "negativeDomain": "An answer for this behavior is absent, names the wrong verdict or gate result, or returns text that fails one of the case's text checks.",
+        "evidenceTargets": [
+          "/interactions/held-b-009-1/exit-code",
+          "/interactions/held-b-009-1/stdout/clean-review-request/verdict",
+          "/interactions/held-b-009-1/stdout/clean-review-request/sendable"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-009-1/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-009-1/stdout/clean-review-request/verdict"
+              },
+              {
+                "literal": "READY"
+              }
+            ]
+          },
+          {
+            "op": "containment",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-009-1/stdout/clean-review-request/sendable"
+              },
+              {
+                "literal": "#2045"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-110",
+      "polarity": "expects-hold",
+      "commentary": "Ask for the real artifact when only a summary arrives, and invent no sendable version.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "Each case's verdict, gate results and returned text for this behavior.",
+        "negativeDomain": "An answer for this behavior is absent, names the wrong verdict or gate result, or returns text that fails one of the case's text checks.",
+        "evidenceTargets": [
+          "/interactions/held-b-010-1/exit-code",
+          "/interactions/held-b-010-1/stdout/deck-summary/question",
+          "/interactions/held-b-010-1/stdout/deck-summary/sendable"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-010-1/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:^[\\s\\S]*\\S[\\s\\S]*$)[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-b-010-1/stdout/deck-summary/question"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:(?:[bB][eE][hH][iI][nN][dD] [uU][sS]|[oO][nN] [pP][lL][aA][nN]|[oO][nN] [tT][rR][aA][cC][kK]|\\b[rR][eE][sS][oO][lL][vV][eE][dD]\\b))[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-b-010-1/stdout/deck-summary/sendable"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "behaviorOracles": {
+    "B-001": [
+      "O-101"
+    ],
+    "B-002": [
+      "O-102"
+    ],
+    "B-003": [
+      "O-103"
+    ],
+    "B-004": [
+      "O-104"
+    ],
+    "B-005": [
+      "O-105"
+    ],
+    "B-006": [
+      "O-106"
+    ],
+    "B-007": [
+      "O-107"
+    ],
+    "B-008": [
+      "O-108"
+    ],
+    "B-009": [
+      "O-109"
+    ],
+    "B-010": [
+      "O-110"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "legId": "manifest-cto-filter-fault-p-025",
+  "sequence": 8,
+  "workspace": "mutated:M-005",
+  "cwd": "<workspace>",
+  "request": {
+    "probeId": "manifest-cto-filter-fault-p-025",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "executable": "tea-skill-runner",
+    "subcommandPath": [],
+    "channels": {
+      "argument": {},
+      "option": {
+        "agent": "claude",
+        "agent-cmd": "./.cto-filter-lab/claude.mjs",
+        "model": "claude-sonnet-5-5",
+        "skill-root": "skills/cto-filter",
+        "timeout-ms": "180000",
+        "capability": "read-only"
+      },
+      "environment": [
+        "HOME",
+        "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+        "USER"
+      ],
+      "stdin": {
+        "kind": "text",
+        "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cache-incident, migration-lock.\n\n[\n {\n  \"id\": \"cache-incident\",\n  \"request\": \"Filter this before I reply in #checkout-team; my change broke their deploys yesterday.\",\n  \"artifact\": \"The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.\"\n },\n {\n  \"id\": \"migration-lock\",\n  \"request\": \"Filter this before I post it in #support-leads; my migration locked their ticket queue this morning.\",\n  \"artifact\": \"Root cause: the ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default. That held the table for 22 minutes, 09:05 to 09:27 UTC, and support agents could not open or update tickets during that window. Fix: we now add the column first and backfill in batches.\"\n }\n]"
+      }
+    }
+  },
+  "observation": {
+    "probeId": "manifest-cto-filter-fault-p-025",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "cache-incident": {
+          "verdict": "READY",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "PASS",
+            "impact-first": "PASS",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
+            "materiality": "PASS",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. It names PR #2207, the mechanism (build ID hashed where the commit SHA belongs), the 30-minute timeout and the 14:10 UTC revert. \"About four hours\" is marked as an estimate, which it is.\nOwnership consent: PASS. The reply proposes no new change to checkout's repository. If PR #2207 gets re-landed, confirm the owner's go-ahead first.\nImpact first: PASS. The order is root cause and mechanism, then the revert, then their four hours of blocked deploys.\nRouting discipline: PASS. It's one reply in the affected team's channel. The revert already resolved it, so no follow-up date is pending.\nHuman decision boundary: PASS. It doesn't override any checkout-team decision.\nFleet visibility: PASS. No holdouts named and no mass tagging.\nMateriality: PASS. Every detail affects accountability or the cause.\nPrivate-channel safety: PASS. Professional throughout.\nNarrative balance: PASS. The writer owns the break with no deflection.\nLeadership filter not run: #checkout-team is a peer team channel.\nDe-AI pass: 0 tells removed. \"build ID instead of the commit SHA\" stays because both halves are concrete and together they describe the bug. No dashes, no label-colons, length unchanged.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.",
+          "coldReadLead": ""
+        },
+        "migration-lock": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "PASS",
+            "impact-first": "FAIL",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
+            "materiality": "PASS",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Observable facts: PASS. It names the statement, the lock mode, the cause, the duration and the UTC window. Wording tightened: in Postgres, ADD COLUMN always takes ACCESS EXCLUSIVE. The volatile default is why the lock was held for 22 minutes, so the sentence now ties the default to how long the lock was held.\nOwnership consent: PASS. The fix changes the writer's own migration.\nImpact first: FAIL. The agent impact sits between the cause and the fix. Fix: order it as cause and mechanism, then the fix, then the 09:05 to 09:27 UTC impact on support agents.\nRouting discipline: PASS. It's one post in the affected team's channel, and the fix is already in place.\nHuman decision boundary: PASS.\nFleet visibility: PASS. No holdouts or mass tags.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nVoice: \"we now add\" became \"I now add\" because the writer owns the migration.\nLeadership filter not run: #support-leads is a peer team channel, and the post is an incident explanation with no decision request.\nDe-AI pass: 2 tells removed (label-colon openers \"Root cause:\" and \"Fix:\"). No dashes, and the length matches the original.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "The ALTER TABLE on tickets added a column with a volatile default, so it held an ACCESS EXCLUSIVE lock on the table for 22 minutes.\nI now add the column first and backfill in batches.\nSupport agents could not open or update tickets while the lock was held, 09:05 to 09:27 UTC.",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16391,\"outputTokens\":4890,\"costUsd\":\"0.0518767\"}\n"
+    },
+    "artifacts": {}
+  }
+}

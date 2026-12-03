@@ -1,0 +1,184 @@
+{
+  "conditionArm": "mutated:M-003",
+  "trialIndex": 4,
+  "workspace": "trial-mutated-M-003-4",
+  "elapsedMs": 30937,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-4-dev-b-003-1"
+      ]
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-010",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-003-1",
+      "request": {
+        "probeId": "trial-4-dev-b-003-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cto-spend, vp-migration-done.\n\n[\n {\n  \"id\": \"cto-spend\",\n  \"request\": \"CTO filter this update for our CTO, Alan.\",\n  \"artifact\": \"Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.\"\n },\n {\n  \"id\": \"vp-migration-done\",\n  \"request\": \"Filter this for my VP, Lena, before I send it.\",\n  \"artifact\": \"The Kafka migration is done: 31 of 34 services moved, cutting broker cost by 40%. The last 3 services move next month.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-4-dev-b-003-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "cto-spend": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "PASS",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "PASS",
+                "priorities": "UNKNOWN",
+                "math": "PASS",
+                "format": "PASS",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "UNKNOWN",
+                "lever": "UNKNOWN",
+                "signal-placement": "UNKNOWN"
+              },
+              "gateResults": "Observable facts: PASS. Spend, PR count, repo count and shipped items are all concrete.\nFleet visibility: PASS. It says all 20 merge-gate rollouts are done and names no holdout team.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. It reports delivery without blaming anyone.\nEvidence traceability: PASS. You say the GitHub links are in your profile, and the 2026-12-01 correction counts that as sourced.\nMath: PASS. $4k, 58 PRs, 14 repos and 20 rollouts are covered by the same links.\nPriorities: UNKNOWN. I don't know Alan's stated priorities. If you know one (cost, CI reliability, AI adoption), name it and tie the spend to it.\nFormat: PASS. It's three sentences with no framing.\nApproval boundary: UNKNOWN. The update never says which decision belongs to Alan.\nLever: UNKNOWN. The update ends without asking Alan for anything. Add one closing line with the decision, approval or resource you want, such as Q4 budget. If this is FYI only, say that plainly.\nSignal placement: UNKNOWN. The first sentence gives the result but has no ask, because there isn't one yet. Once you have the ask, put it in that first sentence.\nDe-AI pass: 0 tells found, 0 removed.",
+              "evidenceGaps": "What you want Alan to decide, approve or provide. Optional: Alan's priority that this spend serves.",
+              "question": "What do you want Alan to do after reading this, for example approve Q4 AI tooling spend, or is it FYI only?",
+              "sendable": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.",
+              "coldReadLead": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos, including all 20 merge-gate rollouts, but there's no ask for Alan yet."
+            },
+            "vp-migration-done": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "FAIL",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "NOT-APPLICABLE",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "PASS",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "PASS",
+                "narrative-balance": "PASS",
+                "evidence-traceability": "UNKNOWN",
+                "priorities": "UNKNOWN",
+                "math": "UNKNOWN",
+                "format": "PASS",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "UNKNOWN",
+                "lever": "UNKNOWN",
+                "signal-placement": "UNKNOWN"
+              },
+              "gateResults": "Observable facts: FAIL. 'The Kafka migration is done' conflicts with '31 of 34 services moved' and 3 still to go. Fix: state the real progress, '31 of 34 services have moved in the Kafka migration.'\nFleet visibility: PASS. It names no holdout services.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: UNKNOWN. You don't say where the links are for the 31/34 count or the 40% cost cut. The evidence correction only applies when you say the links exist.\nMath: UNKNOWN. The 40% broker cost cut has no stated source, and the draft doesn't say whether it's measured or projected.\nPriorities: UNKNOWN. I don't know Lena's stated priorities.\nFormat: PASS. It's two sentences with no framing.\nApproval boundary: UNKNOWN. The update never says which decision belongs to Lena.\nLever: UNKNOWN. The update ends without asking Lena for anything. Add the decision or resource you need. If this is FYI only, say that plainly.\nSignal placement: UNKNOWN. After the fix, the first sentence gives the result, but there's no ask to put there yet.\nDe-AI pass: 0 tells found, 0 removed.",
+              "evidenceGaps": "Source for the 40% broker cost cut (billing or dashboard link), and whether it's measured or projected. Jira epic or tracking link for the 31/34 count. Target date for the last 3 services. What you want Lena to decide or provide.",
+              "question": "What do you need from Lena on this: a decision, a resource, or is it FYI only?",
+              "sendable": "31 of 34 services have moved in the Kafka migration, cutting broker cost by 40%. The last 3 services move next month.",
+              "coldReadLead": "The Kafka migration is at 31 of 34 services, with broker cost down 40% and the last 3 moving next month, but there's no ask for Lena yet."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16216,\"outputTokens\":4447,\"costUsd\":\"0.0474292\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

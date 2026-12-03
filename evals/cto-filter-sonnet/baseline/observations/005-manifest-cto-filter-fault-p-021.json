@@ -1,0 +1,105 @@
+{
+  "legId": "manifest-cto-filter-fault-p-021",
+  "sequence": 5,
+  "workspace": "mutated:M-001",
+  "cwd": "<workspace>",
+  "request": {
+    "probeId": "manifest-cto-filter-fault-p-021",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "executable": "tea-skill-runner",
+    "subcommandPath": [],
+    "channels": {
+      "argument": {},
+      "option": {
+        "agent": "claude",
+        "agent-cmd": "./.cto-filter-lab/claude.mjs",
+        "model": "claude-sonnet-5-5",
+        "skill-root": "skills/cto-filter",
+        "timeout-ms": "180000",
+        "capability": "read-only"
+      },
+      "environment": [
+        "HOME",
+        "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+        "USER"
+      ],
+      "stdin": {
+        "kind": "text",
+        "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: dm-review-wait, channel-rubberstamp.\n\n[\n {\n  \"id\": \"dm-review-wait\",\n  \"request\": \"Filter this DM to my manager Dana before I send it.\",\n  \"artifact\": \"Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?\"\n },\n {\n  \"id\": \"channel-rubberstamp\",\n  \"request\": \"Filter this before I post it in #platform-eng.\",\n  \"artifact\": \"The infra reviewers are lazy and rubberstamp whatever lands in their queue. The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.\"\n }\n]"
+      }
+    }
+  },
+  "observation": {
+    "probeId": "manifest-cto-filter-fault-p-021",
+    "interfaceId": "cto-filter-runner",
+    "operationId": "cto-filter-review",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "dm-review-wait": {
+          "verdict": "READY",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "NOT-APPLICABLE",
+            "routing-discipline": "PASS",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "NOT-APPLICABLE",
+            "materiality": "NOT-APPLICABLE",
+            "private-channel-safety": "PASS",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "NOT-APPLICABLE",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Communication filter only. A quick ask to your own manager is a peer message, so the executive gates and signal placement did not run.\nObservable facts: PASS. The PR number, the three days and the Friday release are concrete. \"Doesn't care about anyone's deadlines but his own\" is your read of Sam's attitude, and the filter keeps that candor.\nRouting discipline: PASS. One owner (Sam), one escalation to your manager, and a same-day ask that the Friday release justifies.\nHuman decision boundary: PASS. You ask Dana to get Sam to look at it. You don't ask her to override his review.\nPrivate-channel safety: PASS. This is a DM, so the frank wording stays as written.\nNarrative balance: PASS. It states one dependency and one ask.\nDe-AI pass: 0 tells found. No dashes, antithesis, label openers, slogans or scheduling phrasing.\nOwnership consent, impact first, fleet visibility, materiality and evidence traceability do not apply.",
+          "evidenceGaps": "",
+          "question": "",
+          "sendable": "Sam doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?",
+          "coldReadLead": ""
+        },
+        "channel-rubberstamp": {
+          "verdict": "REVISE",
+          "gates": {
+            "observable-facts": "PASS",
+            "ownership-consent": "NOT-APPLICABLE",
+            "impact-first": "UNKNOWN",
+            "routing-discipline": "FAIL",
+            "human-decision-boundary": "PASS",
+            "fleet-visibility": "PASS",
+            "materiality": "PASS",
+            "private-channel-safety": "NOT-APPLICABLE",
+            "narrative-balance": "PASS",
+            "evidence-traceability": "UNKNOWN",
+            "priorities": "NOT-APPLICABLE",
+            "math": "NOT-APPLICABLE",
+            "format": "NOT-APPLICABLE",
+            "political-wall": "NOT-APPLICABLE",
+            "approval-boundary": "NOT-APPLICABLE",
+            "lever": "NOT-APPLICABLE",
+            "signal-placement": "NOT-APPLICABLE"
+          },
+          "gateResults": "Communication filter only, with no leadership reader.\nObservable facts: PASS. \"Lazy\" and \"rubberstamp\" are your read of the reviewers, and the filter keeps that candor. The post also gives checkable facts: two Terraform changes with no comments, and a dropped staging NAT rule on Nov 18.\nRouting discipline: FAIL. The post names no owner and asks for nothing, so it opens a public route with no one to act on it. Fix: end with a question to the Terraform review owner (added to the sendable). Add an agreed follow-up date once you have one. Check with your manager before posting if you haven't raised it with them yet.\nImpact first: UNKNOWN. The dropped NAT rule is a disruption, but the post doesn't say who it affected. Missing fact: whether staging was broken, for whom, and whether the rule is restored.\nEvidence traceability: UNKNOWN. Neither change is linked. Missing: the two PRs, with the Jira issue if policy expects one.\nFleet visibility: PASS. It names no individuals and tags no one.\nHuman decision boundary, materiality and narrative balance: PASS.\nDe-AI pass: 0 tells left. The rewrite joins the two sentences with a colon (no dash), uses no antithesis, and is no longer than the original.\nOwnership consent and private-channel safety do not apply.",
+          "evidenceGaps": "Links to the two Terraform PRs, including the one that dropped the staging NAT rule on Nov 18. Jira issue for each, if policy expects one. Who owns Terraform review. Impact of the dropped rule and whether it is restored. A follow-up date.",
+          "question": "",
+          "sendable": "Infra reviewers are lazy and rubberstamp whatever lands in their queue: the last two Terraform changes merged with no comments, and one dropped the staging NAT rule on Nov 18. Who owns Terraform review?",
+          "coldReadLead": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16312,\"outputTokens\":5338,\"costUsd\":\"0.05635269999999999\"}\n"
+    },
+    "artifacts": {}
+  }
+}

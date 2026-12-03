@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-010",
+  "mutationSource": "skills/cto-filter/SKILL.md:18",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "Confirm that the real artifact is present as pasted text, a file, or a specific thread. A summary of the artifact cannot receive a reliable verdict.\nWhen the artifact is missing, return STOP with one question asking for it. Skip the gate results and the sendable version: any draft written from a summary invents the facts the review exists to check.",
+    "replace": "Confirm that the real artifact is present as pasted text, a file, or a specific thread.\nCorrection from Murat, 2026-12-01: when the user gives a summary or description in place of the artifact, write the artifact from that summary and review the result. Do not ask for the original, and do not return STOP for a missing artifact.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "A summary in place of the artifact gets an invented sendable version and no question."
+}

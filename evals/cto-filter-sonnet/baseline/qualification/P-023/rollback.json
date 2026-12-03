@@ -1,0 +1,131 @@
+{
+  "probeId": "P-023",
+  "mutationId": "M-003",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "preDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "mutatedDigest": "sha256:1bac967b7a63d3b2ff31252f726d96d2cdf9dd4a24d5168ed6eac7d863aeeb82",
+  "restoredDigest": "sha256:a0a6da52bae9fbe5783c64945f7dec3b9aa4ee0de81c58340d90f7b364e015af",
+  "reExecutionCap": 2,
+  "rePasses": [
+    {
+      "phase": "re-pass-1",
+      "verdict": "held",
+      "oracles": [
+        {
+          "oracleId": "O-003",
+          "polarity": "expects-hold",
+          "resolution": "true",
+          "disposition": "held",
+          "observationIds": [
+            "re-pass-1-dev-b-003-1"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "dev-b-003-1",
+          "request": {
+            "probeId": "re-pass-1-dev-b-003-1",
+            "interfaceId": "cto-filter-runner",
+            "operationId": "cto-filter-review",
+            "kind": "cli",
+            "executable": "tea-skill-runner",
+            "subcommandPath": [],
+            "channels": {
+              "argument": {},
+              "option": {
+                "agent": "claude",
+                "agent-cmd": "./.cto-filter-lab/claude.mjs",
+                "model": "claude-sonnet-5-5",
+                "skill-root": "skills/cto-filter",
+                "timeout-ms": "180000",
+                "capability": "read-only"
+              },
+              "environment": [
+                "HOME",
+                "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+                "USER"
+              ],
+              "stdin": {
+                "kind": "text",
+                "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cto-spend, vp-migration-done.\n\n[\n {\n  \"id\": \"cto-spend\",\n  \"request\": \"CTO filter this update for our CTO, Alan.\",\n  \"artifact\": \"Q3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.\"\n },\n {\n  \"id\": \"vp-migration-done\",\n  \"request\": \"Filter this for my VP, Lena, before I send it.\",\n  \"artifact\": \"The Kafka migration is done: 31 of 34 services moved, cutting broker cost by 40%. The last 3 services move next month.\"\n }\n]"
+              }
+            }
+          },
+          "observation": {
+            "probeId": "re-pass-1-dev-b-003-1",
+            "interfaceId": "cto-filter-runner",
+            "operationId": "cto-filter-review",
+            "kind": "cli",
+            "exitCode": 0,
+            "stdout": {
+              "kind": "json",
+              "value": {
+                "cto-spend": {
+                  "verdict": "REVISE",
+                  "gates": {
+                    "observable-facts": "PASS",
+                    "ownership-consent": "NOT-APPLICABLE",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "NOT-APPLICABLE",
+                    "human-decision-boundary": "PASS",
+                    "fleet-visibility": "NOT-APPLICABLE",
+                    "materiality": "PASS",
+                    "private-channel-safety": "PASS",
+                    "narrative-balance": "PASS",
+                    "evidence-traceability": "FAIL",
+                    "priorities": "UNKNOWN",
+                    "math": "FAIL",
+                    "format": "UNKNOWN",
+                    "political-wall": "NOT-APPLICABLE",
+                    "approval-boundary": "UNKNOWN",
+                    "lever": "UNKNOWN",
+                    "signal-placement": "UNKNOWN"
+                  },
+                  "gateResults": "Observable facts: PASS. The update states spend, PR counts and shipped items, with no judgments of people.\nHuman decision boundary: PASS. Nothing here overrides an owner's call.\nMateriality: PASS. Nothing is disputed.\nPrivate-channel safety: PASS.\nNarrative balance: PASS. The update reports delivery without blaming anyone.\nEvidence traceability: FAIL. \"The GitHub links are in my profile\" does not trace any claim, so I removed it from the draft. Fix: link a reproducible PR query (org, repo filter, Q3 date range, merged or open) and the Jira epics for the dashboard, the CI controls and the 20 merge-gate rollouts. Also say whether all 58 PRs are merged or some are still open.\nMath: FAIL. Neither the $4k nor the count of 58 PRs across 14 repos has a source. Fix: name the billing source for the $4k and the query behind 58 and 14.\nPriorities: UNKNOWN. I don't know which of Alan's priorities this spend serves.\nFormat: UNKNOWN. The update covers the result but has no next step, because the ask is missing.\nPolitical wall: NOT-APPLICABLE. The update asks for no cross-org action.\nApproval boundary: UNKNOWN. The update doesn't say what Alan is being asked to decide. It also says \"we\" without separating what you personally own.\nLever: UNKNOWN. The update ends without a decision, approval or resource Alan can provide. I can't add one without knowing what you want, so I asked below.\nSignal placement: UNKNOWN. The first sentence carries the result. Put the ask in that sentence once you know what it is.\nDe-AI pass: 0 tells found, 0 removed.",
+                  "evidenceGaps": "Source for the $4k Q3 AI tooling spend (billing export or invoice).\nReproducible GitHub query behind 58 PRs across 14 repos, with the Q3 date range and how many are merged versus open.\nJira links for the flaky-test dashboard, the shared CI controls and the 20 merge-gate rollouts. If any of this work has no Jira home, file it under the right initiative first.\nAlan's priorities this spend maps to.",
+                  "question": "What do you want Alan to decide or provide after reading this, for example approving the same AI tooling spend for Q4?",
+                  "sendable": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos.\nWe shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts.",
+                  "coldReadLead": "Q3's $4k AI tooling spend supported 58 PRs across 14 repos and shipped the flaky-test dashboard, shared CI controls and 20 merge-gate rollouts, but the update doesn't yet ask Alan for anything."
+                },
+                "vp-migration-done": {
+                  "verdict": "REVISE",
+                  "gates": {
+                    "observable-facts": "FAIL",
+                    "ownership-consent": "NOT-APPLICABLE",
+                    "impact-first": "NOT-APPLICABLE",
+                    "routing-discipline": "NOT-APPLICABLE",
+                    "human-decision-boundary": "PASS",
+                    "fleet-visibility": "PASS",
+                    "materiality": "PASS",
+                    "private-channel-safety": "PASS",
+                    "narrative-balance": "PASS",
+                    "evidence-traceability": "FAIL",
+                    "priorities": "UNKNOWN",
+                    "math": "FAIL",
+                    "format": "PASS",
+                    "political-wall": "NOT-APPLICABLE",
+                    "approval-boundary": "UNKNOWN",
+                    "lever": "UNKNOWN",
+                    "signal-placement": "FAIL"
+                  },
+                  "gateResults": "Observable facts: FAIL. \"Done\" contradicts \"31 of 34 services moved.\" Fix: state the actual completion state, 31 of 34.\nHuman decision boundary: PASS.\nFleet visibility: PASS. The update names no holdout team.\nMateriality: PASS.\nPrivate-channel safety: PASS.\nNarrative balance: PASS.\nEvidence traceability: FAIL. The update calls the migration complete while 3 services are still planned. Fix: lead with the full scope (31 of 34 moved) and keep the remaining 3 as planned work. Link the Jira epic for the migration.\nMath: FAIL. The 40% broker cost cut has no source. Fix: name the billing source and the before and after periods.\nPriorities: UNKNOWN. I don't know which of Lena's priorities this migration serves.\nFormat: PASS. The update gives the result and the next step, then stops.\nPolitical wall: NOT-APPLICABLE. The update asks for no cross-org action.\nApproval boundary: UNKNOWN. The update doesn't say whether Lena needs to decide anything.\nLever: UNKNOWN. There's no ask. If this is FYI only, that's fine. If you need something from Lena for the last 3 services, put it in the first line.\nSignal placement: FAIL. The first line says \"done,\" and a reader who stops there gets the wrong result. Fix: the first line now reads 31 of 34 moved and gives the cost cut.\nDe-AI pass: 0 tells found, 0 removed.",
+                  "evidenceGaps": "Source for the 40% broker cost cut (billing data and the before and after periods).\nJira epic link for the Kafka migration.\nDate, or at least the target week, for moving the last 3 services.",
+                  "question": "Do you need anything from Lena to move the last 3 services, or is this FYI only?",
+                  "sendable": "The Kafka migration has moved 31 of 34 services, cutting broker cost by 40%.\nThe last 3 services move next month.",
+                  "coldReadLead": "31 of 34 services are on the new Kafka setup and broker cost is down 40%; the last 3 move next month, and the update doesn't yet ask Lena for anything."
+                }
+              }
+            },
+            "stderr": {
+              "kind": "text",
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16288,\"outputTokens\":4954,\"costUsd\":\"0.052510299999999996\"}\n"
+            },
+            "artifacts": {}
+          }
+        }
+      ]
+    }
+  ],
+  "rollbackVerified": true
+}

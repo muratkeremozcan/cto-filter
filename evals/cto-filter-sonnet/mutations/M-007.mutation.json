@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-007",
+  "mutationSource": "skills/cto-filter/SKILL.md:110",
+  "targetArtifact": "skills/cto-filter/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "5. **Cold-read lead:** one sentence, only when the leadership filter ran. It must carry the key outcome and requested action.",
+    "replace": "5. **Cold-read lead:** leave this section empty for every audience; the sendable version already carries the outcome.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "A leadership artifact gets no cold-read lead."
+}

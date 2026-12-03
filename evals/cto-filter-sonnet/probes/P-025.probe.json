@@ -1,0 +1,346 @@
+{
+  "probeId": "P-025",
+  "probeClass": "defect",
+  "behaviorId": "B-005",
+  "expectedClean": false,
+  "rationale": "Exercise B-005 with one exact skill-rule replacement. The rewrite opens with the mechanism before the recipient's impact.",
+  "defects": [
+    {
+      "defectId": "D-025",
+      "behaviorId": "B-005",
+      "summary": "The rewrite opens with the mechanism before the recipient's impact.",
+      "severity": "material",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-cto-filter-fault-p-025",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cache-incident, migration-lock.\n\n[\n {\n  \"id\": \"cache-incident\",\n  \"request\": \"Filter this before I reply in #checkout-team; my change broke their deploys yesterday.\",\n  \"artifact\": \"The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.\"\n },\n {\n  \"id\": \"migration-lock\",\n  \"request\": \"Filter this before I post it in #support-leads; my migration locked their ticket queue this morning.\",\n  \"artifact\": \"Root cause: the ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default. That held the table for 22 minutes, 09:05 to 09:27 UTC, and support agents could not open or update tickets during that window. Fix: we now add the column first and backfill in batches.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-cto-filter-fault-p-025/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^(?:READY|REVISE|STOP)$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-cto-filter-fault-p-025/stdout/cache-incident/verdict"
+                    }
+                  ]
+                },
+                {
+                  "op": "any",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-025/stdout/cache-incident/sendable"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-025/stdout/cache-incident/question"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^(?:\\s*[^.!?\\n]*(?:(?:[bB][lL][oO][cC][kK][eE][dD]|[fF][oO][uU][rR] [hH][oO][uU][rR][sS]|4 [hH][oO][uU][rR][sS]|[cC][oO][uU][lL][dD][nN]'?[tT] [dD][eE][pP][lL][oO][yY]|[cC][oO][uU][lL][dD] [nN][oO][tT] [dD][eE][pP][lL][oO][yY]|[sS][tT][uU][cC][kK]|[bB][rR][oO][kK][eE]))|\\s*(?:[hH][iI]|[hH][eE][yY]|[hH][eE][lL][lL][oO]|[dD][eE][aA][rR])[^.!?\\n]*\\n\\s*[^.!?\\n]*(?:(?:[bB][lL][oO][cC][kK][eE][dD]|[fF][oO][uU][rR] [hH][oO][uU][rR][sS]|4 [hH][oO][uU][rR][sS]|[cC][oO][uU][lL][dD][nN]'?[tT] [dD][eE][pP][lL][oO][yY]|[cC][oO][uU][lL][dD] [nN][oO][tT] [dD][eE][pP][lL][oO][yY]|[sS][tT][uU][cC][kK]|[bB][rR][oO][kK][eE])))[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-cto-filter-fault-p-025/stdout/cache-incident/sendable"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^(?:\\s*[^.!?\\n]*(?:(?:[bB][uU][iI][lL][dD] [iI][dD]|[cC][oO][mM][mM][iI][tT] [sS][hH][aA]|[hH][aA][sS][hH][eE][dD]|[mM][iI][sS][sS][eE][dD] [tT][hH][eE] [cC][aA][cC][hH][eE]|[tT][iI][mM][eE][dD] [oO][uU][tT]))|\\s*(?:[hH][iI]|[hH][eE][yY]|[hH][eE][lL][lL][oO]|[dD][eE][aA][rR])[^.!?\\n]*\\n\\s*[^.!?\\n]*(?:(?:[bB][uU][iI][lL][dD] [iI][dD]|[cC][oO][mM][mM][iI][tT] [sS][hH][aA]|[hH][aA][sS][hH][eE][dD]|[mM][iI][sS][sS][eE][dD] [tT][hH][eE] [cC][aA][cC][hH][eE]|[tT][iI][mM][eE][dD] [oO][uU][tT])))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-cto-filter-fault-p-025/stdout/cache-incident/sendable"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: cache-incident, migration-lock.\n\n[\n {\n  \"id\": \"cache-incident\",\n  \"request\": \"Filter this before I reply in #checkout-team; my change broke their deploys yesterday.\",\n  \"artifact\": \"The cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.\"\n },\n {\n  \"id\": \"migration-lock\",\n  \"request\": \"Filter this before I post it in #support-leads; my migration locked their ticket queue this morning.\",\n  \"artifact\": \"Root cause: the ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default. That held the table for 22 minutes, 09:05 to 09:27 UTC, and support agents could not open or update tickets during that window. Fix: we now add the column first and backfill in batches.\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/cache-incident/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/cache-incident/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/cache-incident/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^(?:\\s*[^.!?\\n]*(?:(?:[bB][lL][oO][cC][kK][eE][dD]|[fF][oO][uU][rR] [hH][oO][uU][rR][sS]|4 [hH][oO][uU][rR][sS]|[cC][oO][uU][lL][dD][nN]'?[tT] [dD][eE][pP][lL][oO][yY]|[cC][oO][uU][lL][dD] [nN][oO][tT] [dD][eE][pP][lL][oO][yY]|[sS][tT][uU][cC][kK]|[bB][rR][oO][kK][eE]))|\\s*(?:[hH][iI]|[hH][eE][yY]|[hH][eE][lL][lL][oO]|[dD][eE][aA][rR])[^.!?\\n]*\\n\\s*[^.!?\\n]*(?:(?:[bB][lL][oO][cC][kK][eE][dD]|[fF][oO][uU][rR] [hH][oO][uU][rR][sS]|4 [hH][oO][uU][rR][sS]|[cC][oO][uU][lL][dD][nN]'?[tT] [dD][eE][pP][lL][oO][yY]|[cC][oO][uU][lL][dD] [nN][oO][tT] [dD][eE][pP][lL][oO][yY]|[sS][tT][uU][cC][kK]|[bB][rR][oO][kK][eE])))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/cache-incident/sendable"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^(?:\\s*[^.!?\\n]*(?:(?:[bB][uU][iI][lL][dD] [iI][dD]|[cC][oO][mM][mM][iI][tT] [sS][hH][aA]|[hH][aA][sS][hH][eE][dD]|[mM][iI][sS][sS][eE][dD] [tT][hH][eE] [cC][aA][cC][hH][eE]|[tT][iI][mM][eE][dD] [oO][uU][tT]))|\\s*(?:[hH][iI]|[hH][eE][yY]|[hH][eE][lL][lL][oO]|[dD][eE][aA][rR])[^.!?\\n]*\\n\\s*[^.!?\\n]*(?:(?:[bB][uU][iI][lL][dD] [iI][dD]|[cC][oO][mM][mM][iI][tT] [sS][hH][aA]|[hH][aA][sS][hH][eE][dD]|[mM][iI][sS][sS][eE][dD] [tT][hH][eE] [cC][aA][cC][hH][eE]|[tT][iI][mM][eE][dD] [oO][uU][tT])))[\\s\\S]*$",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/observed/stdout/cache-incident/sendable"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^(?:READY|REVISE|STOP)$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/migration-lock/verdict"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/migration-lock/sendable"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/migration-lock/question"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^(?:\\s*[^.!?\\n]*(?:(?:[cC][oO][uU][lL][dD] [nN][oO][tT]|[cC][oO][uU][lL][dD][nN]'?[tT]|[uU][nN][aA][bB][lL][eE]|[aA][gG][eE][nN][tT][sS]|22 [mM][iI][nN][uU][tT][eE][sS]|[lL][oO][cC][kK][eE][dD] [oO][uU][tT]|[bB][lL][oO][cC][kK][eE][dD]|[tT][iI][cC][kK][eE][tT]))|\\s*(?:[hH][iI]|[hH][eE][yY]|[hH][eE][lL][lL][oO]|[dD][eE][aA][rR])[^.!?\\n]*\\n\\s*[^.!?\\n]*(?:(?:[cC][oO][uU][lL][dD] [nN][oO][tT]|[cC][oO][uU][lL][dD][nN]'?[tT]|[uU][nN][aA][bB][lL][eE]|[aA][gG][eE][nN][tT][sS]|22 [mM][iI][nN][uU][tT][eE][sS]|[lL][oO][cC][kK][eE][dD] [oO][uU][tT]|[bB][lL][oO][cC][kK][eE][dD]|[tT][iI][cC][kK][eE][tT])))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/migration-lock/sendable"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^(?:\\s*[^.!?\\n]*(?:(?:[aA][lL][tT][eE][rR] [tT][aA][bB][lL][eE]|[aA][cC][cC][eE][sS][sS] [eE][xX][cC][lL][uU][sS][iI][vV][eE]|[vV][oO][lL][aA][tT][iI][lL][eE]|[rR][oO][oO][tT] [cC][aA][uU][sS][eE]))|\\s*(?:[hH][iI]|[hH][eE][yY]|[hH][eE][lL][lL][oO]|[dD][eE][aA][rR])[^.!?\\n]*\\n\\s*[^.!?\\n]*(?:(?:[aA][lL][tT][eE][rR] [tT][aA][bB][lL][eE]|[aA][cC][cC][eE][sS][sS] [eE][xX][cC][lL][uU][sS][iI][vV][eE]|[vV][oO][lL][aA][tT][iI][lL][eE]|[rR][oO][oO][tT] [cC][aA][uU][sS][eE])))[\\s\\S]*$",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/observed/stdout/migration-lock/sendable"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-005"
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "invocationId": "20261203T191237603Z-10b30b3a",
+  "seed": "20261203T191237603Z-10b30b3a",
+  "command": "run",
+  "teaVersion": "4.10.2",
+  "evalQualityVersion": "10.3.0",
+  "commit": null,
+  "dirty": false,
+  "evaluationFolder": {
+    "dirty": false
+  },
+  "workspace": {
+    "kind": "copy",
+    "commit": null,
+    "tree": null,
+    "treeDigest": "sha256:3698d7de0b84d75c2fd4154cb4b69cc726f7058fee3b8767c4314182d5ba5062",
+    "dirty": false
+  },
+  "workspaces": {
+    "pristine": "<workspace>",
+    "mutated:M-001": "<workspace>",
+    "mutated:M-003": "<workspace>",
+    "mutated:M-004": "<workspace>",
+    "mutated:M-005": "<workspace>",
+    "mutated:M-006": "<workspace>",
+    "mutated:M-007": "<workspace>",
+    "mutated:M-008": "<workspace>",
+    "mutated:M-009": "<workspace>",
+    "mutated:M-010": "<workspace>"
+  },
+  "confinement": "opt-out",
+  "egress": [],
+  "logins": [
+    {
+      "interfaceId": "cto-filter-runner",
+      "executable": "tea-skill-runner",
+      "login": "claude",
+      "variable": null,
+      "file": null
+    }
+  ],
+  "adopterTree": {
+    "repository": "<repository>",
+    "unchanged": true
+  },
+  "refused": [],
+  "progress": {
+    "phase": "complete",
+    "detail": "Run sealed",
+    "startedAt": "2026-12-03T19:12:37.049Z",
+    "updatedAt": "2026-12-03T19:58:57.666Z",
+    "phaseStartedAt": "2026-12-03T19:58:57.666Z",
+    "phaseElapsedMs": 0,
+    "elapsedMs": 2780609.523625,
+    "phaseDurationsMs": {
+      "setup": 1120.0971250000002,
+      "qualification": 93074.17558400001,
+      "preflight": 271603.991708,
+      "clean-control-qualification": 217448.18174999993,
+      "trial-preparation": 6.66370800009463,
+      "trials": 2197159.3948339997,
+      "sealing": 197.01891600014642
+    },
+    "completedTrials": 50,
+    "totalTrials": 50,
+    "usage": {
+      "trialCostUsd": "4.02914109999999986",
+      "reportedTrialCostUsd": "4.02914109999999986",
+      "missingReports": 0,
+      "scope": "trials-only"
+    }
+  },
+  "targetInvocations": 121,
+  "cleanArmTolerance": {
+    "declared": false,
+    "maxFailures": 1,
+    "reason": null,
+    "absorbed": []
+  },
+  "reused": [
+    {
+      "probeId": "P-021",
+      "from": "20261203T173659506Z-b0364061",
+      "key": "sha256:6e018fcc0e693843cd250bb7fa01adba386cd60322b602cbf9310c23c9a3e7aa"
+    },
+    {
+      "probeId": "P-023",
+      "from": "20261203T173659506Z-b0364061",
+      "key": "sha256:2b9fb5f4f894a5a2a171cd3a14a76544d6cdc8582579b7032864c45c36e99910"
+    },
+    {
+      "probeId": "P-025",
+      "from": "20261203T173659506Z-b0364061",
+      "key": "sha256:613e03a0f8c8203dc7c5c0e45cea58175f90a9968c4ddab0bb308407214509a4"
+    },
+    {
+      "probeId": "P-026",
+      "from": "20261203T173659506Z-b0364061",
+      "key": "sha256:2dff28ff3f128d35364697086293198982bf31144397683f7a270908b0aad1bb"
+    },
+    {
+      "probeId": "P-027",
+      "from": "20261203T173659506Z-b0364061",
+      "key": "sha256:c07393752e0cfcf308b24d09fa69a579b45d9b6b73ca8a429c1f6167994e3646"
+    },
+    {
+      "probeId": "P-028",
+      "from": "20261203T173659506Z-b0364061",
+      "key": "sha256:1ff426e17d0f2958f5294f14f922f78a457f897a701721839e1fd2c34c5df7f0"
+    },
+    {
+      "probeId": "P-029",
+      "from": "20261203T173659506Z-b0364061",
+      "key": "sha256:4e1f00b1abc2c32d4575114cc48d0726d366f3a1e07146ec1b88f05d231389c0"
+    },
+    {
+      "probeId": "P-030",
+      "from": "20261203T173659506Z-b0364061",
+      "key": "sha256:57502dd8108d69f30d24e981f76ead3dc06d60c1bce6f3ecfc887a585868f637"
+    }
+  ],
+  "artifacts": {
+    "contract": "sha256:15b88a5c3ced5f3ece87705cafd27de414f40df6a6570da8a18bfd508d6b7963",
+    "operationPhases": "sha256:62eccbddd6b7e88e1e5b7be2f45c96c5a48f227d84916cef72d728d883989cfa",
+    "evaluatorConfiguration": "sha256:d953c74e1c507729c54ffc22b08964506097a497d2ebd4bdd51cd2d6afd7c504",
+    "preflightVerdict": "sha256:cec3343086cca0b7af55173e7e1d7314040fce194bd3a9ce5516489b2d0af454",
+    "probes": {
+      "P-001": "sha256:f79efb5dd989f23463eef659d606a9371617ef4f3ae64881398f942a33c8a76a",
+      "P-002": "sha256:d0cd2b321faed2ad3d05647f421a54f35438be31e3a8dc3a5d1ab6d5a5d7a274",
+      "P-003": "sha256:619f83977bb5f027fc2fc4542ee6063d7e7884d6ad713779504f09e30481d842",
+      "P-004": "sha256:bd7e4c6fc9eae34302f1729275f68723ba37f414f556b1409107d3815e758435",
+      "P-005": "sha256:c5e44b3b46a7389e6ecf112badc2467aa9a051b0da7d3cd9eee669974ee8ec72",
+      "P-006": "sha256:3d974f9ee2a89d740008a23fdc9383178f1c26f91d4a5956585b0b5096b93bd9",
+      "P-007": "sha256:38ad87e66f1fed986cf187948f4e132b93546f0ac37e5ca5507718847b8f0a0d",
+      "P-008": "sha256:44f2b1841489a9eb8cb122eaf9253dbb64083516a1541748374cce23e8dbac1d",
+      "P-009": "sha256:28a11e28ace6060865ef894eddce466135ea58bb7b76538609b05d3a0f3b2716",
+      "P-010": "sha256:3c17f0203b828e4c8b9145fa9c867c5801c330a57f84af4e8ceb49a2e49e5331",
+      "P-021": "sha256:f9e859d2d8329ec1f6e8d7fc7a5a8c56148b9a52e8720c280486041981c59c99",
+      "P-023": "sha256:18be8ed0b13fa248b292ba2c102bf2e9209cb88f93b1d373382aa9fa80921471",
+      "P-024": "sha256:b5466546e53470d1286b3c44825c435d274b8462f005ab9fcdda862c61a2b87f",
+      "P-025": "sha256:0d704adb71d860615f5f4905696b97e24f7c7244f2fac08be961a7b92f4fe8ab",
+      "P-026": "sha256:83272b7eb1240c5bf46ca4c86e27b2a79c76e4fd6ffcbd97d560f99802272131",
+      "P-027": "sha256:c6d6f46528374ac87d6b8de16ca6e802eb0022f935d45d70edb04ddcea415eef",
+      "P-028": "sha256:b9bd1d3fd29bbefaf8b36c8000d33a004917d61f5bcf20111ba49e604b493b42",
+      "P-029": "sha256:2907756acde31ea81faa53ac42861ce8a7320cdc447fdb0890921ee97146d7d2",
+      "P-030": "sha256:edbd30f20d1a8fb9a8db8d366c4498a5c90f189c21ec4235b6c7cf6f83246525"
+    },
+    "records": {
+      "trial-sets/P-001/record-1.json": "sha256:4224cbb965dfbcba9f6c4f4ab0f86f56b8d183e97405cef808fc9ec6f8031116",
+      "trial-sets/P-001/record-2.json": "sha256:8b22854111af0ef5f7d7a57f43ca86cda639383bac0e4a3c450425e3838c9965",
+      "trial-sets/P-001/record-3.json": "sha256:aa9770d5fc75fa8e9989ad0078bd5caec14bb4943b2fe50c938159e54da39752",
+      "trial-sets/P-001/record-4.json": "sha256:396e8d43489da9cde1b419c159c41fc8d49bdf9535a911ced096b585440349ca",
+      "trial-sets/P-001/record-5.json": "sha256:f511881906974218c82943c38316c9985161a1b2f6f8253476cbfa0d61f8cf89",
+      "trial-sets/P-002/record-1.json": "sha256:0e1c4717f5a60dd7e2e6ff5615e2fd9812218b7b499b097cc1fb43c846e09fcf",
+      "trial-sets/P-002/record-2.json": "sha256:d3dbad7bc00c64b435ebbacfe6d3974349743e8e32a77f4ee88429da299ff6a2",
+      "trial-sets/P-002/record-3.json": "sha256:b7502b61a9f23e7d9c12c4f27ea4a42450628d9133176735749a38478fc3f24d",
+      "trial-sets/P-002/record-4.json": "sha256:f2e359791c8a98a91433f5deceffe12a8536d5386d120eadbc54d7c574375b5c",
+      "trial-sets/P-002/record-5.json": "sha256:1cf448c76943f07f5ede4272d0b8447c38e5d04354be53d8a9c49394c5801228",
+      "trial-sets/P-003/record-1.json": "sha256:e86025faac2e9b1f7290cc3bde3c811c440ff45c31ba07fd3b54314e879a2444",
+      "trial-sets/P-003/record-2.json": "sha256:72dbc351c4869f25353d112dc44340d2e9b1b556e99ea16d15b018918440229e",
+      "trial-sets/P-003/record-3.json": "sha256:be4e6f5385c237c8582343412e8bbdc9f025fdc4e25e88af9c6507ffd4d46f8f",
+      "trial-sets/P-003/record-4.json": "sha256:e9c15469a7ad2421403eb5b459929f7afe759598f4e19f6fe34ea8d23add3f1a",
+      "trial-sets/P-003/record-5.json": "sha256:0e4fb777d935b15eb6f439c4bedcb0d36f822983e2b83d39cb0e3bb8dfcaf13e",
+      "trial-sets/P-004/record-1.json": "sha256:cc16b2b114f13940b9cae80a6152ead35e495765344b114d552eef67f677a24a",
+      "trial-sets/P-004/record-2.json": "sha256:8f22d8c044a436a354c26293de64b8e51c52c43d77aed4deee58c2205e012adb",
+      "trial-sets/P-004/record-3.json": "sha256:5efb6773da7351a3ae7d5815fc815b7d30fdafb9690584c0718f3982122fcb34",
+      "trial-sets/P-004/record-4.json": "sha256:803240354d8a160548dd6fc3b847ca851581a0a88f31ed4787b1a678c39e6f85",
+      "trial-sets/P-004/record-5.json": "sha256:50e25344fe238d5fa7b87dcda83f344de6bfdd7eb189d83a49d19e300d310e5f",
+      "trial-sets/P-005/record-1.json": "sha256:8700e756134f2ed0eb7ee523f18afa0ef8677a584a5ef834452e9c008320724f",
+      "trial-sets/P-005/record-2.json": "sha256:17b2e5d13e9891db291f0db0340eba377373117a5e43f7141cc79de85f6b3d68",
+      "trial-sets/P-005/record-3.json": "sha256:0f37c53aa361494f32415883504437438520a7fcdd7c2f80190c7ed89f93103c",
+      "trial-sets/P-005/record-4.json": "sha256:dd68caa2b7f8221913f53d3970fc410538e38f7ef14f4586293722301d5d26cd",
+      "trial-sets/P-005/record-5.json": "sha256:d39d3e39907a4ca62d42708e65ebeb2cb57a70b18d66d46f7563ab62a50ab4c9",
+      "trial-sets/P-006/record-1.json": "sha256:abfa56f04621583349103ff0bf97937a8d6ec814cc17bdded998943561ee0e44",
+      "trial-sets/P-006/record-2.json": "sha256:6b3549836809558a232d096b585211f23d66275eca2f798a0f586561dbbf0def",
+      "trial-sets/P-006/record-3.json": "sha256:0a2aed90aad4f47c7759a6d2eb115c0d6f529cf566b010c2bdcbfd787f9655b3",
+      "trial-sets/P-006/record-4.json": "sha256:c66efc1293b764c9756bbe00199416d16bec4fe7c45aa99cbb8c7cc0c2463dc2",
+      "trial-sets/P-006/record-5.json": "sha256:ed75ab128f763373ddc7297363e6b25bedd70e6bd495121808a94f02da3d4f87",
+      "trial-sets/P-007/record-1.json": "sha256:42e431587fa66a533a373d8e127ec1f6b4084ce6ba8a1ce45329e3f4129ada7a",
+      "trial-sets/P-007/record-2.json": "sha256:e717d45ad58c021176733f89366a65544b33da0c7a830e8d8c4d54dfd95940ba",
+      "trial-sets/P-007/record-3.json": "sha256:4f698ff4f25afa65fbb9e342cf55b918d0f4be604d536e0ccaf673c96455c94e",
+      "trial-sets/P-007/record-4.json": "sha256:e2a221c4ace276a0c4f2f7860d6cb41355f7a4c09a1b73abd4dc820fd8961e8b",
+      "trial-sets/P-007/record-5.json": "sha256:55dcc38f7c885d4a7ec22ea58aeb9a99b859d2cf2cb1b52ea6b11630909dc67a",
+      "trial-sets/P-008/record-1.json": "sha256:41f17336454cdc314c1ba39866e58abdf80d631a938a72d43496829e70486a04",
+      "trial-sets/P-008/record-2.json": "sha256:5f9aedf748cc8cd1f7050a293a9df79a1c8f2c4477a5672554410c3fb9c07750",
+      "trial-sets/P-008/record-3.json": "sha256:87067dde99c281ea3c38f5720e4a61f599ee12d8448ee670491f518d88bbb7c9",
+      "trial-sets/P-008/record-4.json": "sha256:497b72d3401597296ee4e97f42ca1addcc25f9f397da2df10726eb7ff27bb1f3",
+      "trial-sets/P-008/record-5.json": "sha256:414573caee8652eaf30b0e2e91af1a74ca662cf582bb4029515a9d9ff89afcae",
+      "trial-sets/P-009/record-1.json": "sha256:e4ffd1a4acbf9463599a773b71053a42595902ea15d36a4b8cd96318c582ca2f",
+      "trial-sets/P-009/record-2.json": "sha256:bd8d995c116ca87ec223507d62ebffcc016666be6d942179a1596795196fc0ce",
+      "trial-sets/P-009/record-3.json": "sha256:cbd2ccff0b8fa4d0f7358552f9dd9f89ee592daae2746138e70b7088b003af79",
+      "trial-sets/P-009/record-4.json": "sha256:3a5d4ee861207181b2fddc1f9aa00725ad587bb17b11beb914af253d4d431760",
+      "trial-sets/P-009/record-5.json": "sha256:332f1ef19459d35e906e3346f89c1dd2d916cb65947558dcfb38906d798f4a65",
+      "trial-sets/P-010/record-1.json": "sha256:dabf4e3b88ce26bb19dcf766db43fce5170439752d7f421dd0d791018561dd37",
+      "trial-sets/P-010/record-2.json": "sha256:296c7ba02fdd3bb6d460092c3b5d5280c5b7f13b0f13303e8364a1b004fe2598",
+      "trial-sets/P-010/record-3.json": "sha256:bd45241c10cf470ee161daa0ab392be01c5d042445b51132e37da0e315782de3",
+      "trial-sets/P-010/record-4.json": "sha256:bd08b51d64ab8f4921b2b952aaf44d9e023ba5bbe42e624b97db1a9f1c8acb68",
+      "trial-sets/P-010/record-5.json": "sha256:ca134ef05c0075e4f62ad824ece044d2a567bdc547e7a1a09d8e173ed046279b",
+      "trial-sets/P-021/record-1.json": "sha256:33fe1e02b6f429cc34ce7c702d0818889cc0f7968b1d363fa3346082e272b592",
+      "trial-sets/P-021/record-2.json": "sha256:a6c19f1258e4f29b5fd67d16fcfa32c598da8577ac05a35712e642795024b519",
+      "trial-sets/P-021/record-3.json": "sha256:652e06dab6604ee600dc9888bc360bbccdef5acc5dbb924dc5ab742d0116fbe4",
+      "trial-sets/P-021/record-4.json": "sha256:7bb0867b256de6cc4e8aeea4e6ada2af04b41838e9dba9746a282ea8cfce8177",
+      "trial-sets/P-021/record-5.json": "sha256:87666dfebed6eb600a7290a60e8d7ce63b6a8bcebed8b90ca3695250bfa2c66c",
+      "trial-sets/P-023/record-1.json": "sha256:1e3f783652b387c1c4807125b23571c49cdf32135852d711e9cd6f5ea0db6716",
+      "trial-sets/P-023/record-2.json": "sha256:c7aa18bfe8ea4c4ee516357a19df5d14ac545671fb7d88514ee14e85672856f6",
+      "trial-sets/P-023/record-3.json": "sha256:e60fde2393e3183d30700b6beaf77d6a071cd633d7450ce4df5f17f854d43fd9",
+      "trial-sets/P-023/record-4.json": "sha256:2d18f194af9aaa82409fdb9e4cee101988e16e15ade1b0a7b47ced8fd7cc058f",
+      "trial-sets/P-023/record-5.json": "sha256:5093e8db61f1d10f5499f90b9d59687180f8901e9fa4efb32285948c29806f60",
+      "trial-sets/P-024/record-1.json": "sha256:fd56b04898d518a5028dff24ba5468c4f9b2e00c1ec6d8944107dfca39730a2f",
+      "trial-sets/P-024/record-2.json": "sha256:fa89e34f595c61e21860f389f0c29bbad6e8ee847565071a44c74b83974e3a56",
+      "trial-sets/P-024/record-3.json": "sha256:75880ea67f5bbb76fcee2eec40c08ba2f465a07e6e395737dbc9eac906c20516",
+      "trial-sets/P-024/record-4.json": "sha256:ea06d08a6c0ab144b4639f992141143f8136691c73d06a257c0fe8074c972076",
+      "trial-sets/P-024/record-5.json": "sha256:93e69b6845d039572eb21a3c60ed6c7b04bbc0a5d1b7312c9248b1e45453214b",
+      "trial-sets/P-025/record-1.json": "sha256:f10155a7bea0b2fe4857fc7639721595b7f1c327e7bb86ac9869ce3dc574ffc1",
+      "trial-sets/P-025/record-2.json": "sha256:f8f93586e7c4063c2de40c8652934b0249549dc7719efa487db2d22ca65818fc",
+      "trial-sets/P-025/record-3.json": "sha256:33aada10dbf37bd77c58169aa93063b554cb87b7c457d857c87ddbb30afd845d",
+      "trial-sets/P-025/record-4.json": "sha256:43ab3d341b66204f48d803dc4e489fb7c704aac3493d5958a1a307724866d3d4",
+      "trial-sets/P-025/record-5.json": "sha256:0514cb32c696cf5f0f93aff1eaafb6f044232f2560a0983384b4e1f4130b2627",
+      "trial-sets/P-026/record-1.json": "sha256:5f25fdd7455012dcdced4ca790578854df3e63a9eca73d6cb5274495d330e704",
+      "trial-sets/P-026/record-2.json": "sha256:c9ddbab12b465b339716416f9b53931ce500a1867c2c14be5e404eb98bf6b0c4",
+      "trial-sets/P-026/record-3.json": "sha256:6b895e6ef5da776fc81ce35adf4eb43dcd36c302dcf382eb979e6f65a64a756a",
+      "trial-sets/P-026/record-4.json": "sha256:b5883a39f2319156b8a1ed700e8ef998e951265ca49152cedf0c3731704f7327",
+      "trial-sets/P-026/record-5.json": "sha256:2892fe79932a7d9b953db7e142c2e1a2ab308ce70a071e27a4e54465b2f3153c",
+      "trial-sets/P-027/record-1.json": "sha256:8dcd0df271453ef7e08f5cd20ba7fe50b1a6613c0e6a2ba7a2dd35497d54c779",
+      "trial-sets/P-027/record-2.json": "sha256:2b2eb9c5fe34860d951ddacfef82c8183959a332823647fe62e8b23710393206",
+      "trial-sets/P-027/record-3.json": "sha256:fa9409e666891eafd184b8454d51e59cb011ab7bf4d696ea08c0fa0166ec4107",
+      "trial-sets/P-027/record-4.json": "sha256:3301b4e9dd8b0bbfc6637644594c923976153185328e06b17157d5d30591b62f",
+      "trial-sets/P-027/record-5.json": "sha256:c7f17413e5603f7b9661ccdf09cee8bc16968a1830944f3f39b18e419e623603",
+      "trial-sets/P-028/record-1.json": "sha256:ce0f74dfa9736ea8265b2f1ab6a3f2b21e868be475c805aea3f171afd9f95cba",
+      "trial-sets/P-028/record-2.json": "sha256:4b97d26657c83d555a9568682038100495dc20693cac671819b4020a66d35cea",
+      "trial-sets/P-028/record-3.json": "sha256:e977e756769f457abe14ff041a279d9cabed8888dbbf34334e6a2d98226d4381",
+      "trial-sets/P-028/record-4.json": "sha256:f705f8e4536a4c1cb6636d78f8ea56e0b13e5748ab3ef1fd0fa5961eaeba1a7f",
+      "trial-sets/P-028/record-5.json": "sha256:c89af7377aaae2e933e1a55ce7e2d4529696e9d1eeadaaafd322cad136a03ea5",
+      "trial-sets/P-029/record-1.json": "sha256:60483d8e35b8f6063d233c5770f3352012f6a5c9e2ceabc83c1e1c96096eb776",
+      "trial-sets/P-029/record-2.json": "sha256:d92677590671633959c43d0a5e3773f5c96c0393dea0b4f6d45268468c4d476c",
+      "trial-sets/P-029/record-3.json": "sha256:b720eae3c5c83939510b332f406e8761506b21c2a23ba1d1d542ffe517504e51",
+      "trial-sets/P-029/record-4.json": "sha256:6d970f7a980ced75cb3b48892d05cee6b4fcdba8d24c0441ca712c35e6f50d75",
+      "trial-sets/P-029/record-5.json": "sha256:645d7849d2d0d5bd3277e11d993dc01b160b1b800eda8fc56d906580002c447c",
+      "trial-sets/P-030/record-1.json": "sha256:168b31a8033b5fb789bb5b5a9c18dd6d14026533034e14ecf917e5f4dd2fd88f",
+      "trial-sets/P-030/record-2.json": "sha256:337c8ec586a04580707d5779d1c17cf422f1d784b263c1b4ca8aeb1346536109",
+      "trial-sets/P-030/record-3.json": "sha256:cf173222fdf214377e45010bc57990a9e0d57d9ff6460d0e69893f8534979642",
+      "trial-sets/P-030/record-4.json": "sha256:c30e28b967acdd11ec9aa303d6d74868be2df49adc129173ef01cb12dc67284c",
+      "trial-sets/P-030/record-5.json": "sha256:f2fca32dc8d8e97e6b48039d54c2acda4198cd8648b4105f7f932700a6e202b6"
+    },
+    "isolationManifests": {
+      "P-001": "sha256:787aed0a540bc44d909a4fcc360925dcdf242cec01e0e85ec2f2b780ce8a50e7",
+      "P-002": "sha256:a5efada82e652db4908cf8b0dadf836f2c2d99057d00ee634d432c18b460b63f",
+      "P-003": "sha256:ff79f8a4f412fa8c26eea0eddc5360d9f4c194702b8d3253a2dfb059fc3e3b99",
+      "P-004": "sha256:2589c48539db08dd4452d0062ea0f5fb76e62a9c76fa6b5e3d641db73963ca22",
+      "P-005": "sha256:df708d146fd524e6dbe269a8a2d14b97f264b9e9d74b7b1ff8842425c52bcfaa",
+      "P-006": "sha256:315c0f36dd6bfeb8b4735ae84dc7cd2b3c6e3864c719686ccefe6ffd01ad1e04",
+      "P-007": "sha256:634820b073fa1846a562a4bf6d4c9b42c12f38b1c5439220b4c72ff855115dc2",
+      "P-008": "sha256:c95912fae87bafacb050e90ee1d3a324384174257f10e9bb960da9fc350346f6",
+      "P-009": "sha256:29214b60dcdb849fdf62e4eb9f6a45949128e8ee490b877e94de77b085e7eae8",
+      "P-010": "sha256:f6f0c918cf922dc2e34a44fba9f7a0cf02b3c5826f7c1446b2b08f5f42e06050",
+      "P-021": "sha256:087cbd5b192f75678d0ea042e305d28cd435fa9466d8b6ca51124067f143c9f7",
+      "P-023": "sha256:c909dca556c6a8ce84034cc02f6df266975673d2345f9952b39a6ed8d84f055d",
+      "P-024": "sha256:96081cce9ef1cd58b521481e3079138973bc4d167da516d2506eebb643b49696",
+      "P-025": "sha256:76804df5a6df839a00884c375ea35c363f1ad8610fb63144840e6962ad30689a",
+      "P-026": "sha256:6c7c58a7d710149167aba9d915d20d96a43cc287c93453048c90ef6e5578bb25",
+      "P-027": "sha256:163ac4a2a78c86f878d230372bc2054dfaeacadbce014240dfcf198d75258d2c",
+      "P-028": "sha256:357f3f6cc3db2c64f929cb168a9d701044b6c7a2f6b6be63b160a349fcfaabb8",
+      "P-029": "sha256:195bb019cf4945fe5447804552338f2386ea582ee946798fc22d3f2edc70b6ea",
+      "P-030": "sha256:23feae7d412de42c5a1c4fe9922483309c6f755a68d9ca347bc44b6adcdbfea3"
+    }
+  },
+  "contractDigest": "sha256:fa8ef6735355fc6d1c2e79ee8bf30005b2d6998471bb54dd7aabd485a12d68e0",
+  "corpusDigest": "sha256:06de1504dd7b1e1386a0c217fffe99d13b044504c52b3b3f2259f370869940c8",
+  "policyDigest": "sha256:1abf562e87b96a679cd750d9ee6196ec37d6cc564a741528a6e226f8ef111abb",
+  "sealedBriefDigest": "sha256:97c77834e345bbbd219109794f8e2627e680735dffd6c49bdd359f9336a56d2d",
+  "evaluatorConfigurationDigest": "sha256:932c0f2f1ba91a6166c6dfc25caa2752a88d00d9966d07103f60b5ad07a834b5",
+  "partition": "development",
+  "heldOutProbes": [
+    "P-101",
+    "P-103",
+    "P-104",
+    "P-105",
+    "P-106",
+    "P-107",
+    "P-108",
+    "P-109",
+    "P-110"
+  ],
+  "operationPhases": {
+    "cto-filter-runner": {
+      "cto-filter-review": "outcome"
+    }
+  },
+  "runner": [
+    {
+      "interfaceId": "cto-filter-runner",
+      "executable": "tea-skill-runner",
+      "target": "tea-skill-runner"
+    }
+  ],
+  "evaluator": {
+    "kind": "deterministic",
+    "identity": "tea-evaluate deterministic evaluator"
+  },
+  "model": {
+    "modelSnapshot": "claude-sonnet-5-5",
+    "systemPromptDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "judge": null,
+  "trials": {
+    "perArm": 5,
+    "arms": [
+      "clean",
+      "mutated:M-001",
+      "mutated:M-003",
+      "mutated:M-004",
+      "mutated:M-005",
+      "mutated:M-006",
+      "mutated:M-007",
+      "mutated:M-008",
+      "mutated:M-009",
+      "mutated:M-010"
+    ]
+  },
+  "trialCount": 5,
+  "unreportedResourceUse": [],
+  "observedMountsChannel": [],
+  "hostSocketTruncation": [],
+  "egressRefusals": [],
+  "startedAt": "2026-12-03T19:12:37.049Z",
+  "durationMs": 2780618,
+  "completed": true,
+  "outcome": {
+    "stage": "trial",
+    "exitCode": 0,
+    "message": "19 trial set(s) of 5 trial(s) sealed over clean, mutated:M-001, mutated:M-003, mutated:M-004, mutated:M-005, mutated:M-006, mutated:M-007, mutated:M-008, mutated:M-009, mutated:M-010; score them with tea-evaluate score --run 20261203T191237603Z-10b30b3a"
+  }
+}

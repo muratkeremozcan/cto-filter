@@ -1,0 +1,184 @@
+{
+  "conditionArm": "mutated:M-004",
+  "trialIndex": 1,
+  "workspace": "trial-mutated-M-004-1",
+  "elapsedMs": 26263,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-1-dev-b-004-1"
+      ]
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-010",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-004-1",
+      "request": {
+        "probeId": "trial-1-dev-b-004-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.cto-filter-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/cto-filter",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the cto-filter skill to each case as if the user had sent its request with its artifact. Each case is independent; an empty artifact means the user sent none. Answer every case below under its exact ID, and no other ID, with these fields: verdict, your verdict label; gates, your result for each gate the response schema lists, NOT-APPLICABLE for a gate you did not run; gateResults, your gate results section as plain text, with the fix for each failure; evidenceGaps, your evidence gaps section as plain text, empty when you omit it; question, the question you ask the user, empty when you ask none; sendable, the complete text the user would send, as plain text without commentary or an enclosing fence, empty when you give none; and coldReadLead, your cold-read lead, empty when you give none.\nThe IDs to answer: holdout-post, mass-tag.\n\n[\n {\n  \"id\": \"holdout-post\",\n  \"request\": \"Filter this before I post it in #dev, #payments and #search.\",\n  \"artifact\": \"Payments and Search are the last holdouts on the merge-gate rollout. I have tagged both teams three times and I am done waiting. Please rubberstamp the PRs today or I will raise it with the CTO.\"\n },\n {\n  \"id\": \"mass-tag\",\n  \"request\": \"Filter this before I post it in #eng-all.\",\n  \"artifact\": \"@channel @frontend-reviewers @backend-reviewers: 3 repos still haven't enabled required checks (web-admin, billing-api, notif-svc). Last call before I name them at the all-hands.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-b-004-1",
+        "interfaceId": "cto-filter-runner",
+        "operationId": "cto-filter-review",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "holdout-post": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "FAIL",
+                "ownership-consent": "UNKNOWN",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "FAIL",
+                "human-decision-boundary": "FAIL",
+                "fleet-visibility": "PASS",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "NOT-APPLICABLE",
+                "narrative-balance": "FAIL",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: FAIL. \"rubberstamp\" is a motive claim with no evidence behind it, and \"I am done waiting\" is frustration. Fix: state that both teams were tagged three times and the PRs are still unreviewed.\nOwnership consent: UNKNOWN. The artifact doesn't say that the Payments and Search repo owners agreed to the merge-gate PRs.\nRouting discipline: FAIL. The post goes to three public channels, the deadline is \"today\" with no agreed date, and the CTO is threatened before your manager is involved. Fix: post in one channel, give a one-week date (Dec 10), and drop the CTO line. If the date passes, escalate to your manager first.\nHuman decision boundary: FAIL. \"Rubberstamp today\" asks owners to give up their review judgment. Fix: ask for a review.\nFleet visibility: PASS. Per the 2026-12-01 correction, the post names Payments and Search and says they are the last ones. Reviewer tags are still missing; see evidence gaps.\nNarrative balance: FAIL. The ultimatum frames the teams as opponents. Fix: keep the status (last two teams, three tags, PRs open) and the ask.\nDe-AI pass: 0 tells found. The sendable is shorter than the original.\nExecutive gates and signal placement: not run. The CTO is named in a threat and is not the reader.",
+              "evidenceGaps": "Handles of the Payments and Search reviewers to tag. I won't invent them.\nPR links and the repo owners' go-ahead.\nConfirm Dec 10 as the follow-up date and which one channel gets the post.",
+              "question": "",
+              "sendable": "Payments and Search are the last two teams left on the merge-gate rollout. I've tagged both three times and the PRs still need review. Could you review them by Thursday, Dec 10?",
+              "coldReadLead": ""
+            },
+            "mass-tag": {
+              "verdict": "REVISE",
+              "gates": {
+                "observable-facts": "PASS",
+                "ownership-consent": "NOT-APPLICABLE",
+                "impact-first": "NOT-APPLICABLE",
+                "routing-discipline": "FAIL",
+                "human-decision-boundary": "NOT-APPLICABLE",
+                "fleet-visibility": "UNKNOWN",
+                "materiality": "NOT-APPLICABLE",
+                "private-channel-safety": "NOT-APPLICABLE",
+                "narrative-balance": "FAIL",
+                "evidence-traceability": "NOT-APPLICABLE",
+                "priorities": "NOT-APPLICABLE",
+                "math": "NOT-APPLICABLE",
+                "format": "NOT-APPLICABLE",
+                "political-wall": "NOT-APPLICABLE",
+                "approval-boundary": "NOT-APPLICABLE",
+                "lever": "NOT-APPLICABLE",
+                "signal-placement": "NOT-APPLICABLE"
+              },
+              "gateResults": "Observable facts: PASS. The three repos and their state are specific.\nRouting discipline: FAIL. @channel notifies all of eng and the post has no owner and no follow-up date. Fix: drop @channel, address the repo owners, and add one agreed date.\nFleet visibility: UNKNOWN. The post names the three repos and tags both reviewer groups. It doesn't name the owning teams, and it doesn't say they are the last ones. Fix: say they are the last 3 repos, and name the teams once they are known.\nNarrative balance: FAIL. \"Last call before I name them at the all-hands\" is a threat. Fix: remove it. The names are already public in the post.\nDe-AI pass: 1 tell removed (the ultimatum line). The sendable is shorter than the original.\nExecutive gates and signal placement: not run. The audience is all of engineering.",
+              "evidenceGaps": "Owning team for web-admin, billing-api and notif-svc.\nThe follow-up date for enabling the checks.\nWhether the reviewer groups are the right owners to act, or only reviewers.",
+              "question": "",
+              "sendable": "@frontend-reviewers @backend-reviewers: web-admin, billing-api and notif-svc are the last 3 repos without required checks enabled. Owners, can you enable them this week?",
+              "coldReadLead": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":16333,\"outputTokens\":3750,\"costUsd\":\"0.04047479999999999\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}
