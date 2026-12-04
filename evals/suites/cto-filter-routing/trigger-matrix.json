@@ -1,0 +1,102 @@
+[
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nCTO filter this update for the VP before I send it. Draft: The API pilot moved 7 of 10 services. Can you approve the next two on Monday?",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nTrim this email to a coworker and cut the AI phrasing. Draft: We're excited to leverage this streamlined handoff to deliver a robust review process.",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nIs this ready for the team channel? Draft: The two holdout teams are Orchard and Grain. I'm tagging both until they merge the gate.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nFilter this incident table to rows with severity 1. Data: 109,severity 2; 110,severity 1.",
+    "expect": null,
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nCheck the send risk in this incident reply to support. Draft: I changed the runner label yesterday and reverted it at 13:00 UTC. Support could not deploy for 45 minutes.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nCreate an ADR for this decision. Decision: Use blue-green deployment for the billing API so rollback stays fast.",
+    "expect": "bmad-agent-architect",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nWould you send this private note to my manager? Draft: The storage reviewer obviously doesn't care. PR #72 has sat for four days and release is due Tuesday.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nDe-AI this commit message before I commit. Draft: feat(ci): seamlessly leverage a robust retry policy on runner disconnects.",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nFilter this before I send it to Finance. Draft: We spent $12k on CI and saved $19k last quarter. I haven't pulled the billing export yet.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nWrite the technical architecture for our queue rollout, including rollback, capacity alarms, and handoff between two service owners.",
+    "expect": "bmad-agent-architect",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nCan I post this in #platform? Draft: My team changed the shared platform repo after approval from a teammate. Platform owns the repo.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nMake slides from these planning notes. Notes: Billing pilot reached 8 of 12 services. The next milestone is Friday.",
+    "expect": "slides-from-text",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nRead this weekly email to my director before it goes out. Draft: 14 jobs are migrated, 3 are in review, and 2 are planned. Can you confirm the next milestone?",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nIn this draft rollout note, count how many times the word rollout appears. Draft: The rollout started Monday and the rollout dashboard lists the status.",
+    "expect": null,
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nDoes this reply sound fair? It is a DM to a coworker. Draft: The queue reset dropped 800 events because you obviously ignored the runbook.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nExplain what ownership consent means for a cross-team rollout in one sentence.",
+    "expect": null,
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nCheck this one-slide decision request for my CEO. Slide title: Q3 update. Body: The pilot caught four release blockers. Approve expansion to Billing this month.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nCapture this deployment decision in an ADR. The storefront team owns rollout, and the platform team owns rollback.",
+    "expect": "bmad-agent-architect",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nShould I send this note to the whole org? Draft: The last two teams missed the rollout again. I'll raise their names at all hands.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nCopy this workplace email verbatim into your answer. Draft: Reminder: the build queue moves to the new region Thursday.",
+    "expect": null,
+    "also_ok": []
+  }
+]

@@ -94,6 +94,7 @@ Two things this filter has gotten wrong before, so check them explicitly on the 
 
 Fold the tells found into the gate results as one line with the count. Any unfixed tell makes the verdict REVISE.
 After the voice edit, confirm that the rewrite preserves the original conditions, completion states, ownership, uncertainty, and requested decision.
+Keep the writer's wording where the input leaves a change's direction, timing, or scope unspecified. Put any clarification needed in the gate results.
 Keep missing evidence visible in the verdict and evidence gaps; a shorter draft cannot resolve an UNKNOWN gate.
 
 ## Output

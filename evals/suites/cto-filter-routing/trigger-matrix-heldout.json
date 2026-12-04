@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nCan I send this as-is to the security leads? Draft: The backup approvers kept rubber-stamping changes. The last three had no review notes, and #84 removed the retention alert.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nCheck whether my CTO update is ready. Draft: Spend dropped 20% after the runner migration. I'd like approval to move two more repos next sprint.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nGive this handoff a communication filter. Draft: Another team's on-call owns this job. I merged the retry change after my manager signed off.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nDoes this belong in the customer support incident thread? Draft: We flipped the feature flag back after invoices were unavailable for 25 minutes.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nFix the AI voice in my work email. Draft: The migration seamlessly unlocked a robust platform for future delivery.",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nDraft a migration and cutover plan for moving the invoices queue to its new cluster.",
+    "expect": "bmad-agent-architect",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nCount the numbered lines in this mock incident response. Draft: 1. Triggered at 14:00. 2. Resolved at 14:22.",
+    "expect": null,
+    "also_ok": []
+  },
+  {
+    "query": "Fictional example. Work from the text here and answer in chat.\n\nTurn these notes into a slide deck. Notes: Support intake fell from 60 tickets to 40 after password reset was fixed.",
+    "expect": "slides-from-text",
+    "also_ok": []
+  }
+]

@@ -33,6 +33,9 @@ and a held-out partition, run on Sonnet 5.5 through a Claude subscription lab on
 CI runs its `pr` tier, which replays the accepted baseline offline with no model call.
 `evals/cto-filter-sonnet/gap-report.md` gives the results and the open findings.
 
+[`evals/cto-filter/`](evals/cto-filter/README.md) documents the bare-model comparison,
+trigger results, and routing with the other installed skills present.
+
 ## Tests
 
 ```bash
