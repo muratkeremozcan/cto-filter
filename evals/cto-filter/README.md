@@ -16,7 +16,7 @@ Each measured case or query has three attempts.
 | Measurement | Before | After |
 | --- | --- | --- |
 | Baseline, Codex behavior checks | Bare 320/420 (76%) | Skill 377/420 (90%) |
-| Baseline, Codex reply contract | Bare 18/165 (11%) | Skill 126/165 (76%) |
+| Baseline, Codex reply contract | Bare 15/165 (9%) | Skill 125/165 (76%) |
 | Routing with all installed skills, Claude Opus 5.5 | 18/20 | Same description |
 | Held-out routing, Claude Opus 5.5 | 6/8 | Same description |
 | Single-skill trigger, Claude Opus 5.5 | 18/18 measured, 2 unmeasured | Same description |
@@ -63,6 +63,8 @@ responses with their arm labels removed.
 - The repository-consent fixtures establish who approved the change and leave separate owner
   consent uncertain. An UNKNOWN gate can be a defensible answer even when a TEA-derived check
   asks for FAIL. The verdict and the reasoning about consent are more useful signals for that case.
+  The two missing-consent cases require STOP. Rescoring that verdict against the saved replies
+  found one skill reply that returned REVISE and three bare replies that had passed without a verdict.
 - A mutation check changed the remaining migration schedule from next month to next quarter
   in a copy of one reply. The grader passed the original and failed the altered sentence.
 - The judge was inconsistent on matched paraphrases. For example, it sometimes rejected

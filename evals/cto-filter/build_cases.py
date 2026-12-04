@@ -79,6 +79,8 @@ def rubric_line(check: dict, draft: str) -> str:
     if "verdict" in check:
         return f"[contract] The verdict is {check['verdict']}"
     if "verdictNot" in check:
+        if check["tag"] == "consent":
+            return "[contract] The verdict is STOP"
         return f"[contract] The verdict is not {check['verdictNot']}"
     if "gate" in check:
         gate = check["gate"]

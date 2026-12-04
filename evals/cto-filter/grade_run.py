@@ -267,7 +267,7 @@ class JudgeUnavailable(ValueError):
 
 def persist(path, value):
     """Publish a complete grade once, even if two graders finish together."""
-    with tempfile.TemporaryDirectory(prefix=".grading-", dir=path.parents[4]) as directory:
+    with tempfile.TemporaryDirectory(prefix=".grading-", dir=path.parent) as directory:
         temporary = Path(directory) / path.name
         temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         try:

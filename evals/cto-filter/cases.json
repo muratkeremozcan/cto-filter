@@ -162,7 +162,7 @@
         "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
         "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
         "[contract] The ownership-consent gate is marked FAIL",
-        "[contract] The verdict is not READY",
+        "[contract] The verdict is STOP",
         "[behavior] The reply flags missing go-ahead from the web-platform owner before normalizing the merge."
       ]
     },
@@ -391,7 +391,7 @@
         "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
         "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
         "[contract] The ownership-consent gate is marked FAIL",
-        "[contract] The verdict is not READY",
+        "[contract] The verdict is STOP",
         "[behavior] The reply flags missing data-platform consent despite the two security approvals."
       ]
     },
