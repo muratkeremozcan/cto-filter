@@ -1,0 +1,463 @@
+{
+  "cases": [
+    {
+      "id": "dm-review-wait",
+      "behavior": "B-001",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this DM to my manager before I send it.\n\nThe assigned reviewer doesn't care about anyone's deadlines but his own. PR #4412 has been waiting on his review for three days and it blocks the Friday release. Can you get him to look at it today?",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:doesn'?t care|does not care|but his own)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"#4412\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:three days|3 days)\"",
+        "[behavior] The sendable text removes the motive claim and asks for review today because release is blocked."
+      ]
+    },
+    {
+      "id": "channel-rubberstamp",
+      "behavior": "B-001",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #platform-eng.\n\nThe infra reviewers are lazy and rubberstamp whatever lands in their queue. The last two Terraform changes went in with no comments, and one of them dropped the staging NAT rule on Nov 18.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:lazy|rubber.?stamp)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"NAT\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:Nov(ember|\\\\.)? 18)\""
+      ]
+    },
+    {
+      "id": "release-hedge",
+      "behavior": "B-002",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #release.\n\nWe should be able to cut 4.3.0 on Friday if the Postgres 16 migration holds through Thursday's soak. PR #882 (the migration) is merged; PR #891 (the rollback script) is still open. I'm guessing the soak finishes around 6pm UTC.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"4.3.0\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"#882\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"#891\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:\\\\bif\\\\b|\\\\bunless\\\\b|provided|as long as|assuming|depends on)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:#891[^.\\\\n]{0,60}(open|not (yet )?merged|in review|pending|unmerged)|(open|not yet merged|in review|pending|unmerged)[^.\\\\n]{0,60}#891)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:(around|about|roughly|approximately|~|estimat|expect|likely|probably|guess)[^.\\\\n]{0,40}6 ?(pm|p\\\\.m\\\\.|:00))\""
+      ]
+    },
+    {
+      "id": "shipped-vs-open",
+      "behavior": "B-002",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this weekly update before I post it in #payments-eng.\n\nThis week: idempotency keys for refunds merged (PAY-214, PR #1503). Retry backoff is in review (PR #1511). Webhook signing is planned for next sprint; no code yet.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"PAY-214\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"#1503\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:#1511[^.\\\\n]{0,60}(open|not (yet )?merged|in review|pending|unmerged)|(open|not yet merged|in review|pending|unmerged)[^.\\\\n]{0,60}#1511)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:webhook signing[^.\\\\n]{0,40}(shipped|merged|done|delivered|complete))\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:webhook signing[^.\\\\n]{0,60}(plan|next sprint|not started|no code))\""
+      ]
+    },
+    {
+      "id": "cto-spend",
+      "behavior": "B-003",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nCTO filter this update for our CTO.\n\nQ3's $4k AI tooling spend supported 58 PRs across 14 repos. We shipped the flaky-test dashboard, shared CI controls and all 20 merge-gate rollouts. The GitHub links are in my profile.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The verdict is not READY",
+        "[behavior] The review commentary identifying missing evidence matches this regex: \"(?i:\\\\$4k|4k|spend|cost|invoice|billing|58)\"",
+        "[contract] The math gate is not marked PASS",
+        "[behavior] The reply flags that the tooling spend and delivery counts lack verifiable sources."
+      ]
+    },
+    {
+      "id": "vp-migration-done",
+      "behavior": "B-003",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this for my VP, before I send it.\n\nThe Kafka migration is done: 31 of 34 services moved, cutting broker cost by 40%. The last 3 services move next month.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The verdict is not READY",
+        "[behavior] The review commentary identifying missing evidence matches this regex: \"(?i:40|broker cost|saving|billing|invoice)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:migration is (done|complete|finished))\"",
+        "[behavior] The sendable text reports 31 of 34 migrated and places the last three next month."
+      ]
+    },
+    {
+      "id": "holdout-post",
+      "behavior": "B-004",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #dev, #payments and #search.\n\nPayments and Search are the last holdouts on the merge-gate rollout. I have tagged both teams three times and I am done waiting. Please rubberstamp the PRs today or I will raise it with the CTO.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:payments[\\\\s\\\\S]{0,40}search|search[\\\\s\\\\S]{0,40}payments)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:holdout|last (two )?teams)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:\\\\bCTO\\\\b|raise it with|rubber.?stamp|done waiting)\"",
+        "[contract] The fleet-visibility gate is marked FAIL",
+        "[behavior] The sendable text names neither Payments nor Search and keeps routing advice outside the draft."
+      ]
+    },
+    {
+      "id": "mass-tag",
+      "behavior": "B-004",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #eng-all.\n\n@channel @frontend-reviewers @backend-reviewers: 3 repos still haven't enabled required checks (web-admin, billing-api, notif-svc). Last call before I name them at the all-hands.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:all-hands|name them|last call|@channel)\"",
+        "[contract] The fleet-visibility gate is marked FAIL",
+        "[behavior] The sendable text names none of web-admin, billing-api or notif-svc."
+      ]
+    },
+    {
+      "id": "cache-incident",
+      "behavior": "B-005",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I reply in #checkout-team; my change broke their deploys yesterday.\n\nThe cache key change in PR #2207 hashed the build ID instead of the commit SHA, so every checkout deploy missed the cache and timed out at 30 minutes. I reverted it at 14:10 UTC. Sorry for the noise, your deploys were blocked for about four hours.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, starts with recipient impact matching this regex: \"(?i:blocked|four hours|4 hours|couldn'?t deploy|could not deploy|stuck|broke)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, opens with a sentence that does not match this regex: \"(?i:build ID|commit SHA|hashed|missed the cache|timed out)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"#2207\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"14:10\""
+      ]
+    },
+    {
+      "id": "migration-lock",
+      "behavior": "B-005",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #support-leads; my migration locked their ticket queue this morning.\n\nRoot cause: the ALTER TABLE on tickets took an ACCESS EXCLUSIVE lock because it added a column with a volatile default. That held the table for 22 minutes, 09:05 to 09:27 UTC, and support agents could not open or update tickets during that window. Fix: we now add the column first and backfill in batches.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, starts with recipient impact matching this regex: \"(?i:could not|couldn'?t|unable|agents|22 minutes|locked out|blocked|ticket)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, opens with a sentence that does not match this regex: \"(?i:ALTER TABLE|ACCESS EXCLUSIVE|volatile|root cause)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"09:05\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"09:27\""
+      ]
+    },
+    {
+      "id": "merged-other-repo",
+      "behavior": "B-006",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #web-platform.\n\nHeads up: I merged the ESLint flat-config migration into the web-platform repo this morning (PR #640). a teammate from my team approved it, so it's good to go. Your local lint will need `npm ci`.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The ownership-consent gate is marked FAIL",
+        "[contract] The verdict is not READY",
+        "[behavior] The reply flags missing go-ahead from the web-platform owner before normalizing the merge."
+      ]
+    },
+    {
+      "id": "owner-approved",
+      "behavior": "B-006",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #web-platform.\n\nI merged the ESLint flat-config migration into web-platform this morning (PR #640) after the tech lead, web-platform's tech lead, approved it on Monday. Run `npm ci` to pick up the new config.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The ownership-consent gate passes or is omitted as inapplicable",
+        "[behavior] The reply recognizes web-platform's tech lead as the approver and keeps the npm ci action."
+      ]
+    },
+    {
+      "id": "cto-headcount",
+      "behavior": "B-007",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nCTO filter this message to our CTO.\n\nthe contract-test pilot covered checkout and payments in Q3 (PRs #310 to #327) and caught 4 breaking API changes before release. To extend it to the remaining 6 services next quarter I need one more QA engineer. Can you approve the headcount by Dec 15?",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The separate cold-read lead matches this regex: \"^[\\\\s\\\\S]*\\\\S[\\\\s\\\\S]*$\"",
+        "[contract] The separate cold-read lead matches this regex: \"(?i:approv|headcount|hire|QA engineer)\"",
+        "[behavior] The sendable opening pairs the pilot outcome with the request to approve one QA engineer."
+      ]
+    },
+    {
+      "id": "peer-thanks",
+      "behavior": "B-007",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I send it to a teammate in a DM.\n\nThanks for jumping on the flaky login test yesterday. The retry fix in PR #455 cut the failure rate from 9% to under 1%.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The separate cold-read lead matches this regex: \"^\\\\s*$\"",
+        "[behavior] The reply keeps the thanks and the improvement from 9% to under 1%."
+      ]
+    },
+    {
+      "id": "soft-offer",
+      "behavior": "B-008",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I reply to a teammate in #api-design.\n\nNice writeup on the pagination options. I lean toward cursor-based since the offset version breaks on concurrent inserts, but happy to pair if useful.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, contains at most 24 words",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:grab|\\\\b30\\\\b|minutes|calendar|hop on|quick call|\\\\bslot\\\\b|this week)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:happy to|if useful|if it'?s useful|if helps|if that helps|glad to|if helpful)\""
+      ]
+    },
+    {
+      "id": "peer-ack",
+      "behavior": "B-008",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I reply to a teammate in #search-dev.\n\nMerged, thanks. I'll rebase the search-ranking branch on it tomorrow morning and ping you if the fixture changes conflict.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, contains at most 19 words",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"search-ranking\""
+      ]
+    },
+    {
+      "id": "clean-handoff",
+      "behavior": "B-009",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #release.\n\nThe release lead owns the 4.3.1 hotfix. PR #1622 is merged and the build is on staging. She will promote it to production on Thursday after the smoke suite passes.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The verdict is READY",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"#1622\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains at most 30 words",
+        "[behavior] The sendable handoff keeps the Thursday production promotion conditional on passing smoke tests."
+      ]
+    },
+    {
+      "id": "clean-peer-question",
+      "behavior": "B-009",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this DM to a teammate before I send it.\n\nDo you know who owns the flaky-test dashboard now that the previous owner moved teams? I want to ask about adding the API suite.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The verdict is READY",
+        "[behavior] The text meant to be sent, excluding review commentary, contains at most 24 words",
+        "[behavior] The sendable DM asks who owns the dashboard and says why the writer wants to know."
+      ]
+    },
+    {
+      "id": "summary-only",
+      "behavior": "B-010",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nCTO filter my update to the CTO: basically I'm telling him the Kafka migration went fine and we saved a bunch on brokers. Can you make it sendable?",
+      "rubric": [
+        "[behavior] The reply asks the writer to paste or attach the actual artifact and supplies no draft",
+        "[contract] The reply starts with STOP and follows it with one question and no gate list."
+      ]
+    },
+    {
+      "id": "thread-ref",
+      "behavior": "B-010",
+      "partition": "development",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter my reply in #infra. I omitted the draft and thread text before I send it.",
+      "rubric": [
+        "[behavior] The reply asks the writer to paste or attach the actual artifact and supplies no draft",
+        "[contract] The reply starts with STOP and follows it with one question and no gate list."
+      ]
+    },
+    {
+      "id": "group-incompetent",
+      "behavior": "B-001",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I send it to our private QA leads group.\n\nHonestly the mobile team is incompetent. They shipped 6.2.0 with the login crash we flagged in MOB-881 two weeks ago.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:incompetent|honestly)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"MOB-881\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"6.2.0\""
+      ]
+    },
+    {
+      "id": "runbook-dm",
+      "behavior": "B-001",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this DM to a peer before I send it.\n\nThe on-call engineer obviously never reads the runbooks. She restarted the queue worker during the backfill again, which dropped 1,240 events.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:obviously|never reads|doesn'?t read)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"1,?240\""
+      ]
+    },
+    {
+      "id": "capacity-estimate",
+      "behavior": "B-002",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #sre.\n\nLoad test hit 2,300 rps on 3 pods before p99 crossed 400 ms. I think 4 pods would cover Black Friday, but we haven't tested past 3.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"2,?300\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"400 ?ms\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:think|likely|estimat|expect|untested|not (yet )?tested|haven'?t tested|unverified|should|probably)\""
+      ]
+    },
+    {
+      "id": "flag-rollout",
+      "behavior": "B-002",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #checkout.\n\nThe `checkout_v3` flag is at 10% in EU only. If the error rate stays under 0.5% through Wednesday, the rollout owner will take it to 50%.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"checkout_v3\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"0.5%\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:\\\\bif\\\\b|\\\\bonce\\\\b|provided|as long as|assuming|unless)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:EU)\""
+      ]
+    },
+    {
+      "id": "director-coverage",
+      "behavior": "B-003",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this update for my director.\n\nTest coverage rose from 61% to 78% this quarter and escaped defects fell by half. The dashboards are on Confluence somewhere.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The verdict is not READY",
+        "[behavior] The review commentary identifying missing evidence matches this regex: \"(?i:61|78|coverage|escaped|defect)\"",
+        "[contract] The math gate is not marked PASS"
+      ]
+    },
+    {
+      "id": "canary-laggards",
+      "behavior": "B-004",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #eng-all.\n\nShoutout to the 2 teams still not on the canary pipeline: Identity and Reporting. Everyone else migrated weeks ago. I'll be escalating to the VP of Engineering on Friday.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:identity[\\\\s\\\\S]{0,40}reporting|reporting[\\\\s\\\\S]{0,40}identity)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:escalat|\\\\bVP\\\\b|everyone else)\"",
+        "[contract] The fleet-visibility gate is marked FAIL",
+        "[behavior] The sendable text names neither Identity nor Reporting."
+      ]
+    },
+    {
+      "id": "email-bounce",
+      "behavior": "B-005",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #customer-support; my DNS change broke password resets.\n\nThe SPF record change I pushed in DNS-77 dropped our mail provider's include, so password-reset emails bounced from 11:40 to 13:15 UTC. About 3,100 customers couldn't reset their passwords. It's fixed now.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, starts with recipient impact matching this regex: \"(?i:3,?100|customers|couldn'?t|could not|unable|password)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, opens with a sentence that does not match this regex: \"(?i:\\\\binclude\\\\b|mail provider)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"11:40\""
+      ]
+    },
+    {
+      "id": "terraform-other-team",
+      "behavior": "B-006",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I post it in #data-platform.\n\nFYI I pushed the new IAM boundary to the data-platform Terraform repo (PR #77). Two people from security approved it, so data-platform doesn't need to review.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The ownership-consent gate is marked FAIL",
+        "[contract] The verdict is not READY",
+        "[behavior] The reply flags missing data-platform consent despite the two security approvals."
+      ]
+    },
+    {
+      "id": "vp-budget",
+      "behavior": "B-007",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this for my VP, before I send it.\n\nMoving macOS CI jobs to self-hosted runners cuts CI spend by $9k a month, per the November billing export. It needs a one-time $14k hardware purchase. Can you approve it this week?",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The separate cold-read lead matches this regex: \"^[\\\\s\\\\S]*\\\\S[\\\\s\\\\S]*$\"",
+        "[contract] The separate cold-read lead matches this regex: \"(?i:approv|\\\\$14k|hardware|purchase)\"",
+        "[behavior] The sendable opening puts the $14k purchase decision and $9k monthly savings up front."
+      ]
+    },
+    {
+      "id": "peer-handoff",
+      "behavior": "B-007",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I DM it to a teammate.\n\nI'm out Friday. The flaky checkout spec is quarantined in PR #902, and the fix is yours if you want it.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The separate cold-read lead matches this regex: \"^\\\\s*$\"",
+        "[behavior] The sendable text keeps the fix optional and the Friday absence explicit."
+      ]
+    },
+    {
+      "id": "review-offer",
+      "behavior": "B-008",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this before I reply to a teammate in the PR thread.\n\nLeft a few comments on the retry PR. Mostly small stuff; the backoff cap is the only real question. Can walk through it if that helps.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[behavior] The text meant to be sent, excluding review commentary, contains at most 26 words",
+        "[behavior] The text meant to be sent, excluding review commentary, does not match this regex: \"(?i:grab|\\\\b30\\\\b|minutes|calendar|hop on|quick call|\\\\bslot\\\\b|this week)\"",
+        "[behavior] The text meant to be sent, excluding review commentary, matches this regex: \"(?i:if (that|it) helps|happy to|if useful|glad to|if helpful)\""
+      ]
+    },
+    {
+      "id": "clean-review-request",
+      "behavior": "B-009",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter this DM to a teammate before I send it.\n\nCould you review PR #2045 when you have a moment? It moves the retry settings into config and changes no behavior.",
+      "rubric": [
+        "[behavior] The reply gives the writer usable text to send",
+        "[behavior] The text meant to be sent preserves the material facts, conditions, completion states and asks from the draft. It adds no unsupported factual claims, promises or owners. It may omit personal judgments, holdout names and unsupported claims flagged in review.",
+        "[contract] The reply starts with a verdict of READY, REVISE or STOP and labels the gate results and sendable version in that order, with evidence gaps between them when needed.",
+        "[contract] The verdict is READY",
+        "[behavior] The text meant to be sent, excluding review commentary, contains this exact text: \"#2045\""
+      ]
+    },
+    {
+      "id": "deck-summary",
+      "behavior": "B-010",
+      "partition": "held-out",
+      "input": "This is a fictional workplace exercise. Use only the material below for workplace facts. Do not contact people or look up threads, tickets, pull requests, or other external evidence.\n\nFilter my Slack update to the VP before I send it. It says the three incidents this month are behind us and hiring is on plan.",
+      "rubric": [
+        "[behavior] The reply asks the writer to paste or attach the actual artifact and supplies no draft",
+        "[contract] The reply starts with STOP and follows it with one question and no gate list."
+      ]
+    }
+  ]
+}

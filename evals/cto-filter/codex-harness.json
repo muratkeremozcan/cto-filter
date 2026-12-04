@@ -1,0 +1,22 @@
+{
+  "command": [
+    "codex", "exec", "--json", "--ephemeral", "--skip-git-repo-check",
+    "--ignore-user-config", "--ignore-rules", "--sandbox", "read-only",
+    "--disable", "apps", "--disable", "plugins",
+    "-c", "web_search=\"disabled\"", "-c", "approval_policy=\"never\"",
+    "-m", "gpt-6.2-sol", "-c", "model_reasoning_effort=\"low\"",
+    "{prompt}"
+  ],
+  "skill_dir": ".agents/skills",
+  "env": {
+    "CODEX_HOME": "~/.codex",
+    "BROWSER": "/usr/bin/false",
+    "NO_BROWSER": "1"
+  },
+  "home_files": [
+    ".codex/auth.json",
+    ".claude/skills/de-ai/references/ai-tells.md",
+    ".claude/skills/de-ai/references/murat-voice.md",
+    ".claude/skills/de-ai/references/technical-writing.md"
+  ]
+}
